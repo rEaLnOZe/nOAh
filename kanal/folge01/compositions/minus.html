@@ -6,67 +6,62 @@
 .hl { font-family:'Archivo Black', sans-serif; color:#1D2130; line-height:1.04; }
 .lbl { font-family:'Nunito', sans-serif; font-weight:900; color:#1D2130; font-size:52px; line-height:1.15; }
 .ctr { left:120px; width:768px; text-align:center; }
-.sh { filter: drop-shadow(8px 8px 0 #1D2130); overflow:visible; }
+.sh { filter: drop-shadow(8px 8px 0 #1D2130); }
 .pill { display:inline-block; padding:4px 28px 8px; border:6px solid #1D2130; border-radius:999px; background:#F2B33D; box-shadow:8px 8px 0 #1D2130; }
 .tab { font-variant-numeric: tabular-nums; }
+.full { left:0; top:0; width:1080px; height:1920px; }
 
 
-#m-klabel { top:300px; }
+#m-klabel { top:312px; }
 #m-bal { top:368px; font-size:150px; transform-origin:50% 50%; }
-#m-cardw { left:354px; top:560px; transform-origin:50% 100%; }
-#m-strip { left:120px; top:880px; width:660px; height:64px; border:6px solid #1D2130; border-radius:32px; background:#F3EDE2; overflow:hidden; box-shadow:8px 8px 0 #1D2130; }
-#m-fill { left:0; top:0; width:100%; height:100%; background:#F2B33D; transform-origin:0 50%; }
-#m-d1 { left:128px; top:772px; }
-#m-d30 { left:722px; top:772px; }
-#m-mk { left:0; top:944px; width:240px; text-align:center; }
-#m-mk .pill { font-size:52px; padding:0 24px 4px; }
-#m-sheet { left:262px; top:330px; width:484px; height:720px; background:#E6DCCB; border:6px solid #1D2130; border-radius:28px; box-shadow:8px 8px 0 #1D2130; }
-#m-r1 { left:48px; top:262px; font-size:60px; }
-#m-r2 { left:48px; top:440px; font-size:60px; }
-.m-line { left:48px; width:376px; height:6px; background:#1D2130; opacity:.35; border-radius:3px; }
-.m-strike { left:36px; height:12px; background:#E5533C; border-radius:6px; transform-origin:0 50%; border:3px solid #1D2130; }
-#m-pen { left:0; top:0; }
+#m-cardw { left:254px; top:544px; transform-origin:50% 100%; }
+#m-drift, #m-bdrift { transform-origin:504px 760px; }
+#m-sheet { left:214px; top:290px; width:580px; height:800px; background:#E6DCCB; border:6px solid #1D2130; border-radius:30px; box-shadow:8px 8px 0 #1D2130; }
+.m-row { left:60px; font-size:76px; }
+.m-line { left:60px; width:448px; height:6px; background:#1D2130; opacity:.35; border-radius:3px; }
+.m-strike { left:46px; height:16px; background:#E5533C; border-radius:8px; transform-origin:0 50%; border:3px solid #1D2130; }
 
   </style>
   <div id="root" data-composition-id="minus" data-width="1080" data-height="1920">
 
-<div id="m-a" class="abs" style="inset:0">
+<div id="m-a" class="abs full"><div id="m-drift" class="abs full">
   <div id="m-klabel" class="abs lbl ctr">Kontostand</div>
   <div id="m-bal" class="abs hl ctr tab">230 €</div>
-  <div id="m-cardw" class="abs"><svg class="sh " viewBox="-8 -8 436 286" width="300" height="197">
-<rect x="0" y="0" width="420" height="270" rx="34" fill="#5A9BD8" stroke="#1D2130" stroke-width="6"/>
-<rect x="40" y="70" width="84" height="64" rx="12" fill="#F2B33D" stroke="#1D2130" stroke-width="6"/>
-<path d="M40 102 H124 M82 70 V134" stroke="#1D2130" stroke-width="4"/>
+  <div id="m-cardw" class="abs"><svg class="sh" viewBox="-8 -8 436 286" width="500" height="328" style="overflow:visible">
+<rect x="0" y="0" width="420" height="270" rx="34" fill="#5A9BD8" stroke="#1D2130" stroke-width="5.04"/>
+<rect x="40" y="70" width="84" height="64" rx="12" fill="#F2B33D" stroke="#1D2130" stroke-width="5.04"/>
+<path d="M40 102 H124 M82 70 V134" stroke="#1D2130" stroke-width="3.53"/>
 <path d="M40 214 H170" stroke="#1D2130" stroke-width="8" stroke-linecap="round" opacity=".35"/>
-<circle cx="258" cy="118" r="13" fill="#1D2130"/><circle cx="336" cy="118" r="13" fill="#1D2130"/><path id="m-c-neutral" d="M266.0 176 L328.0 176" fill="none" stroke="#1D2130" stroke-width="6" stroke-linecap="round" opacity="1"/><path id="m-c-frown" d="M266.0 184 Q297 162 328.0 184" fill="none" stroke="#1D2130" stroke-width="6" stroke-linecap="round" opacity="0"/><path id="m-c-smile" d="M266.0 170 Q297 198 328.0 170" fill="none" stroke="#1D2130" stroke-width="6" stroke-linecap="round" opacity="0"/><path id="m-c-shock" d="M266.0 180 q15.5 -14 31.0 0 q15.5 14 31.0 0" fill="none" stroke="#1D2130" stroke-width="6" stroke-linecap="round" opacity="0"/>
+<circle cx="258" cy="118" r="13" fill="#1D2130"/><circle cx="336" cy="118" r="13" fill="#1D2130"/><path id="m-c-neutral" d="M266.0 176 L328.0 176" fill="none" stroke="#1D2130" stroke-width="5.04" stroke-linecap="round" opacity="1"/><path id="m-c-frown" d="M266.0 184 Q297 162 328.0 184" fill="none" stroke="#1D2130" stroke-width="5.04" stroke-linecap="round" opacity="0"/><path id="m-c-smile" d="M266.0 170 Q297 198 328.0 170" fill="none" stroke="#1D2130" stroke-width="5.04" stroke-linecap="round" opacity="0"/><path id="m-c-shock" d="M266.0 180 q15.5 -14 31.0 0 q15.5 14 31.0 0" fill="none" stroke="#1D2130" stroke-width="5.04" stroke-linecap="round" opacity="0"/>
 </svg></div>
-  <div id="m-d1" class="abs lbl">1</div>
-  <div id="m-d30" class="abs lbl">30</div>
-  <div id="m-strip" class="abs"><div id="m-fill" class="abs"></div><div class="abs" style="inset:0"><div class="abs" style="left:20.1px;top:0;width:3px;height:16px;background:#1D2130;opacity:.45"></div><div class="abs" style="left:41.7px;top:0;width:3px;height:16px;background:#1D2130;opacity:.45"></div><div class="abs" style="left:63.3px;top:0;width:3px;height:16px;background:#1D2130;opacity:.45"></div><div class="abs" style="left:84.9px;top:0;width:3px;height:16px;background:#1D2130;opacity:.45"></div><div class="abs" style="left:106.5px;top:0;width:3px;height:16px;background:#1D2130;opacity:.45"></div><div class="abs" style="left:128.1px;top:0;width:3px;height:16px;background:#1D2130;opacity:.45"></div><div class="abs" style="left:149.7px;top:0;width:3px;height:16px;background:#1D2130;opacity:.45"></div><div class="abs" style="left:171.3px;top:0;width:3px;height:16px;background:#1D2130;opacity:.45"></div><div class="abs" style="left:192.9px;top:0;width:3px;height:16px;background:#1D2130;opacity:.45"></div><div class="abs" style="left:214.5px;top:0;width:3px;height:16px;background:#1D2130;opacity:.45"></div><div class="abs" style="left:236.1px;top:0;width:3px;height:16px;background:#1D2130;opacity:.45"></div><div class="abs" style="left:257.7px;top:0;width:3px;height:16px;background:#1D2130;opacity:.45"></div><div class="abs" style="left:279.3px;top:0;width:3px;height:16px;background:#1D2130;opacity:.45"></div><div class="abs" style="left:300.9px;top:0;width:3px;height:16px;background:#1D2130;opacity:.45"></div><div class="abs" style="left:322.5px;top:0;width:3px;height:16px;background:#1D2130;opacity:.45"></div><div class="abs" style="left:344.1px;top:0;width:3px;height:16px;background:#1D2130;opacity:.45"></div><div class="abs" style="left:365.7px;top:0;width:3px;height:16px;background:#1D2130;opacity:.45"></div><div class="abs" style="left:387.3px;top:0;width:3px;height:16px;background:#1D2130;opacity:.45"></div><div class="abs" style="left:408.9px;top:0;width:3px;height:16px;background:#1D2130;opacity:.45"></div><div class="abs" style="left:430.5px;top:0;width:3px;height:16px;background:#1D2130;opacity:.45"></div><div class="abs" style="left:452.1px;top:0;width:3px;height:16px;background:#1D2130;opacity:.45"></div><div class="abs" style="left:473.7px;top:0;width:3px;height:16px;background:#1D2130;opacity:.45"></div><div class="abs" style="left:495.3px;top:0;width:3px;height:16px;background:#1D2130;opacity:.45"></div><div class="abs" style="left:516.9px;top:0;width:3px;height:16px;background:#1D2130;opacity:.45"></div><div class="abs" style="left:538.5px;top:0;width:3px;height:16px;background:#1D2130;opacity:.45"></div><div class="abs" style="left:560.1px;top:0;width:3px;height:16px;background:#1D2130;opacity:.45"></div><div class="abs" style="left:581.7px;top:0;width:3px;height:16px;background:#1D2130;opacity:.45"></div><div class="abs" style="left:603.3px;top:0;width:3px;height:16px;background:#1D2130;opacity:.45"></div><div class="abs" style="left:624.9px;top:0;width:3px;height:16px;background:#1D2130;opacity:.45"></div></div></div>
-  <div id="m-mk" class="abs">
-    <svg width="44" height="30" viewBox="0 0 44 30" style="display:block;margin:0 auto"><path d="M22 3 L41 27 L3 27 Z" fill="#1D2130"/></svg>
-    <span class="pill lbl" id="m-day">Tag 5</span>
+  
+  <div id="m-strip" class="abs" style="left:124px;top:920px;width:760px;height:120px;border:6px solid #1D2130;border-radius:60px;background:#F3EDE2;overflow:hidden;box-shadow:8px 8px 0 #1D2130;transform-origin:50% 50%">
+    <div id="m-fill" class="abs" style="left:0;top:0;width:100%;height:100%;background:#F2B33D;transform-origin:0 50%"></div>
+    <div id="m-red" class="abs" style="left:0;top:0;width:100%;height:100%;background:#E5533C;transform-origin:100% 50%"></div>
+    <div class="abs" style="inset:0"><div class="abs" style="left:23.4px;top:0;width:4px;height:24px;background:#1D2130;opacity:.4"></div><div class="abs" style="left:48.4px;top:0;width:4px;height:24px;background:#1D2130;opacity:.4"></div><div class="abs" style="left:73.3px;top:0;width:4px;height:24px;background:#1D2130;opacity:.4"></div><div class="abs" style="left:98.2px;top:0;width:4px;height:24px;background:#1D2130;opacity:.4"></div><div class="abs" style="left:123.2px;top:0;width:4px;height:24px;background:#1D2130;opacity:.4"></div><div class="abs" style="left:148.1px;top:0;width:4px;height:24px;background:#1D2130;opacity:.4"></div><div class="abs" style="left:173.0px;top:0;width:4px;height:24px;background:#1D2130;opacity:.4"></div><div class="abs" style="left:198.0px;top:0;width:4px;height:24px;background:#1D2130;opacity:.4"></div><div class="abs" style="left:222.9px;top:0;width:4px;height:24px;background:#1D2130;opacity:.4"></div><div class="abs" style="left:247.8px;top:0;width:4px;height:24px;background:#1D2130;opacity:.4"></div><div class="abs" style="left:272.8px;top:0;width:4px;height:24px;background:#1D2130;opacity:.4"></div><div class="abs" style="left:297.7px;top:0;width:4px;height:24px;background:#1D2130;opacity:.4"></div><div class="abs" style="left:322.6px;top:0;width:4px;height:24px;background:#1D2130;opacity:.4"></div><div class="abs" style="left:347.6px;top:0;width:4px;height:24px;background:#1D2130;opacity:.4"></div><div class="abs" style="left:372.5px;top:0;width:4px;height:24px;background:#1D2130;opacity:.4"></div><div class="abs" style="left:397.4px;top:0;width:4px;height:24px;background:#1D2130;opacity:.4"></div><div class="abs" style="left:422.4px;top:0;width:4px;height:24px;background:#1D2130;opacity:.4"></div><div class="abs" style="left:447.3px;top:0;width:4px;height:24px;background:#1D2130;opacity:.4"></div><div class="abs" style="left:472.2px;top:0;width:4px;height:24px;background:#1D2130;opacity:.4"></div><div class="abs" style="left:497.2px;top:0;width:4px;height:24px;background:#1D2130;opacity:.4"></div><div class="abs" style="left:522.1px;top:0;width:4px;height:24px;background:#1D2130;opacity:.4"></div><div class="abs" style="left:547.0px;top:0;width:4px;height:24px;background:#1D2130;opacity:.4"></div><div class="abs" style="left:572.0px;top:0;width:4px;height:24px;background:#1D2130;opacity:.4"></div><div class="abs" style="left:596.9px;top:0;width:4px;height:24px;background:#1D2130;opacity:.4"></div><div class="abs" style="left:621.8px;top:0;width:4px;height:24px;background:#1D2130;opacity:.4"></div><div class="abs" style="left:646.8px;top:0;width:4px;height:24px;background:#1D2130;opacity:.4"></div><div class="abs" style="left:671.7px;top:0;width:4px;height:24px;background:#1D2130;opacity:.4"></div><div class="abs" style="left:696.6px;top:0;width:4px;height:24px;background:#1D2130;opacity:.4"></div><div class="abs" style="left:721.6px;top:0;width:4px;height:24px;background:#1D2130;opacity:.4"></div></div>
   </div>
-</div>
-<div id="m-b" class="abs" style="inset:0">
+  <svg id="m-tri" class="abs" style="left:220.2px;top:880px" width="44" height="34" viewBox="0 0 44 34"><path d="M3 3 L41 3 L22 31 Z" fill="#1D2130"/></svg>
+  <div id="m-pill" class="abs" style="left:136.0px;top:938px"><span class="pill lbl" id="m-day" style="font-size:56px;padding:0 24px 4px">Tag 5</span></div>
+</div></div>
+<div id="m-b" class="abs full"><div id="m-bdrift" class="abs full">
   <div id="m-sheet" class="abs">
-    <svg class="abs" style="left:132px;top:44px" width="220" height="150" viewBox="0 0 220 150"><circle cx="70" cy="60" r="13" fill="#1D2130"/><circle cx="150" cy="60" r="13" fill="#1D2130"/><path id="m-f-neutral" d="M80.0 112 L140.0 112" fill="none" stroke="#1D2130" stroke-width="6" stroke-linecap="round" opacity="1"/><path id="m-f-frown" d="M80.0 120 Q110 98 140.0 120" fill="none" stroke="#1D2130" stroke-width="6" stroke-linecap="round" opacity="0"/><path id="m-f-smile" d="M80.0 106 Q110 134 140.0 106" fill="none" stroke="#1D2130" stroke-width="6" stroke-linecap="round" opacity="0"/><path id="m-f-shock" d="M80.0 116 q15.0 -14 30.0 0 q15.0 14 30.0 0" fill="none" stroke="#1D2130" stroke-width="6" stroke-linecap="round" opacity="0"/></svg>
-    <div id="m-r1" class="abs lbl">Antrag</div>
-    <div class="abs m-line" style="top:352px"></div>
-    <div id="m-r2" class="abs lbl">Unterschrift</div>
-    <div class="abs m-line" style="top:530px"></div>
-    <div id="m-s1" class="abs m-strike" style="top:300px;width:236px"></div>
-    <div id="m-s2" class="abs m-strike" style="top:478px;width:386px"></div>
-    <div class="abs" style="left:48px;top:600px;width:376px;height:6px;border-top:6px dashed #1D2130;opacity:.5"></div>
-    <div id="m-penw" class="abs" style="left:40px;top:306px">
-      <svg id="m-pen" class="abs sh" width="60" height="250" viewBox="0 0 60 250" style="left:-6px;top:-246px;transform-origin:6px 246px">
+    <svg class="abs" style="left:170px;top:40px" width="240" height="170" viewBox="0 0 220 150"><circle cx="70" cy="60" r="13" fill="#1D2130"/><circle cx="150" cy="60" r="13" fill="#1D2130"/><path id="m-f-neutral" d="M80.0 112 L140.0 112" fill="none" stroke="#1D2130" stroke-width="6" stroke-linecap="round" opacity="1"/><path id="m-f-frown" d="M80.0 120 Q110 98 140.0 120" fill="none" stroke="#1D2130" stroke-width="6" stroke-linecap="round" opacity="0"/><path id="m-f-smile" d="M80.0 106 Q110 134 140.0 106" fill="none" stroke="#1D2130" stroke-width="6" stroke-linecap="round" opacity="0"/><path id="m-f-shock" d="M80.0 116 q15.0 -14 30.0 0 q15.0 14 30.0 0" fill="none" stroke="#1D2130" stroke-width="6" stroke-linecap="round" opacity="0"/></svg>
+    <div id="m-r1" class="abs lbl m-row" style="top:290px">Antrag</div>
+    <div class="abs m-line" style="top:390px"></div>
+    <div id="m-r2" class="abs lbl m-row" style="top:470px">Unterschrift</div>
+    <div class="abs m-line" style="top:570px"></div>
+    <div id="m-s1" class="abs m-strike" style="top:342px;width:290px"></div>
+    <div id="m-s2" class="abs m-strike" style="top:522px;width:478px"></div>
+    <div class="abs" style="left:60px;top:670px;width:448px;height:0;border-top:6px dashed #1D2130;opacity:.5"></div>
+    <div id="m-penw" class="abs" style="left:50px;top:350px">
+      <svg id="m-pen" class="abs sh" width="60" height="246" viewBox="0 0 60 250" style="left:-8px;top:-242px;transform-origin:8px 242px;overflow:visible">
         <path d="M8 246 L2 214 L22 214 Z" fill="#1D2130"/>
-        <rect x="2" y="40" width="40" height="176" rx="6" fill="#F2B33D" stroke="#1D2130" stroke-width="6" transform="rotate(0)"/>
-        <rect x="2" y="8" width="40" height="36" rx="10" fill="#E5533C" stroke="#1D2130" stroke-width="6"/>
+        <rect x="2" y="40" width="40" height="176" rx="6" fill="#F2B33D" stroke="#1D2130" stroke-width="5"/>
+        <rect x="2" y="8" width="40" height="36" rx="10" fill="#E5533C" stroke="#1D2130" stroke-width="5"/>
       </svg>
     </div>
   </div>
-</div>
+</div></div>
 
   </div>
   <script>
@@ -76,17 +71,30 @@ const pop = (tl, sel, t, extra) => tl.fromTo(sel, Object.assign({scale:0.4, opac
 const mouth = (tl, p, from, to, t) => { tl.set('#'+p+'-'+from, {opacity:0}, t); tl.set('#'+p+'-'+to, {opacity:1}, t); };
 const euro = v => { const r = Math.round(v); const a = Math.abs(r).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.'); return (r < 0 ? '\u2212' : '') + a + ' \u20ac'; };
 const $ = s => document.querySelector(s);
+const bump = (tl, sel, t, s) => { tl.fromTo(sel, {scale:1}, {scale:s||1.08, duration:0.1, ease:'power2.out', immediateRender:false}, t); tl.to(sel, {scale:1, duration:0.2, ease:'back.out(2.5)'}, t + 0.1); };
+const hop = (tl, sel, t, h) => { tl.fromTo(sel, {y:0}, {y:-(h||40), duration:0.15, ease:'power2.out', immediateRender:false}, t); tl.to(sel, {y:0, duration:0.3, ease:'bounce.out'}, t + 0.15); };
+const shake = (tl, sel, t, a) => { a = a||14; tl.fromTo(sel, {x:0}, {keyframes:[{x:-a,duration:0.05},{x:a*0.8,duration:0.05},{x:-a*0.4,duration:0.05},{x:0,duration:0.06}], immediateRender:false}, t); };
+const whipIn = (tl, sel, t) => tl.fromTo(sel, {x:1100, filter:'blur(10px)'}, {x:0, filter:'blur(0px)', duration:0.42, ease:'power3.out'}, t);
+const whipOut = (tl, sel, t) => tl.fromTo(sel, {x:0, filter:'blur(0px)'}, {x:-1100, filter:'blur(10px)', duration:0.3, ease:'power3.in', immediateRender:false}, t);
 
     const tl = gsap.timeline({ paused: true });
 
-    // part A: entrance (whip from right)
-    tl.fromTo('#m-a', {x:1100, filter:'blur(10px)'}, {x:0, filter:'blur(0px)', duration:0.42, ease:'power3.out'}, 0.06);
-    tl.fromTo('#m-b', {opacity:0}, {opacity:0, duration:0.01}, 0);
-    const dx = d => 120 + 660*(d-0.5)/30 - 120;
+
+    const dayX = d => 124 + 6 + (760-12)*(d-0.5)/30;
+    const place = (pre, d) => {
+      $('#'+pre+'-day').textContent = 'Tag ' + Math.round(d);
+      const x = dayX(d);
+      $('#'+pre+'-tri').style.left = (x - 22) + 'px';
+      $('#'+pre+'-pill').style.left = Math.min(Math.max(x - 123.1, 136), 776 - 246.1) + 'px';
+    };
+
+    whipIn(tl, '#m-a', 0.06);
+    tl.fromTo('#m-drift', {scale:1}, {scale:1.03, duration:4.284, ease:'none'}, 0);
+    tl.fromTo('#m-b', {x:1100}, {x:1100, duration:0.01}, 0);
+    tl.fromTo('#m-red', {scaleX:0}, {scaleX:0, duration:0.01}, 0);
     const day = {d:5};
-    tl.fromTo('#m-mk', {x:dx(5)}, {x:dx(24), duration:3.0, ease:'power1.inOut'}, 0.4);
+    tl.fromTo(day, {d:5}, {d:24, duration:3.0, ease:'power1.inOut', onUpdate:()=>place('m', day.d)}, 0.4);
     tl.fromTo('#m-fill', {scaleX:4.5/30}, {scaleX:23.5/30, duration:3.0, ease:'power1.inOut'}, 0.4);
-    tl.fromTo(day, {d:5}, {d:24, duration:3.0, ease:'power1.inOut', onUpdate:()=>{ $('#m-day').textContent = 'Tag ' + Math.round(day.d); }}, 0.4);
     const bal = {v:230};
     const t0 = 1.224, t1 = 3.522;
     tl.fromTo(bal, {v:230}, {v:-180, duration:t1-t0, ease:'none', onUpdate:()=>{ $('#m-bal').textContent = euro(bal.v); }}, t0);
@@ -94,23 +102,28 @@ const $ = s => document.querySelector(s);
     tl.to('#m-fill', {backgroundColor:'#E5533C', duration:0.3}, t1 - 0.2);
     mouth(tl, 'm-c', 'neutral', 'frown', t0);
     mouth(tl, 'm-c', 'frown', 'shock', t1);
-    tl.fromTo('#m-cardw', {y:0, rotation:0}, {y:-46, rotation:-6, duration:0.16, ease:'power2.out'}, t1);
+    tl.fromTo('#m-cardw', {y:0, rotation:0}, {y:-50, rotation:-6, duration:0.16, ease:'power2.out'}, t1);
     tl.to('#m-cardw', {y:0, rotation:0, duration:0.35, ease:'back.out(2.5)'}, t1 + 0.16);
     tl.fromTo('#m-bal', {scale:1}, {scale:1.08, duration:0.4, ease:'power3.out'}, t1);
-    // part A out, part B (form) in
-    tl.fromTo('#m-a', {scale:1, opacity:1, filter:'blur(0px)'}, {opacity:0, scale:0.9, filter:'blur(8px)', duration:0.25, ease:'power3.in', immediateRender:false}, 4.064);
-    tl.fromTo('#m-b', {opacity:0, y:320}, {opacity:1, y:0, duration:0.38, ease:'back.out(1.6)', immediateRender:false}, 4.284);
-    tl.fromTo('#m-pen', {rotation:28}, {rotation:28, duration:0.01}, 0);
+    shake(tl, '#m-strip', t1 + 0.1, 10);
+    // Wisch zum Formular
+    whipOut(tl, '#m-a', 4.044);
+    tl.set('#m-a', {autoAlpha:0}, 4.364);
+    tl.set('#m-b', {autoAlpha:0}, 0);
+    tl.set('#m-b', {autoAlpha:1}, 4.184);
+    whipIn(tl, '#m-b', 4.184);
+    tl.fromTo('#m-bdrift', {scale:1}, {scale:1.03, duration:2.450, ease:'none'}, 4.284);
+    tl.fromTo('#m-pen', {rotation:34}, {rotation:34, duration:0.01}, 0);
     const s1 = 4.544, s2 = 5.320;
     tl.fromTo('#m-s1', {scaleX:0}, {scaleX:1, duration:0.4, ease:'power2.inOut'}, s1);
-    tl.fromTo('#m-penw', {x:0, y:0}, {x:236, y:0, duration:0.4, ease:'power2.inOut'}, s1);
-    tl.to('#m-penw', {x:0, y:178, duration:0.3, ease:'power2.inOut'}, s1 + 0.45);
+    tl.fromTo('#m-penw', {x:0, y:0}, {x:290, y:0, duration:0.4, ease:'power2.inOut'}, s1);
+    tl.to('#m-penw', {x:0, y:180, duration:0.3, ease:'power2.inOut'}, s1 + 0.45);
     tl.fromTo('#m-s2', {scaleX:0}, {scaleX:1, duration:0.5, ease:'power2.inOut'}, s2);
-    tl.to('#m-penw', {x:386, duration:0.5, ease:'power2.inOut'}, s2);
+    tl.to('#m-penw', {x:478, duration:0.5, ease:'power2.inOut'}, s2);
     mouth(tl, 'm-f', 'neutral', 'smile', s1);
-    // pen strikes itself out and drops
-    tl.to('#m-pen', {rotation:120, y:160, opacity:0, duration:0.45, ease:'power3.in'}, s2 + 0.6);
-    tl.fromTo('#m-b', {x:0, filter:'blur(0px)'}, {x:-1100, filter:'blur(10px)', duration:0.3, ease:'power3.in', immediateRender:false}, 6.114);
+    tl.to('#m-pen', {rotation:120, y:200, opacity:0, duration:0.45, ease:'power3.in'}, s2 + 0.6);
+    hop(tl, '#m-sheet', s2 + 0.75, 24);
+    whipOut(tl, '#m-b', 6.114);
 
     window.__timelines["minus"] = tl;
   })();

@@ -6,58 +6,54 @@
 .hl { font-family:'Archivo Black', sans-serif; color:#1D2130; line-height:1.04; }
 .lbl { font-family:'Nunito', sans-serif; font-weight:900; color:#1D2130; font-size:52px; line-height:1.15; }
 .ctr { left:120px; width:768px; text-align:center; }
-.sh { filter: drop-shadow(8px 8px 0 #1D2130); overflow:visible; }
+.sh { filter: drop-shadow(8px 8px 0 #1D2130); }
 .pill { display:inline-block; padding:4px 28px 8px; border:6px solid #1D2130; border-radius:999px; background:#F2B33D; box-shadow:8px 8px 0 #1D2130; }
 .tab { font-variant-numeric: tabular-nums; }
+.full { left:0; top:0; width:1080px; height:1920px; }
 
 
-#v-panel { inset:0; background:#E6DCCB; }
-#v-title { top:300px; }
-#v-cardw { left:170px; top:990px; transform-origin:50% 50%; }
-#v-bankw { left:700px; top:968px; }
+#v-panel { background:#E6DCCB; }
+#v-title { top:312px; font-size:62px; }
+#v-drift { transform-origin:504px 760px; }
+#v-cardw { left:314px; top:888px; transform-origin:50% 100%; }
 
   </style>
   <div id="root" data-composition-id="vergleich" data-width="1080" data-height="1920">
 
-<div id="v-stage" class="abs" style="inset:0">
-  <div id="v-panel" class="abs"></div>
-  <div id="v-title" class="abs lbl ctr" style="font-size:60px">Zinsen pro Jahr</div>
+<div id="v-stage" class="abs full">
+  <div id="v-panel" class="abs full"></div>
+  <div id="v-drift" class="abs full">
+  <div id="v-title" class="abs lbl ctr">Zinsen pro Jahr</div>
   
-  <div id="v-r0" class="abs" style="left:120px;top:420px;width:660px;height:180px;transform-origin:0 70%">
-    <div id="v-n0" class="abs lbl" style="left:0;top:0;font-size:56px;transform-origin:0 50%">EZB-Leitzins</div>
-    <div id="v-v0" class="abs hl tab" style="right:0;top:2px;font-size:64px;text-align:right;transform-origin:100% 50%">2,65 %</div>
-    <div class="abs" style="left:0;top:84px;width:652px;height:76px;border:6px solid #1D2130;border-radius:38px;background:#F3EDE2;overflow:hidden;box-shadow:8px 8px 0 #1D2130" id="v-t0">
+  <div id="v-r0" class="abs" style="left:140px;top:392px;width:728px;height:150px">
+    <div id="v-n0" class="abs lbl" style="left:0;top:0;font-size:58px;transform-origin:0 50%">EZB-Leitzins</div>
+    <div id="v-v0" class="abs hl tab" style="right:0;top:2px;font-size:64px;text-align:right;transform-origin:100% 50%">0 %</div>
+    <div id="v-t0" class="abs" style="left:0;top:80px;width:720px;height:72px;border:6px solid #1D2130;border-radius:36px;background:#F3EDE2;overflow:hidden;box-shadow:8px 8px 0 #1D2130;transform-origin:0 50%">
       <div id="v-f0" class="abs" style="left:0;top:0;width:100%;height:100%;background:#1E9E6A;transform-origin:0 50%;border-right:6px solid #1D2130"></div>
     </div>
   </div>
-  <div id="v-r1" class="abs" style="left:120px;top:616px;width:660px;height:180px;transform-origin:0 70%">
-    <div id="v-n1" class="abs lbl" style="left:0;top:0;font-size:56px;transform-origin:0 50%">Ø Ratenkredit</div>
-    <div id="v-v1" class="abs hl tab" style="right:0;top:2px;font-size:64px;text-align:right;transform-origin:100% 50%">8,9 %</div>
-    <div class="abs" style="left:0;top:84px;width:652px;height:76px;border:6px solid #1D2130;border-radius:38px;background:#F3EDE2;overflow:hidden;box-shadow:8px 8px 0 #1D2130" id="v-t1">
+  <div id="v-r1" class="abs" style="left:140px;top:548px;width:728px;height:150px">
+    <div id="v-n1" class="abs lbl" style="left:0;top:0;font-size:58px;transform-origin:0 50%">Ø Ratenkredit</div>
+    <div id="v-v1" class="abs hl tab" style="right:0;top:2px;font-size:64px;text-align:right;transform-origin:100% 50%">0 %</div>
+    <div id="v-t1" class="abs" style="left:0;top:80px;width:720px;height:72px;border:6px solid #1D2130;border-radius:36px;background:#F3EDE2;overflow:hidden;box-shadow:8px 8px 0 #1D2130;transform-origin:0 50%">
       <div id="v-f1" class="abs" style="left:0;top:0;width:100%;height:100%;background:#5A9BD8;transform-origin:0 50%;border-right:6px solid #1D2130"></div>
     </div>
   </div>
-  <div id="v-r2" class="abs" style="left:120px;top:812px;width:660px;height:180px;transform-origin:0 70%">
-    <div id="v-n2" class="abs lbl" style="left:0;top:0;font-size:56px;transform-origin:0 50%">Ø Dispo</div>
-    <div id="v-v2" class="abs hl tab" style="right:0;top:2px;font-size:64px;text-align:right;transform-origin:100% 50%">11,3 %</div>
-    <div class="abs" style="left:0;top:84px;width:652px;height:76px;border:6px solid #1D2130;border-radius:38px;background:#F3EDE2;overflow:hidden;box-shadow:8px 8px 0 #1D2130" id="v-t2">
+  <div id="v-r2" class="abs" style="left:140px;top:704px;width:728px;height:150px">
+    <div id="v-n2" class="abs lbl" style="left:0;top:0;font-size:58px;transform-origin:0 50%">Ø Dispo</div>
+    <div id="v-v2" class="abs hl tab" style="right:0;top:2px;font-size:64px;text-align:right;transform-origin:100% 50%">0 %</div>
+    <div id="v-t2" class="abs" style="left:0;top:80px;width:720px;height:72px;border:6px solid #1D2130;border-radius:36px;background:#F3EDE2;overflow:hidden;box-shadow:8px 8px 0 #1D2130;transform-origin:0 50%">
       <div id="v-f2" class="abs" style="left:0;top:0;width:100%;height:100%;background:#E5533C;transform-origin:0 50%;border-right:6px solid #1D2130"></div>
     </div>
   </div>
-  <div id="v-cardw" class="abs"><svg class="sh " viewBox="-8 -8 436 286" width="190" height="125">
-<rect x="0" y="0" width="420" height="270" rx="34" fill="#5A9BD8" stroke="#1D2130" stroke-width="6"/>
-<rect x="40" y="70" width="84" height="64" rx="12" fill="#F2B33D" stroke="#1D2130" stroke-width="6"/>
-<path d="M40 102 H124 M82 70 V134" stroke="#1D2130" stroke-width="4"/>
+  <div id="v-cardw" class="abs"><svg class="sh" viewBox="-8 -8 436 286" width="380" height="249" style="overflow:visible">
+<rect x="0" y="0" width="420" height="270" rx="34" fill="#5A9BD8" stroke="#1D2130" stroke-width="6.63"/>
+<rect x="40" y="70" width="84" height="64" rx="12" fill="#F2B33D" stroke="#1D2130" stroke-width="6.63"/>
+<path d="M40 102 H124 M82 70 V134" stroke="#1D2130" stroke-width="4.64"/>
 <path d="M40 214 H170" stroke="#1D2130" stroke-width="8" stroke-linecap="round" opacity=".35"/>
-<circle cx="258" cy="118" r="13" fill="#1D2130"/><circle cx="336" cy="118" r="13" fill="#1D2130"/><path id="v-c-neutral" d="M266.0 176 L328.0 176" fill="none" stroke="#1D2130" stroke-width="6" stroke-linecap="round" opacity="1"/><path id="v-c-frown" d="M266.0 184 Q297 162 328.0 184" fill="none" stroke="#1D2130" stroke-width="6" stroke-linecap="round" opacity="0"/><path id="v-c-smile" d="M266.0 170 Q297 198 328.0 170" fill="none" stroke="#1D2130" stroke-width="6" stroke-linecap="round" opacity="0"/><path id="v-c-shock" d="M266.0 180 q15.5 -14 31.0 0 q15.5 14 31.0 0" fill="none" stroke="#1D2130" stroke-width="6" stroke-linecap="round" opacity="0"/>
+<circle cx="258" cy="118" r="13" fill="#1D2130"/><circle cx="336" cy="118" r="13" fill="#1D2130"/><path id="v-c-neutral" d="M266.0 176 L328.0 176" fill="none" stroke="#1D2130" stroke-width="6.631578947368421" stroke-linecap="round" opacity="1"/><path id="v-c-frown" d="M266.0 184 Q297 162 328.0 184" fill="none" stroke="#1D2130" stroke-width="6.631578947368421" stroke-linecap="round" opacity="0"/><path id="v-c-smile" d="M266.0 170 Q297 198 328.0 170" fill="none" stroke="#1D2130" stroke-width="6.631578947368421" stroke-linecap="round" opacity="0"/><path id="v-c-shock" d="M266.0 180 q15.5 -14 31.0 0 q15.5 14 31.0 0" fill="none" stroke="#1D2130" stroke-width="6.631578947368421" stroke-linecap="round" opacity="0"/>
 </svg></div>
-  <div id="v-bankw" class="abs"><svg class="sh" viewBox="-10 -10 380 400" width="130" height="137">
-<path d="M10 128 L180 18 L350 128 Z" fill="#5A9BD8" stroke="#1D2130" stroke-width="6" stroke-linejoin="round"/>
-<rect x="18" y="128" width="324" height="44" rx="6" fill="#E6DCCB" stroke="#1D2130" stroke-width="6"/>
-<rect x="48" y="178" width="38" height="150" rx="6" fill="#F3EDE2" stroke="#1D2130" stroke-width="6"/><rect x="128" y="178" width="38" height="150" rx="6" fill="#F3EDE2" stroke="#1D2130" stroke-width="6"/><rect x="214" y="178" width="38" height="150" rx="6" fill="#F3EDE2" stroke="#1D2130" stroke-width="6"/><rect x="294" y="178" width="38" height="150" rx="6" fill="#F3EDE2" stroke="#1D2130" stroke-width="6"/>
-<rect x="6" y="328" width="348" height="40" rx="8" fill="#E6DCCB" stroke="#1D2130" stroke-width="6"/>
-<circle cx="150" cy="80" r="10" fill="#1D2130"/><circle cx="210" cy="80" r="10" fill="#1D2130"/><path id="v-k-neutral" d="M160.0 106 L200.0 106" fill="none" stroke="#1D2130" stroke-width="6" stroke-linecap="round" opacity="0"/><path id="v-k-frown" d="M160.0 114 Q180 92 200.0 114" fill="none" stroke="#1D2130" stroke-width="6" stroke-linecap="round" opacity="0"/><path id="v-k-smile" d="M160.0 100 Q180 128 200.0 100" fill="none" stroke="#1D2130" stroke-width="6" stroke-linecap="round" opacity="1"/><path id="v-k-shock" d="M160.0 110 q10.0 -14 20.0 0 q10.0 14 20.0 0" fill="none" stroke="#1D2130" stroke-width="6" stroke-linecap="round" opacity="0"/>
-</svg></div>
+  </div>
 </div>
 
   </div>
@@ -68,39 +64,53 @@ const pop = (tl, sel, t, extra) => tl.fromTo(sel, Object.assign({scale:0.4, opac
 const mouth = (tl, p, from, to, t) => { tl.set('#'+p+'-'+from, {opacity:0}, t); tl.set('#'+p+'-'+to, {opacity:1}, t); };
 const euro = v => { const r = Math.round(v); const a = Math.abs(r).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.'); return (r < 0 ? '\u2212' : '') + a + ' \u20ac'; };
 const $ = s => document.querySelector(s);
+const bump = (tl, sel, t, s) => { tl.fromTo(sel, {scale:1}, {scale:s||1.08, duration:0.1, ease:'power2.out', immediateRender:false}, t); tl.to(sel, {scale:1, duration:0.2, ease:'back.out(2.5)'}, t + 0.1); };
+const hop = (tl, sel, t, h) => { tl.fromTo(sel, {y:0}, {y:-(h||40), duration:0.15, ease:'power2.out', immediateRender:false}, t); tl.to(sel, {y:0, duration:0.3, ease:'bounce.out'}, t + 0.15); };
+const shake = (tl, sel, t, a) => { a = a||14; tl.fromTo(sel, {x:0}, {keyframes:[{x:-a,duration:0.05},{x:a*0.8,duration:0.05},{x:-a*0.4,duration:0.05},{x:0,duration:0.06}], immediateRender:false}, t); };
+const whipIn = (tl, sel, t) => tl.fromTo(sel, {x:1100, filter:'blur(10px)'}, {x:0, filter:'blur(0px)', duration:0.42, ease:'power3.out'}, t);
+const whipOut = (tl, sel, t) => tl.fromTo(sel, {x:0, filter:'blur(0px)'}, {x:-1100, filter:'blur(10px)', duration:0.3, ease:'power3.in', immediateRender:false}, t);
 
     const tl = gsap.timeline({ paused: true });
 
     tl.fromTo('#v-panel', {clipPath:'inset(0% 100% 0% 0%)'}, {clipPath:'inset(0% 0% 0% 0%)', duration:0.42, ease:'power2.inOut'}, 0);
-    pop(tl, '#v-title', 0.35);
+    tl.fromTo('#v-drift', {scale:1}, {scale:1.025, duration:13.194, ease:'none'}, 0);
+    pop(tl, '#v-title', 0.25);
     for (let i=0;i<3;i++) {
-      tl.fromTo('#v-t'+i, {scaleX:0, transformOrigin:'0% 50%'}, {scaleX:1, duration:0.4, ease:'back.out(1.4)'}, 0.55 + i*0.12);
-      tl.fromTo('#v-f'+i, {scaleX:0}, {scaleX:0, duration:0.01}, 0);
-      tl.fromTo('#v-n'+i, {opacity:0}, {opacity:0, duration:0.01}, 0);
+      tl.fromTo('#v-n'+i, {opacity:0, x:-60}, {opacity:1, x:0, duration:0.35, ease:'back.out(1.6)'}, 0.35 + i*0.12);
+      tl.fromTo('#v-t'+i, {scaleX:0}, {scaleX:1, duration:0.4, ease:'back.out(1.4)'}, 0.45 + i*0.12);
       tl.fromTo('#v-v'+i, {opacity:0}, {opacity:0, duration:0.01}, 0);
+      tl.fromTo('#v-f'+i, {scaleX:0}, {scaleX:0, duration:0.01}, 0);
     }
-    pop(tl, '#v-cardw', 0.9);
-    pop(tl, '#v-bankw', 3.045);
+    tl.fromTo('#v-cardw', {y:500}, {y:0, duration:0.45, ease:'back.out(1.4)'}, 0.5);
+    hop(tl, '#v-cardw', 1.004, 30);
+    mouth(tl, 'v-c', 'neutral', 'frown', 0.684);
+    shake(tl, '#v-r2', 1.916, 10);
     const vals = [2.65, 8.9, 11.3], dec = [2,1,1];
     const fmt = (v,d) => v.toFixed(d).replace('.', ',') + ' %';
-    const grow = (i, tn, t0, t1, ease) => {
-      tl.fromTo('#v-n'+i, {opacity:0, x:-40}, {opacity:1, x:0, duration:0.35, ease:'back.out(1.6)', immediateRender:false}, tn);
-      tl.fromTo('#v-f'+i, {scaleX:0}, {scaleX:vals[i]/12, duration:t1-t0, ease:ease, immediateRender:false}, t0);
-      tl.fromTo('#v-v'+i, {opacity:0}, {opacity:1, duration:0.15, immediateRender:false}, t0);
+    const grow = (i, t0, t1, ease) => {
+      tl.fromTo('#v-f'+i, {scaleX:0}, {scaleX:vals[i]/11.8, duration:t1-t0, ease:ease, immediateRender:false}, t0);
+      tl.fromTo('#v-v'+i, {opacity:0}, {opacity:1, duration:0.12, immediateRender:false}, t0);
       const o = {v:0};
       tl.fromTo(o, {v:0}, {v:vals[i], duration:t1-t0, ease:ease, onUpdate:()=>{ $('#v-v'+i).textContent = fmt(o.v, dec[i]); }}, t0);
-      tl.fromTo('#v-v'+i, {scale:1}, {scale:1.12, duration:0.12, ease:'power2.out', immediateRender:false}, t1);
-      tl.to('#v-v'+i, {scale:1, duration:0.3, ease:'back.out(2)'}, t1 + 0.12);
+      bump(tl, '#v-v'+i, t1, 1.15);
     };
-    grow(0, 5.058, 5.258, 6.428, 'power2.out');
-    grow(1, 8.127, 10.036, 10.508, 'power2.out');
-    const d3 = 12.200, e3 = 12.711;
-    grow(2, d3, d3 + 0.1, e3, 'power4.out');
-    tl.fromTo('#v-v2', {scale:1}, {scale:1.3, duration:0.45, ease:'power3.out', immediateRender:false}, e3 + 0.45);
-    tl.fromTo('#v-t2', {x:0}, {keyframes:[{x:-12,duration:0.05},{x:10,duration:0.05},{x:-5,duration:0.05},{x:0,duration:0.05}]}, e3);
-    mouth(tl, 'v-c', 'neutral', 'shock', e3);
-    tl.fromTo('#v-cardw', {scale:1}, {scale:0.55, duration:0.45, ease:'back.in(1.4)'}, e3);
-    tl.fromTo('#v-stage', {x:0, filter:'blur(0px)'}, {x:-1100, filter:'blur(10px)', duration:0.3, ease:'power3.in', immediateRender:false}, 12.974);
+    // Satz 13: Zentralbank 2,65 % (wächst über den ganzen Satz)
+    grow(0, 2.903, 6.428, 'power1.inOut');
+    bump(tl, '#v-n0', 5.158, 1.06);
+    // Satz 14: Ratenkredit 8,9 %
+    grow(1, 7.403, 8.203, 'power2.out');
+    mouth(tl, 'v-c', 'frown', 'shock', 8.919);
+    hop(tl, '#v-cardw', 8.919, 26);
+    bump(tl, '#v-n1', 9.557, 1.06);
+    bump(tl, '#v-v1', 10.408, 1.15);
+    tl.fromTo('#v-t1', {scaleY:1}, {scaleY:1.2, duration:0.12, ease:'power2.out', immediateRender:false}, 10.408);
+    tl.to('#v-t1', {scaleY:1, duration:0.3, ease:'back.out(3)'}, 10.528);
+    // Satz 15: Dispo 11,3 %
+    grow(2, 11.653, 12.711, 'power4.out');
+    bump(tl, '#v-n2', 12.250, 1.08);
+    tl.fromTo('#v-cardw', {scale:1}, {scale:0.7, duration:0.45, ease:'back.in(1.6)', immediateRender:false}, 12.103);
+    shake(tl, '#v-t2', 12.761, 12);
+    whipOut(tl, '#v-stage', 12.974);
 
     window.__timelines["vergleich"] = tl;
   })();
