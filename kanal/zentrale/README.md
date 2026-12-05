@@ -4,7 +4,7 @@ Online (privat): https://claude.ai/artifact/SkBCPWhqUdmUPYPvgoe11L (slug d07bbb7
 
 ## Lokal mit Claude Code (empfohlen)
 Voraussetzung: Node 18+, Claude Code installiert und angemeldet (`claude` läuft im Terminal), dieses Repo geklont, Branch `claude/kind-ramanujan-8ygjjz`.
-- Mac: `kanal/zentrale/start-zentrale.command` doppelklicken. Windows: `kanal\zentrale\start-zentrale.bat`. Oder im Repo: `node kanal/zentrale/bridge.mjs`, dann http://localhost:4747
+- Windows komplett (installiert alles, Autostart mit Claude Desktop): `kanal/windows/INSTALLIEREN.bat`. Mac: `kanal/zentrale/start-zentrale.command`. Oder im Repo: `node kanal/zentrale/bridge.mjs`, dann http://localhost:4747
 - "An Claude senden" startet `claude -p` im Repo, Antwort live auf der Seite. Folgeaufträge setzen dieselbe Sitzung fort ("Neue Sitzung" beginnt frisch).
 - Claude darf ohne Rückfrage: Read Edit Write Glob Grep Bash WebSearch WebFetch Skill Agent TodoWrite (änderbar über ZENTRALE_TOOLS). Nur auf 127.0.0.1, fremde Webseiten werden abgewiesen.
 - Video und Thumbnail kommen direkt aus `kanal/ep*/out/` (Renders sind nicht im Git: auf dem eigenen Rechner rendern oder aus der ZIP kopieren).

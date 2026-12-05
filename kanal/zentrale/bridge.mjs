@@ -13,7 +13,9 @@ const ZENTRALE = path.dirname(fileURLToPath(import.meta.url));
 const KANAL = path.dirname(ZENTRALE);
 const REPO = path.dirname(KANAL);
 const PORT = Number(process.env.ZENTRALE_PORT || 4747);
-const CLAUDE = process.env.CLAUDE_BIN || 'claude';
+const WIN_CLI = process.env.USERPROFILE ? path.join(process.env.USERPROFILE, '.local', 'bin', 'claude.exe') : '';
+// Auf Windows den Claude-Code-Pfad nehmen: "claude" im PATH kann sonst Claude Desktop starten
+const CLAUDE = process.env.CLAUDE_BIN || (process.platform === 'win32' && WIN_CLI && fs.existsSync(WIN_CLI) ? WIN_CLI : 'claude');
 // Was Claude ohne Rückfrage darf. Bash ist nötig für Rendern (HyperFrames, ffmpeg) und yt-Skill-Tools.
 const ALLOWED = (process.env.ZENTRALE_TOOLS || 'Read Edit Write Glob Grep Bash WebSearch WebFetch Skill Agent TodoWrite').split(' ');
 const SESSION_FILE = path.join(ZENTRALE, '.bridge-session');
@@ -78,7 +80,7 @@ function ask(req, res) {
       '--allowedTools', ...ALLOWED, '--append-system-prompt', RULES];
     const prev = fs.existsSync(SESSION_FILE) ? fs.readFileSync(SESSION_FILE, 'utf8').trim() : '';
     if (prev) args.push('--resume', prev);
-    const child = spawn(CLAUDE, args, { cwd: REPO, shell: process.platform === 'win32', env: process.env, stdio: ['ignore', 'pipe', 'pipe'] });
+    const child = spawn(CLAUDE, args, { cwd: REPO, env: process.env, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true });
     running = child;
     send('start', prev ? 'Sitzung wird fortgesetzt' : 'Neue Sitzung');
     let buf = '';
@@ -103,7 +105,7 @@ function ask(req, res) {
   });
 }
 
-function git(args) { return new Promise(r => { const g = spawn('git', args, { cwd: REPO, stdio: 'ignore', shell: process.platform === 'win32' }); g.on('close', c => r(c)); g.on('error', () => r(-1)); }); }
+function git(args) { return new Promise(r => { const g = spawn('git', args, { cwd: REPO, stdio: 'ignore', windowsHide: true }); g.on('close', c => r(c)); g.on('error', () => r(-1)); }); }
 let gitQueue = Promise.resolve();
 function syncUp(msg) { gitQueue = gitQueue.then(async () => { await git(['add', 'kanal/status.json']); await git(['commit', '-m', msg]); await git(['pull', '--rebase', '--autostash']); return git(['push']); }); return gitQueue; }
 function pull() { if (!running) gitQueue = gitQueue.then(() => git(['pull', '--ff-only'])); }
