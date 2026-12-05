@@ -1,0 +1,112 @@
+<template>
+  <style>
+
+@font-face { font-family:'Anton'; src:url('assets/fonts/Anton-Regular.ttf') format('truetype'); font-weight:400; }
+@font-face { font-family:'Courier Prime'; src:url('assets/fonts/CourierPrime-Bold.ttf') format('truetype'); font-weight:700; }
+#root { position:absolute; inset:0; overflow:hidden; }
+.abs { position:absolute; }
+.full { left:0; top:0; width:1080px; height:1920px; }
+.hl { font-family:'Anton', sans-serif; font-weight:400; color:#151515; line-height:1; text-transform:uppercase; white-space:nowrap; }
+.rc { font-family:'Courier Prime', monospace; font-weight:700; font-size:48px; line-height:1; color:#151515; white-space:pre; }
+.row { display:flex; justify-content:space-between; }
+.ctr { left:120px; width:768px; text-align:center; }
+.red { color:#D7261E; }
+.pbg { background:#FFFFFF; }
+.shadow { filter:drop-shadow(0 6px 0 rgba(0,0,0,.12)); }
+.dash { border-top:4px dashed #151515; height:0; }
+.fine { height:12px; background:#151515; opacity:.16; }
+.stamp { font-family:'Anton', sans-serif; font-weight:400; text-align:center; white-space:nowrap; border:8px solid #D7261E; background:transparent; opacity:.94; text-transform:uppercase; }
+.tab { font-variant-numeric:tabular-nums; }
+.slot { position:absolute; height:14px; background:#151515; border-radius:7px; }
+
+
+  </style>
+  <div id="root" data-composition-id="account" data-width="1080" data-height="1920">
+
+<div id="ac-stage" class="abs full">
+  <div id="ac-float" class="abs full">
+    <div id="ac-s" class="abs shadow" style="left:174px; top:296px; width:660px; height:600px; "><div class="abs pbg" style="left:0; top:0; width:660px; height:600px; clip-path:polygon(0px 0px, 660px 0px, 660px 578px, 636.4px 600px, 612.9px 578px, 589.3px 600px, 565.7px 578px, 542.1px 600px, 518.6px 578px, 495.0px 600px, 471.4px 578px, 447.9px 600px, 424.3px 578px, 400.7px 600px, 377.1px 578px, 353.6px 600px, 330.0px 578px, 306.4px 600px, 282.9px 578px, 259.3px 600px, 235.7px 578px, 212.1px 600px, 188.6px 578px, 165.0px 600px, 141.4px 578px, 117.9px 600px, 94.3px 578px, 70.7px 600px, 47.1px 578px, 23.6px 600px, 0.0px 578px);"></div><div id="ac-hd" class="abs rc" style="left:0; top:22px; width:660px; text-align:center; letter-spacing:6px;">CHECKING</div><div class="abs dash" style="left:40px; top:88px; width:580px;"></div><svg class="abs" style="left:0; top:0; overflow:visible" width="660" height="212" viewBox="0 0 660 212"><circle cx="284.0" cy="132" r="11" fill="#151515"/><circle cx="376.0" cy="132" r="11" fill="#151515"/><path id="ac-f-smile" d="M290.0 152 Q330.0 178 370.0 152" fill="none" stroke="#151515" stroke-width="6" stroke-linecap="round" opacity="1"/><path id="ac-f-neutral" d="M290.0 160 L370.0 160" fill="none" stroke="#151515" stroke-width="6" stroke-linecap="round" opacity="0"/><path id="ac-f-frown" d="M290.0 170 Q330.0 146 370.0 170" fill="none" stroke="#151515" stroke-width="6" stroke-linecap="round" opacity="0"/><path id="ac-f-shock" d="M298.0 162 q16.0 -12 32.0 0 q16.0 12 32.0 0" fill="none" stroke="#151515" stroke-width="6" stroke-linecap="round" opacity="0"/></svg><div id="ac-bl" class="abs rc" style="left:40px; top:214px;">BALANCE</div><div id="ac-bv" class="abs hl tab" style="left:36px; top:270px; font-size:140px; transform-origin:0 50%;">$2.00</div><div id="ac-m-mt" class="abs" style="left:40px; top:438px; width:580px; height:140px;"><svg class="abs" style="left:0; top:0; overflow:visible" width="580" height="80" viewBox="0 0 580 80"><defs><pattern id="ac-m-hatch" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="16" fill="#D7261E"/></pattern></defs><rect x="3" y="12" width="287.0" height="52" fill="url(#ac-m-hatch)" opacity=".55"/><rect x="3" y="12" width="574" height="52" fill="none" stroke="#151515" stroke-width="6"/><path d="M290.0 0 V76" stroke="#151515" stroke-width="8"/></svg><div class="abs rc red" style="left:0; top:88px;">-$10</div><div class="abs rc" style="left:247px; top:88px;">$0</div><div class="abs rc" style="left:436px; top:88px;">+$10</div><div id="ac-m-nd" class="abs" style="left:339.0px; top:-14px; width:18px; height:104px;"><div class="abs" style="left:3px; top:14px; width:12px; height:90px; background:#151515;"></div><div class="abs" style="left:-6px; top:0; width:30px; height:30px; border-radius:50%; background:#151515;"></div></div></div></div>
+  </div>
+  <div id="ac-cof" class="abs full">
+    <div id="ac-cr" class="abs shadow" style="left:130px; top:928px; width:340px; height:200px; "><div class="abs pbg" style="left:0; top:0; width:340px; height:200px; clip-path:polygon(0px 0px, 340px 0px, 340px 178px, 315.7px 200px, 291.4px 178px, 267.1px 200px, 242.9px 178px, 218.6px 200px, 194.3px 178px, 170.0px 200px, 145.7px 178px, 121.4px 200px, 97.1px 178px, 72.9px 200px, 48.6px 178px, 24.3px 200px, 0.0px 178px);"></div><div id="ac-crl" class="abs rc" style="left:0; top:22px; width:340px; text-align:center; ">COFFEE</div><div id="ac-crv" class="abs hl" style="left:0; top:78px; width:340px; text-align:center; font-size:96px;">$6.00</div></div>
+  </div>
+  <div id="ac-card" class="abs" style="left:528px; top:930px; width:360px; height:227px;"><svg class="abs" style="left:0; top:0; overflow:visible" width="360" height="227" viewBox="0 0 360 227"><rect x="4" y="4" width="352" height="219" rx="20" fill="#FFFFFF" stroke="#151515" stroke-width="6.3"/><rect x="31" y="47" width="61" height="47" rx="6" fill="none" stroke="#151515" stroke-width="4.7"/><path d="M31 70 H92 M62 47 V94" stroke="#151515" stroke-width="3.1"/><rect x="31" y="172" width="297" height="11" fill="#151515" opacity=".2"/><text x="329" y="70" text-anchor="end" font-family="Courier Prime" font-weight="700" font-size="38" fill="#151515">DEBIT</text><g transform="translate(23.5 0) scale(0.7826)"><circle cx="182" cy="150" r="12" fill="#151515"/><circle cx="278" cy="150" r="12" fill="#151515"/><path id="ac-cd-smile" d="M188.0 172 Q230 198 272.0 172" fill="none" stroke="#151515" stroke-width="7" stroke-linecap="round" opacity="1"/><path id="ac-cd-neutral" d="M188.0 180 L272.0 180" fill="none" stroke="#151515" stroke-width="7" stroke-linecap="round" opacity="0"/><path id="ac-cd-frown" d="M188.0 190 Q230 166 272.0 190" fill="none" stroke="#151515" stroke-width="7" stroke-linecap="round" opacity="0"/><path id="ac-cd-shock" d="M196.4 182 q16.8 -12 33.6 0 q16.8 12 33.6 0" fill="none" stroke="#151515" stroke-width="7" stroke-linecap="round" opacity="0"/></g></svg></div>
+  <div id="ac-pw" class="abs full"><div id="ac-paid" class="abs stamp" data-layout-allow-overlap data-layout-allow-occlusion style="left:418px; top:996px; width:163px; height:99px; font-size:64px; line-height:83px; color:#151515; border-color:#151515;">PAID</div></div>
+  <div id="ac-fee" class="abs full">
+    <div id="ac-fr" class="abs shadow" style="left:204px; top:922px; width:600px; height:210px; "><div class="abs pbg" style="left:0; top:0; width:600px; height:210px; clip-path:polygon(0px 0px, 600px 0px, 600px 188px, 576.9px 210px, 553.8px 188px, 530.8px 210px, 507.7px 188px, 484.6px 210px, 461.5px 188px, 438.5px 210px, 415.4px 188px, 392.3px 210px, 369.2px 188px, 346.2px 210px, 323.1px 188px, 300.0px 210px, 276.9px 188px, 253.8px 210px, 230.8px 188px, 207.7px 210px, 184.6px 188px, 161.5px 210px, 138.5px 188px, 115.4px 210px, 92.3px 188px, 69.2px 210px, 46.2px 188px, 23.1px 210px, 0.0px 188px);"></div><div id="ac-frl" class="abs rc" style="left:0; top:22px; width:600px; text-align:center; ">OVERDRAFT FEE</div><div id="ac-frv" class="abs hl red tab" style="left:0; top:76px; width:600px; text-align:center; font-size:110px;">$0.00</div><svg class="abs" style="left:0px; top:0px; overflow:visible" width="600" height="210" viewBox="0 0 600 210"><path id="ac-ell" d="M89.4 119.8 L98.0 112.7 L108.9 105.9 L121.8 99.3 L136.8 93.1 L153.6 87.3 L172.0 81.9 L191.9 77.2 L213.0 73.0 L235.1 69.4 L258.0 66.6 L281.4 64.4 L305.0 63.0 L328.6 62.4 L352.0 62.5 L374.8 63.4 L396.8 65.0 L417.8 67.4 L437.6 70.5 L455.9 74.3 L472.4 78.7 L487.2 83.7 L499.9 89.3 L510.4 95.3 L518.6 101.8 L524.4 108.6 L527.7 115.7 L528.6 123.0 L526.9 130.4 L522.7 137.8 L516.1 145.1 L507.0 152.4 L495.7 159.4 L482.2 166.1 L466.6 172.5 L449.2 178.5 L430.1 183.9 L409.5 188.8 L387.7 193.0 L364.9 196.6 L341.3 199.5 L317.3 201.7 L292.9 203.0 L268.7 203.7 L244.7 203.5 L221.3 202.5 L198.7 200.7 L177.2 198.2 L157.0 195.0 L138.3 191.0 L121.4 186.4 L106.4 181.2 L93.6 175.4 L83.0 169.2 L74.7 162.5 L68.9 155.5 L65.7 148.2 L65.0 140.7 L67.0 133.1 L71.5 125.5 L78.5 117.9 L88.0 110.5 L99.8 103.3 L113.9 96.4 L130.0 89.9" fill="none" stroke="#D7261E" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1.1"/></svg></div>
+  </div>
+</div>
+
+  </div>
+  <script>
+  (function() {
+
+const $ = s => document.querySelector(s);
+const usd = v => '$' + Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+const hide = (tl, sel) => tl.set(sel, {opacity:0}, 0);
+const show = (tl, sel, t) => tl.set(sel, {opacity:1}, t);
+const mouth = (tl, p, from, to, t) => { tl.set('#'+p+'-'+from, {opacity:0}, t); tl.set('#'+p+'-'+to, {opacity:1}, t); };
+const count = (tl, sel, a, b, t, d, fmt, ease) => { const o = {v:a}; tl.fromTo(o, {v:a}, {v:b, duration:d, ease:ease||'power1.inOut', immediateRender:false, onUpdate:() => { $(sel).textContent = fmt(o.v); }}, t); };
+const bump = (tl, sel, t, s) => { tl.fromTo(sel, {scale:1}, {scale:s||1.08, duration:0.1, ease:'power2.out', immediateRender:false}, t); tl.to(sel, {scale:1, duration:0.22, ease:'back.out(2.5)'}, t + 0.1); };
+const hop = (tl, sel, t, h) => { tl.fromTo(sel, {y:0}, {y:-(h||30), duration:0.14, ease:'power2.out', immediateRender:false}, t); tl.to(sel, {y:0, duration:0.3, ease:'bounce.out'}, t + 0.14); };
+const shake = (tl, sel, t, a) => { a = a||10; tl.fromTo(sel, {x:0}, {keyframes:[{x:-a,duration:1/30},{x:a*0.8,duration:1/30},{x:-a*0.4,duration:1/30},{x:0,duration:1/30}], immediateRender:false}, t); };
+// receipt printer: a row types out left to right in character steps
+const print = (tl, sel, t, n, cps) => { const d = Math.max(0.1, n * (cps||0.028)); tl.set(sel, {clipPath:'inset(0% 100% 0% 0%)'}, 0); tl.fromTo(sel, {clipPath:'inset(0% 100% 0% 0%)'}, {clipPath:'inset(0% 0% 0% 0%)', duration:d, ease:'steps(' + n + ')', immediateRender:false}, t); tl.set(sel, {clipPath:'none'}, t + d + 0.01); };
+// rubber stamp: scale 1.4 -> 1 in 0.18 s, slight rotate, 2-frame shake of what it lands on
+const slam = (tl, sel, t, rot, target) => { tl.set(sel, {opacity:0, rotation:rot}, 0); tl.fromTo(sel, {opacity:0, scale:1.4, rotation:rot - 5}, {opacity:0.94, scale:1, rotation:rot, duration:0.18, ease:'power4.in', immediateRender:false}, t); if (target) shake(tl, target, t + 0.18, 7); };
+// red pen: draw a path on
+const draw = (tl, sel, t, d) => tl.fromTo(sel, {attr:{'stroke-dashoffset':1.1}}, {attr:{'stroke-dashoffset':0}, duration:d||0.35, ease:'power1.inOut', immediateRender:false}, t);
+// idle paper drift so no shot is ever frozen
+const idle = (tl, sel, dur, amp, rot) => { const n = Math.max(1, Math.floor(dur / 0.9)); tl.fromTo(sel, {y:0, rotation:0}, {y:-(amp||9), rotation:(rot===undefined?0.6:rot), duration:0.9, ease:'sine.inOut', repeat:n - 1, yoyo:true, immediateRender:false}, 0); };
+// paper feed transitions
+const feedIn = (tl, sel) => tl.fromTo(sel, {y:1500}, {y:0, duration:0.42, ease:'power3.out'}, 0);
+const feedOut = (tl, sel, t) => { tl.fromTo(sel, {y:0}, {y:-1500, duration:0.3, ease:'power3.in', immediateRender:false}, t); tl.set(sel, {autoAlpha:0}, t + 0.31); };
+
+const cash = v => (v < -0.004 ? '-' : '') + '$' + Math.abs(v).toFixed(2);
+
+    const tl = gsap.timeline({ paused: true });
+
+    feedIn(tl, '#ac-stage');
+    idle(tl, '#ac-float', 12.112, 7, 0.4);
+    hide(tl, ['#ac-cof', '#ac-card', '#ac-fee', '#ac-paid']);
+    print(tl, '#ac-bl', 0.12, 7, 0.02);
+    print(tl, '#ac-bv', 0.3, 5, 0.04);
+    hop(tl, '#ac-s', 0.850, 22);
+    bump(tl, '#ac-bv', 0.850, 1.1);
+    tl.fromTo('#ac-m-nd', {rotation:0}, {rotation:6, duration:0.2, ease:'sine.inOut', repeat:5, yoyo:true, immediateRender:false, transformOrigin:'50% 100%'}, 1.062);
+    // S5: the card slides in and taps, the coffee receipt prints
+    show(tl, '#ac-card', 1.950);
+    tl.fromTo('#ac-card', {x:520, rotation:12}, {x:0, rotation:-4, duration:0.4, ease:'power3.out', immediateRender:false}, 1.950);
+    tl.to('#ac-card', {scale:0.92, rotation:0, duration:0.08, ease:'power2.in'}, 2.377);
+    tl.to('#ac-card', {scale:1, duration:0.25, ease:'back.out(3)'}, 2.457);
+    show(tl, '#ac-cof', 3.273);
+    tl.fromTo('#ac-cr', {y:260}, {y:0, duration:0.4, ease:'steps(8)', immediateRender:false}, 3.273);
+    print(tl, '#ac-crl', 3.373, 6, 0.03);
+    bump(tl, '#ac-crv', 3.881, 1.12);
+    // S6: the bank pays anyway; the balance falls through zero, the needle drops into the red
+    slam(tl, '#ac-paid', 5.114, -10, '#ac-cr');
+    mouth(tl, 'ac-f', 'smile', 'neutral', 5.164);
+    const d0 = 6.040, d1 = 7.794;
+    count(tl, '#ac-bv', 2, -4, d0, d1 - d0, cash, 'power1.inOut');
+    tl.to('#ac-m-nd', {x:-174.0, duration:d1 - d0, ease:'power1.inOut'}, d0);
+    tl.to('#ac-bv', {color:'#D7261E', duration:0.05}, 6.624);
+    mouth(tl, 'ac-f', 'neutral', 'shock', 7.354);
+    bump(tl, '#ac-bv', d1, 1.1);
+    shake(tl, '#ac-s', d1, 9);
+    // S7: coffee and card drop away, the fee receipt prints: about $35 at big banks
+    const f0 = 8.236;
+    tl.to(['#ac-cof', '#ac-card', '#ac-pw'], {y:700, duration:0.3, ease:'power3.in'}, f0);
+    tl.set(['#ac-cof', '#ac-card', '#ac-pw'], {autoAlpha:0}, f0 + 0.31);
+    show(tl, '#ac-fee', f0 + 0.2);
+    tl.fromTo('#ac-fr', {y:300}, {y:0, duration:0.4, ease:'steps(8)', immediateRender:false}, f0 + 0.2);
+    print(tl, '#ac-frl', f0 + 0.3, 13, 0.02);
+    count(tl, '#ac-frv', 0, 35, 9.923, 1.042, v => '$' + v.toFixed(2), 'power2.out');
+    draw(tl, '#ac-ell', 10.965, 0.35);
+    bump(tl, '#ac-frv', 11.015, 1.1);
+    mouth(tl, 'ac-f', 'shock', 'frown', 10.270);
+    feedOut(tl, '#ac-stage', 11.492);
+
+    window.__timelines["account"] = tl;
+  })();
+  </script>
+</template>

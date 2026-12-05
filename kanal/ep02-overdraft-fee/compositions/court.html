@@ -1,0 +1,75 @@
+<template>
+  <style>
+
+@font-face { font-family:'Anton'; src:url('assets/fonts/Anton-Regular.ttf') format('truetype'); font-weight:400; }
+@font-face { font-family:'Courier Prime'; src:url('assets/fonts/CourierPrime-Bold.ttf') format('truetype'); font-weight:700; }
+#root { position:absolute; inset:0; overflow:hidden; }
+.abs { position:absolute; }
+.full { left:0; top:0; width:1080px; height:1920px; }
+.hl { font-family:'Anton', sans-serif; font-weight:400; color:#151515; line-height:1; text-transform:uppercase; white-space:nowrap; }
+.rc { font-family:'Courier Prime', monospace; font-weight:700; font-size:48px; line-height:1; color:#151515; white-space:pre; }
+.row { display:flex; justify-content:space-between; }
+.ctr { left:120px; width:768px; text-align:center; }
+.red { color:#D7261E; }
+.pbg { background:#FFFFFF; }
+.shadow { filter:drop-shadow(0 6px 0 rgba(0,0,0,.12)); }
+.dash { border-top:4px dashed #151515; height:0; }
+.fine { height:12px; background:#151515; opacity:.16; }
+.stamp { font-family:'Anton', sans-serif; font-weight:400; text-align:center; white-space:nowrap; border:8px solid #D7261E; background:transparent; opacity:.94; text-transform:uppercase; }
+.tab { font-variant-numeric:tabular-nums; }
+.slot { position:absolute; height:14px; background:#151515; border-radius:7px; }
+
+
+  </style>
+  <div id="root" data-composition-id="court" data-width="1080" data-height="1920">
+
+<div id="ct-stage" class="abs full">
+  <div id="ct-r" class="abs shadow" style="left:194px; top:300px; width:620px; height:690px; "><div class="abs pbg" style="left:0; top:0; width:620px; height:690px; clip-path:polygon(0px 0px, 620px 0px, 620px 668px, 596.2px 690px, 572.3px 668px, 548.5px 690px, 524.6px 668px, 500.8px 690px, 476.9px 668px, 453.1px 690px, 429.2px 668px, 405.4px 690px, 381.5px 668px, 357.7px 690px, 333.8px 668px, 310.0px 690px, 286.2px 668px, 262.3px 690px, 238.5px 668px, 214.6px 690px, 190.8px 668px, 166.9px 690px, 143.1px 668px, 119.2px 690px, 95.4px 668px, 71.5px 690px, 47.7px 668px, 23.8px 690px, 0.0px 668px);"></div><div id="ct-hd" class="abs rc" style="left:0; top:22px; width:620px; text-align:center; letter-spacing:6px;">SETTLEMENT</div><div class="abs dash" style="left:30px; top:88px; width:560px;"></div><div id="ct-b" class="abs rc" style="left:0; top:112px; width:620px; text-align:center; ">BANK OF AMERICA</div><div id="ct-w" class="abs rc" style="left:0; top:176px; width:620px; text-align:center; ">HIGH-TO-LOW POSTING</div><div class="abs dash" style="left:30px; top:250px; width:560px;"></div><div id="ct-v" class="abs hl tab" style="left:0; top:272px; width:620px; text-align:center; font-size:210px;">$0</div><div id="ct-mil" class="abs hl" style="left:0; top:490px; width:620px; text-align:center; font-size:96px;">MILLION</div><div id="ct-y" class="abs rc" style="left:0; top:606px; width:620px; text-align:center; ">NOV 2011</div></div>
+  <div id="ct-st" class="abs stamp" data-layout-allow-overlap data-layout-allow-occlusion style="left:548px; top:978px; width:305px; height:125px; font-size:84px; line-height:109px; color:#151515; border-color:#151515;">SETTLED</div>
+</div>
+
+  </div>
+  <script>
+  (function() {
+
+const $ = s => document.querySelector(s);
+const usd = v => '$' + Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+const hide = (tl, sel) => tl.set(sel, {opacity:0}, 0);
+const show = (tl, sel, t) => tl.set(sel, {opacity:1}, t);
+const mouth = (tl, p, from, to, t) => { tl.set('#'+p+'-'+from, {opacity:0}, t); tl.set('#'+p+'-'+to, {opacity:1}, t); };
+const count = (tl, sel, a, b, t, d, fmt, ease) => { const o = {v:a}; tl.fromTo(o, {v:a}, {v:b, duration:d, ease:ease||'power1.inOut', immediateRender:false, onUpdate:() => { $(sel).textContent = fmt(o.v); }}, t); };
+const bump = (tl, sel, t, s) => { tl.fromTo(sel, {scale:1}, {scale:s||1.08, duration:0.1, ease:'power2.out', immediateRender:false}, t); tl.to(sel, {scale:1, duration:0.22, ease:'back.out(2.5)'}, t + 0.1); };
+const hop = (tl, sel, t, h) => { tl.fromTo(sel, {y:0}, {y:-(h||30), duration:0.14, ease:'power2.out', immediateRender:false}, t); tl.to(sel, {y:0, duration:0.3, ease:'bounce.out'}, t + 0.14); };
+const shake = (tl, sel, t, a) => { a = a||10; tl.fromTo(sel, {x:0}, {keyframes:[{x:-a,duration:1/30},{x:a*0.8,duration:1/30},{x:-a*0.4,duration:1/30},{x:0,duration:1/30}], immediateRender:false}, t); };
+// receipt printer: a row types out left to right in character steps
+const print = (tl, sel, t, n, cps) => { const d = Math.max(0.1, n * (cps||0.028)); tl.set(sel, {clipPath:'inset(0% 100% 0% 0%)'}, 0); tl.fromTo(sel, {clipPath:'inset(0% 100% 0% 0%)'}, {clipPath:'inset(0% 0% 0% 0%)', duration:d, ease:'steps(' + n + ')', immediateRender:false}, t); tl.set(sel, {clipPath:'none'}, t + d + 0.01); };
+// rubber stamp: scale 1.4 -> 1 in 0.18 s, slight rotate, 2-frame shake of what it lands on
+const slam = (tl, sel, t, rot, target) => { tl.set(sel, {opacity:0, rotation:rot}, 0); tl.fromTo(sel, {opacity:0, scale:1.4, rotation:rot - 5}, {opacity:0.94, scale:1, rotation:rot, duration:0.18, ease:'power4.in', immediateRender:false}, t); if (target) shake(tl, target, t + 0.18, 7); };
+// red pen: draw a path on
+const draw = (tl, sel, t, d) => tl.fromTo(sel, {attr:{'stroke-dashoffset':1.1}}, {attr:{'stroke-dashoffset':0}, duration:d||0.35, ease:'power1.inOut', immediateRender:false}, t);
+// idle paper drift so no shot is ever frozen
+const idle = (tl, sel, dur, amp, rot) => { const n = Math.max(1, Math.floor(dur / 0.9)); tl.fromTo(sel, {y:0, rotation:0}, {y:-(amp||9), rotation:(rot===undefined?0.6:rot), duration:0.9, ease:'sine.inOut', repeat:n - 1, yoyo:true, immediateRender:false}, 0); };
+// paper feed transitions
+const feedIn = (tl, sel) => tl.fromTo(sel, {y:1500}, {y:0, duration:0.42, ease:'power3.out'}, 0);
+const feedOut = (tl, sel, t) => { tl.fromTo(sel, {y:0}, {y:-1500, duration:0.3, ease:'power3.in', immediateRender:false}, t); tl.set(sel, {autoAlpha:0}, t + 0.31); };
+
+const cash = v => (v < -0.004 ? '-' : '') + '$' + Math.abs(v).toFixed(2);
+
+    const tl = gsap.timeline({ paused: true });
+
+    feedIn(tl, '#ct-stage');
+    hide(tl, ['#ct-mil', '#ct-st']);
+    print(tl, '#ct-b', 0.12, 15, 0.025);
+    print(tl, '#ct-w', 0.5, 19, 0.02);
+    count(tl, '#ct-v', 0, 410, 0.847, 1.382, v => '$' + Math.round(v), 'power1.inOut');
+    show(tl, '#ct-mil', 2.229); print(tl, '#ct-mil', 2.229, 7, 0.03);
+    bump(tl, '#ct-v', 2.229, 1.1);
+    print(tl, '#ct-y', 2.631, 8, 0.03);
+    slam(tl, '#ct-st', 2.809, -8, '#ct-r');
+    tl.fromTo('#ct-stage', {scale:1}, {scale:1.04, duration:3.712, ease:'sine.inOut', immediateRender:false, transformOrigin:'504px 600px'}, 0.3);
+    feedOut(tl, '#ct-stage', 3.792);
+
+    window.__timelines["court"] = tl;
+  })();
+  </script>
+</template>

@@ -1,0 +1,87 @@
+<template>
+  <style>
+
+@font-face { font-family:'Anton'; src:url('assets/fonts/Anton-Regular.ttf') format('truetype'); font-weight:400; }
+@font-face { font-family:'Courier Prime'; src:url('assets/fonts/CourierPrime-Bold.ttf') format('truetype'); font-weight:700; }
+#root { position:absolute; inset:0; overflow:hidden; }
+.abs { position:absolute; }
+.full { left:0; top:0; width:1080px; height:1920px; }
+.hl { font-family:'Anton', sans-serif; font-weight:400; color:#151515; line-height:1; text-transform:uppercase; white-space:nowrap; }
+.rc { font-family:'Courier Prime', monospace; font-weight:700; font-size:48px; line-height:1; color:#151515; white-space:pre; }
+.row { display:flex; justify-content:space-between; }
+.ctr { left:120px; width:768px; text-align:center; }
+.red { color:#D7261E; }
+.pbg { background:#FFFFFF; }
+.shadow { filter:drop-shadow(0 6px 0 rgba(0,0,0,.12)); }
+.dash { border-top:4px dashed #151515; height:0; }
+.fine { height:12px; background:#151515; opacity:.16; }
+.stamp { font-family:'Anton', sans-serif; font-weight:400; text-align:center; white-space:nowrap; border:8px solid #D7261E; background:transparent; opacity:.94; text-transform:uppercase; }
+.tab { font-variant-numeric:tabular-nums; }
+.slot { position:absolute; height:14px; background:#151515; border-radius:7px; }
+
+
+  </style>
+  <div id="root" data-composition-id="order" data-width="1080" data-height="1920">
+
+<div id="or-stage" class="abs full">
+  <div id="or-pl" class="abs rc ctr" style="top:300px;">POSTED</div>
+  <div id="or-m1" class="abs hl ctr" style="top:352px; font-size:112px;">BY TIME</div>
+  <div id="or-m2" class="abs hl red ctr" style="top:352px; font-size:112px;">BIGGEST FIRST</div>
+  <div id="or-r" class="abs shadow" style="left:140px; top:492px; width:500px; height:406px; "><div class="abs pbg" style="left:0; top:0; width:500px; height:406px; clip-path:polygon(0px 0px, 500px 0px, 500px 384px, 477.3px 406px, 454.5px 384px, 431.8px 406px, 409.1px 384px, 386.4px 406px, 363.6px 384px, 340.9px 406px, 318.2px 384px, 295.5px 406px, 272.7px 384px, 250.0px 406px, 227.3px 384px, 204.5px 406px, 181.8px 384px, 159.1px 406px, 136.4px 384px, 113.6px 406px, 90.9px 384px, 68.2px 406px, 45.5px 384px, 22.7px 406px, 0.0px 384px);"></div><div id="or-hd" class="abs rc" style="left:0; top:22px; width:500px; text-align:center; ">START $83</div><div class="abs dash" style="left:30px; top:88px; width:440px;"></div><div id="or-i0" class="abs rc row" style="left:30px; top:112px; width:440px; "><span>COFFEE</span><span class="tab">$6</span></div><div id="or-i1" class="abs rc row" style="left:30px; top:178px; width:440px; "><span>LUNCH</span><span class="tab">$12</span></div><div id="or-i2" class="abs rc row" style="left:30px; top:244px; width:440px; "><span>BUS</span><span class="tab">$3</span></div><div id="or-i3" class="abs rc row" style="left:30px; top:310px; width:440px; "><span>BILL</span><span class="tab">$80</span></div></div>
+  <div id="or-s0" class="abs hl red" style="left:662px; top:594px; font-size:64px;">+$35</div><div id="or-s1" class="abs hl red" style="left:662px; top:660px; font-size:64px;">+$35</div><div id="or-s2" class="abs hl red" style="left:662px; top:726px; font-size:64px;">+$35</div><div id="or-s3" class="abs hl red" style="left:662px; top:792px; font-size:64px;">+$35</div>
+</div>
+
+  </div>
+  <script>
+  (function() {
+
+const $ = s => document.querySelector(s);
+const usd = v => '$' + Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+const hide = (tl, sel) => tl.set(sel, {opacity:0}, 0);
+const show = (tl, sel, t) => tl.set(sel, {opacity:1}, t);
+const mouth = (tl, p, from, to, t) => { tl.set('#'+p+'-'+from, {opacity:0}, t); tl.set('#'+p+'-'+to, {opacity:1}, t); };
+const count = (tl, sel, a, b, t, d, fmt, ease) => { const o = {v:a}; tl.fromTo(o, {v:a}, {v:b, duration:d, ease:ease||'power1.inOut', immediateRender:false, onUpdate:() => { $(sel).textContent = fmt(o.v); }}, t); };
+const bump = (tl, sel, t, s) => { tl.fromTo(sel, {scale:1}, {scale:s||1.08, duration:0.1, ease:'power2.out', immediateRender:false}, t); tl.to(sel, {scale:1, duration:0.22, ease:'back.out(2.5)'}, t + 0.1); };
+const hop = (tl, sel, t, h) => { tl.fromTo(sel, {y:0}, {y:-(h||30), duration:0.14, ease:'power2.out', immediateRender:false}, t); tl.to(sel, {y:0, duration:0.3, ease:'bounce.out'}, t + 0.14); };
+const shake = (tl, sel, t, a) => { a = a||10; tl.fromTo(sel, {x:0}, {keyframes:[{x:-a,duration:1/30},{x:a*0.8,duration:1/30},{x:-a*0.4,duration:1/30},{x:0,duration:1/30}], immediateRender:false}, t); };
+// receipt printer: a row types out left to right in character steps
+const print = (tl, sel, t, n, cps) => { const d = Math.max(0.1, n * (cps||0.028)); tl.set(sel, {clipPath:'inset(0% 100% 0% 0%)'}, 0); tl.fromTo(sel, {clipPath:'inset(0% 100% 0% 0%)'}, {clipPath:'inset(0% 0% 0% 0%)', duration:d, ease:'steps(' + n + ')', immediateRender:false}, t); tl.set(sel, {clipPath:'none'}, t + d + 0.01); };
+// rubber stamp: scale 1.4 -> 1 in 0.18 s, slight rotate, 2-frame shake of what it lands on
+const slam = (tl, sel, t, rot, target) => { tl.set(sel, {opacity:0, rotation:rot}, 0); tl.fromTo(sel, {opacity:0, scale:1.4, rotation:rot - 5}, {opacity:0.94, scale:1, rotation:rot, duration:0.18, ease:'power4.in', immediateRender:false}, t); if (target) shake(tl, target, t + 0.18, 7); };
+// red pen: draw a path on
+const draw = (tl, sel, t, d) => tl.fromTo(sel, {attr:{'stroke-dashoffset':1.1}}, {attr:{'stroke-dashoffset':0}, duration:d||0.35, ease:'power1.inOut', immediateRender:false}, t);
+// idle paper drift so no shot is ever frozen
+const idle = (tl, sel, dur, amp, rot) => { const n = Math.max(1, Math.floor(dur / 0.9)); tl.fromTo(sel, {y:0, rotation:0}, {y:-(amp||9), rotation:(rot===undefined?0.6:rot), duration:0.9, ease:'sine.inOut', repeat:n - 1, yoyo:true, immediateRender:false}, 0); };
+// paper feed transitions
+const feedIn = (tl, sel) => tl.fromTo(sel, {y:1500}, {y:0, duration:0.42, ease:'power3.out'}, 0);
+const feedOut = (tl, sel, t) => { tl.fromTo(sel, {y:0}, {y:-1500, duration:0.3, ease:'power3.in', immediateRender:false}, t); tl.set(sel, {autoAlpha:0}, t + 0.31); };
+
+const cash = v => (v < -0.004 ? '-' : '') + '$' + Math.abs(v).toFixed(2);
+
+    const tl = gsap.timeline({ paused: true });
+
+    feedIn(tl, '#or-stage');
+    hide(tl, ['#or-m2', '#or-s0', '#or-s1', '#or-s2']);
+    [0, 1, 2, 3].forEach(k => print(tl, '#or-i' + k, 0.15 + k * 0.12, 10, 0.012));
+    tl.fromTo('#or-s3', {opacity:0, scale:1.4}, {opacity:1, scale:1, duration:0.18, ease:'power4.in', immediateRender:false}, 0.75);
+    // "posted your biggest purchase first": the $80 bill jumps to the top
+    const r0 = 1.352;
+    tl.to('#or-m1', {y:-60, opacity:0, duration:0.15, ease:'power2.in'}, r0);
+    tl.fromTo('#or-m2', {opacity:0, y:60}, {opacity:1, y:0, duration:0.2, ease:'power3.out', immediateRender:false}, r0 + 0.1);
+    tl.to('#or-s3', {opacity:0, duration:0.15}, r0);
+    tl.to('#or-i3', {y:-198, x:40, duration:0.4, ease:'power3.inOut'}, r0);
+    tl.to('#or-i3', {x:0, duration:0.15}, r0 + 0.4);
+    tl.to(['#or-i0', '#or-i1', '#or-i2'], {y:66, duration:0.4, ease:'power3.inOut'}, r0 + 0.05);
+    tl.to(['#or-s0', '#or-s1', '#or-s2'], {y:66, duration:0.01}, r0);
+    shake(tl, '#or-r', r0 + 0.45, 7);
+    // "so more would bounce": every small item after the bill gets its own fee
+    [2.955, 3.456, 3.806].forEach((t, k) => {
+      tl.fromTo('#or-s' + k, {opacity:0, scale:1.4}, {opacity:1, scale:1, duration:0.16, ease:'power4.in', immediateRender:false}, t);
+      tl.to('#or-i' + k, {color:'#D7261E', duration:0.05}, t);
+    });
+    feedOut(tl, '#or-stage', 4.387);
+
+    window.__timelines["order"] = tl;
+  })();
+  </script>
+</template>

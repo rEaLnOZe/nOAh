@@ -2,7 +2,17 @@
 Aufruf: python3 build_data.py  (aus beliebigem Ordner)"""
 import json, re, subprocess, struct, os
 K = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-EP = os.path.join(K, 'ep01-minimum-payment')
+# current episode = newest episode folder that has a rendered out/epNN.mp4 (ep01 stays in files/agenda)
+def _current_ep():
+    best = None
+    for d in sorted(os.listdir(K)):
+        m = re.match(r'^ep(\d+)', d)
+        if m and os.path.exists(os.path.join(K, d, 'out', 'ep%02d.mp4' % int(m.group(1)))):
+            if best is None or int(m.group(1)) > best[0]: best = (int(m.group(1)), d)
+    return best or (1, 'ep01-minimum-payment')
+EP_N, _EP_DIR = _current_ep()
+EP = os.path.join(K, _EP_DIR)
+EP_MP4 = os.path.join(EP, 'out', 'ep%02d.mp4' % EP_N)
 
 def table_rows(md, first_col_pattern):
     rows = []
@@ -71,23 +81,28 @@ for w in range(0, (last - d0).days // 7 + 2):
 agenda.sort(key=lambda a: (a['date'], ['Plan','Bau','Freigabe','Upload','Kommentare','Retention','Audit'].index(a['type'])))
 
 # Lautstaerke-Huellkurve des fertigen Videos
-raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', os.path.join(EP, 'out/ep01.mp4'), '-ac', '1', '-ar', '4000',
+raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', EP_MP4, '-ac', '1', '-ar', '4000',
                       '-f', 's16le', '-'], capture_output=True).stdout
 prev = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data.json'))) if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data.json')) else {}
 n = len(raw) // 2; samples = struct.unpack(f'<{n}h', raw[:n * 2]); bins = 480; step = n // bins
 peaks = [round(max(abs(x) for x in samples[i * step:(i + 1) * step]) / 32768, 3) for i in range(bins)] if step else prev.get('peaks', [])
 _d = (subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0',
-                            os.path.join(EP, 'out/ep01.mp4')], capture_output=True, text=True).stdout.strip())
+                            EP_MP4], capture_output=True, text=True).stdout.strip())
 dur = float(_d) if _d else prev.get('video', {}).get('duration', 61.9)
 
 log = subprocess.run(['git', '-C', K, 'log', '--date=format:%d.%m. %H:%M', '--pretty=%ad\t%s', '-14', '--', '.'],
                      capture_output=True, text=True).stdout.strip().splitlines()
 
-data = {
-  'updated': subprocess.run(['date', '+%d.%m.%Y %H:%M'], capture_output=True, text=True, env={**os.environ, 'TZ': 'Europe/Berlin'}).stdout.strip(),
-  'now': {'episode': 1, 'state': 'freigegeben, Upload am Mo 07.12.',
+
+# Stand je Folge (die Zentrale zeigt die neueste gerenderte Folge)
+NOW = {
+  1: {'episode': 1, 'state': 'freigegeben, Upload am Mo 07.12.',
           'detail': 'Episode 1 im Kontoauszug-Look ist fertig und hat die unabhängige Prüfung nach Korrekturen bestanden. Freigegeben am 05.12. Upload am Mo 07.12., in YouTube Studio für 19:00 ET planen. Kanal: Tiny Print, Kanalbild und Banner final.'},
-  'pipeline': [
+  2: {'episode': 2, 'state': 'gebaut, wartet auf Freigabe (Upload Mi 09.12.)',
+      'detail': 'Episode 2 (Overdraft-Gebühr) im Kontoauszug-Look ist gebaut: Skript mit /yt-script (Hook 73 STRONG), alle Zahlen per Websuche geprüft (Stand 05.12.2026), Stimme Kokoro am_michael, HyperFrames-Prüfung bestanden, -14 LUFS. Unabhängige Zuschauer-Prüfung steht noch aus. Upload Mi 09.12., in YouTube Studio für 19:00 ET planen.'},
+}
+PIPELINE = {
+  1: [
     ['Recherche', 'done', '/yt-viral: 403 Shorts, 14 Kanäle'],
     ['Bibel & Plan', 'done', 'bible.md, series-plan.md (10 Folgen)'],
     ['Skript', 'done', '/yt-script, Hook 63 WORKABLE, 21 Sätze'],
@@ -101,7 +116,53 @@ data = {
     ['Freigabe', 'done', 'freigegeben 05.12.'],
     ['Upload', 'wait', 'Mo 07.12., 19:00 ET planen'],
   ],
-  'video': {'file': 'files/1/ep01.mp4', 'poster': 'files/1/thumbnail.png', 'duration': round(dur, 2),
+  2: [
+    ['Recherche', 'done', '/yt-viral: 415 Videos, 15 Kanäle (Overdraft)'],
+    ['Skript', 'done', '/yt-script, Hook 73 STRONG, 20 Sätze'],
+    ['Zahlen geprüft', 'done', '%d Quellen, Stand 05.12.2026' % len(sources)],
+    ['Stimme', 'done', 'Kokoro am_michael, Tempo 1.1'],
+    ['Bau', 'done', 'HyperFrames, 1080x1920, %.1f s' % dur],
+    ['Prüfung', 'done', 'hyperframes check: 0 Fehler; Frames alle 1,5 s angesehen'],
+    ['Packaging', 'done', '/yt-package 100/100, Thumbnail $4 SHORT?, /yt-seo'],
+    ['Unabh. Prüfung', 'wait', 'offen'],
+    ['Freigabe', 'wait', 'Noah'],
+    ['Upload', 'wait', 'Mi 09.12., 19:00 ET planen'],
+  ],
+}
+SKILLS = {
+  1: {'episode': 1, 'rows': [
+    ['/yt-plan', 'done', 'Mo/Mi/Fr, Folge 1 von 10'],
+    ['/yt-viral', 'part', 'Kanal-Recherche (403 Shorts) ja; themenspezifischer Lauf offen'],
+    ['/yt-script', 'done', 'Hook 63 WORKABLE, 7 Quellen'],
+    ['/yt-edit', 'done', 'nur geplante Atempausen, nichts zu schneiden'],
+    ['/yt-package', 'done', 'Titel 100/100, Thumbnail 19 YEARS?'],
+    ['/yt-seo', 'done', 'Beschreibung, Tags, Query-Test'],
+    ['/yt-chapters', 'na', 'Shorts zeigen keine Kapitel'],
+    ['/yt-shorts', 'na', 'erst bei Langvideos'],
+    ['/yt-comment', 'later', '48 h nach Upload'],
+    ['/yt-retention', 'later', '7 Tage nach Upload, Studio-Export'],
+    ['/yt-audit', 'later', 'nach 10 Uploads'],
+  ]},
+  2: {'episode': 2, 'rows': [
+    ['/yt-plan', 'done', 'Mo/Mi/Fr, Folge 2 von 10'],
+    ['/yt-viral', 'done', 'themenspezifisch: 415 Videos, 15 Kanäle'],
+    ['/yt-script', 'done', 'Hook 73 STRONG, %d Quellen' % len(sources)],
+    ['/yt-edit', 'done', 'nur geplante Atempausen, nichts zu schneiden'],
+    ['/yt-package', 'done', 'Titel 100/100, Thumbnail $4 SHORT?'],
+    ['/yt-seo', 'done', 'Beschreibung, Tags, Query-Test'],
+    ['/yt-chapters', 'na', 'Shorts zeigen keine Kapitel'],
+    ['/yt-shorts', 'na', 'erst bei Langvideos'],
+    ['/yt-comment', 'later', '48 h nach Upload'],
+    ['/yt-retention', 'later', '7 Tage nach Upload, Studio-Export'],
+    ['/yt-audit', 'later', 'nach 10 Uploads'],
+  ]},
+}
+
+data = {
+  'updated': subprocess.run(['date', '+%d.%m.%Y %H:%M'], capture_output=True, text=True, env={**os.environ, 'TZ': 'Europe/Berlin'}).stdout.strip(),
+  'now': NOW[EP_N],
+  'pipeline': PIPELINE[EP_N],
+  'video': {'file': 'files/%d/ep%02d.mp4' % (EP_N, EP_N), 'poster': 'files/%d/thumbnail.png' % EP_N, 'duration': round(dur, 2),
             'checks': [['Satz 1 endet', '%.2f s' % sentences[0]['end'], sentences[0]['end'] <= 2.0, '<= 2,0 s'],
                        ['Satz 2 beginnt', '%.2f s' % sentences[1]['start'], sentences[1]['start'] <= 2.6, '<= 2,6 s'],
                        ['Länge', '%.1f s' % dur, 55 <= dur <= 75, '55-75 s'],
@@ -131,19 +192,7 @@ data = {
       ['Statement Day','@statementday frei','Ritual: jede Folge ist ein Kontoauszug','frei, länger'],
       ['Paper Jam','@paperjam frei','Humor: wenn das System hakt','frei, am wenigsten finanzklar'],
     ]},
-  'skills': {'episode': 1, 'rows': [
-    ['/yt-plan', 'done', 'Mo/Mi/Fr, Folge 1 von 10'],
-    ['/yt-viral', 'part', 'Kanal-Recherche (403 Shorts) ja; themenspezifischer Lauf offen'],
-    ['/yt-script', 'done', 'Hook 63 WORKABLE, 7 Quellen'],
-    ['/yt-edit', 'done', 'nur geplante Atempausen, nichts zu schneiden'],
-    ['/yt-package', 'done', 'Titel 100/100, Thumbnail 19 YEARS?'],
-    ['/yt-seo', 'done', 'Beschreibung, Tags, Query-Test'],
-    ['/yt-chapters', 'na', 'Shorts zeigen keine Kapitel'],
-    ['/yt-shorts', 'na', 'erst bei Langvideos'],
-    ['/yt-comment', 'later', '48 h nach Upload'],
-    ['/yt-retention', 'later', '7 Tage nach Upload, Studio-Export'],
-    ['/yt-audit', 'later', 'nach 10 Uploads'],
-  ]},
+  'skills': SKILLS[EP_N],
   'episodes': episodes, 'agenda': agenda, 'files': files, 'status': ST['episodes'], 'publish_time': ST['publish_time'], 'log': [l.split('\t', 1) for l in log],
 }
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data.json')

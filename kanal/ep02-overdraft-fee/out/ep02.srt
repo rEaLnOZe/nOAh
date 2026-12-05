@@ -1,0 +1,79 @@
+1
+00:00:00,050 --> 00:00:01,819
+Why was your coffee $41?
+
+2
+00:00:02,059 --> 00:00:06,404
+It was six dollars, but being four short cost you a thirty-five dollar fee.
+
+3
+00:00:06,804 --> 00:00:08,632
+Here's how the overdraft trap works.
+
+4
+00:00:09,032 --> 00:00:10,732
+Your account has two dollars left.
+
+5
+00:00:11,132 --> 00:00:13,261
+You tap your card for a six-dollar coffee.
+
+6
+00:00:13,661 --> 00:00:17,018
+The bank pays it anyway, and you're four dollars below zero.
+
+7
+00:00:17,418 --> 00:00:20,344
+At big banks, that fee is about thirty-five dollars.
+
+8
+00:00:20,744 --> 00:00:23,907
+Not a percentage. Four short or four hundred: same fee.
+
+9
+00:00:24,307 --> 00:00:25,511
+But it doesn't stop at one.
+
+10
+00:00:25,911 --> 00:00:27,317
+Lunch: another thirty-five.
+
+11
+00:00:27,557 --> 00:00:28,506
+The bus: another.
+
+12
+00:00:28,746 --> 00:00:31,764
+Three swipes, one day: a hundred and five dollars.
+
+13
+00:00:32,164 --> 00:00:36,371
+Some banks even posted your biggest purchase first, so more would bounce.
+
+14
+00:00:36,771 --> 00:00:40,383
+Bank of America paid four hundred and ten million to settle over it.
+
+15
+00:00:40,783 --> 00:00:44,286
+As a loan, regulators put that at seventeen thousand percent.
+
+16
+00:00:44,686 --> 00:00:48,323
+A five-dollar cap? Congress cancelled it in twenty twenty-five.
+
+17
+00:00:48,723 --> 00:00:53,887
+But by law, a one-time debit purchase can't cost you that fee unless you opted in.
+
+18
+00:00:54,287 --> 00:00:57,113
+Opt out, and the coffee is just declined. No fee.
+
+19
+00:00:57,513 --> 00:00:59,392
+The fee never asks how short you are.
+
+20
+00:00:59,792 --> 00:01:01,796
+It only counts how many times you swipe.

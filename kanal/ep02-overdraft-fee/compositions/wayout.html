@@ -1,0 +1,95 @@
+<template>
+  <style>
+
+@font-face { font-family:'Anton'; src:url('assets/fonts/Anton-Regular.ttf') format('truetype'); font-weight:400; }
+@font-face { font-family:'Courier Prime'; src:url('assets/fonts/CourierPrime-Bold.ttf') format('truetype'); font-weight:700; }
+#root { position:absolute; inset:0; overflow:hidden; }
+.abs { position:absolute; }
+.full { left:0; top:0; width:1080px; height:1920px; }
+.hl { font-family:'Anton', sans-serif; font-weight:400; color:#151515; line-height:1; text-transform:uppercase; white-space:nowrap; }
+.rc { font-family:'Courier Prime', monospace; font-weight:700; font-size:48px; line-height:1; color:#151515; white-space:pre; }
+.row { display:flex; justify-content:space-between; }
+.ctr { left:120px; width:768px; text-align:center; }
+.red { color:#D7261E; }
+.pbg { background:#FFFFFF; }
+.shadow { filter:drop-shadow(0 6px 0 rgba(0,0,0,.12)); }
+.dash { border-top:4px dashed #151515; height:0; }
+.fine { height:12px; background:#151515; opacity:.16; }
+.stamp { font-family:'Anton', sans-serif; font-weight:400; text-align:center; white-space:nowrap; border:8px solid #D7261E; background:transparent; opacity:.94; text-transform:uppercase; }
+.tab { font-variant-numeric:tabular-nums; }
+.slot { position:absolute; height:14px; background:#151515; border-radius:7px; }
+
+
+  </style>
+  <div id="root" data-composition-id="wayout" data-width="1080" data-height="1920">
+
+<div id="wo-stage" class="abs full">
+  <div id="wo-card" class="abs" style="left:274px; top:310px; width:460px; height:290px;"><svg class="abs" style="left:0; top:0; overflow:visible" width="460" height="290" viewBox="0 0 460 290"><rect x="4" y="4" width="452" height="282" rx="26" fill="#FFFFFF" stroke="#151515" stroke-width="8.0"/><rect x="40" y="60" width="78" height="60" rx="8" fill="none" stroke="#151515" stroke-width="6.0"/><path d="M40 90 H118 M79 60 V120" stroke="#151515" stroke-width="4.0"/><rect x="40" y="220" width="380" height="14" fill="#151515" opacity=".2"/><text x="420" y="90" text-anchor="end" font-family="Courier Prime" font-weight="700" font-size="48" fill="#151515">DEBIT</text><g transform="translate(30.0 0) scale(1.0000)"><circle cx="182" cy="150" r="12" fill="#151515"/><circle cx="278" cy="150" r="12" fill="#151515"/><path id="wo-cd-smile" d="M188.0 172 Q230 198 272.0 172" fill="none" stroke="#151515" stroke-width="7" stroke-linecap="round" opacity="0"/><path id="wo-cd-neutral" d="M188.0 180 L272.0 180" fill="none" stroke="#151515" stroke-width="7" stroke-linecap="round" opacity="1"/><path id="wo-cd-frown" d="M188.0 190 Q230 166 272.0 190" fill="none" stroke="#151515" stroke-width="7" stroke-linecap="round" opacity="0"/><path id="wo-cd-shock" d="M196.4 182 q16.8 -12 33.6 0 q16.8 12 33.6 0" fill="none" stroke="#151515" stroke-width="7" stroke-linecap="round" opacity="0"/></g></svg></div>
+  <div id="wo-dec" class="abs full">
+    <div id="wo-q" class="abs shadow" style="left:184px; top:300px; width:640px; height:340px; "><div class="abs pbg" style="left:0; top:0; width:640px; height:340px; clip-path:polygon(0px 0px, 640px 0px, 640px 318px, 617.1px 340px, 594.3px 318px, 571.4px 340px, 548.6px 318px, 525.7px 340px, 502.9px 318px, 480.0px 340px, 457.1px 318px, 434.3px 340px, 411.4px 318px, 388.6px 340px, 365.7px 318px, 342.9px 340px, 320.0px 318px, 297.1px 340px, 274.3px 318px, 251.4px 340px, 228.6px 318px, 205.7px 340px, 182.9px 318px, 160.0px 340px, 137.1px 318px, 114.3px 340px, 91.4px 318px, 68.6px 340px, 45.7px 318px, 22.9px 340px, 0.0px 318px);"></div><div id="wo-q1" class="abs rc row" style="left:30px; top:40px; width:580px; "><span>COFFEE</span><span class="tab">$6.00</span></div><div class="abs dash" style="left:30px; top:240px; width:580px;"></div><div id="wo-q2" class="abs rc row" style="left:30px; top:270px; width:580px; "><span>OVERDRAFT FEE</span><span class="tab"><span id="wo-q2v">$0.00</span></span></div></div>
+    <div id="wo-dst" class="abs stamp" data-layout-allow-overlap data-layout-allow-occlusion style="left:340px; top:400px; width:328px; height:120px; font-size:80px; line-height:104px; color:#151515; border-color:#151515;">DECLINED</div>
+  </div>
+  <div id="wo-g" class="abs shadow" style="left:204px; top:660px; width:600px; height:300px; "><div class="abs pbg" style="left:0; top:0; width:600px; height:300px; clip-path:polygon(0px 0px, 600px 0px, 600px 278px, 576.9px 300px, 553.8px 278px, 530.8px 300px, 507.7px 278px, 484.6px 300px, 461.5px 278px, 438.5px 300px, 415.4px 278px, 392.3px 300px, 369.2px 278px, 346.2px 300px, 323.1px 278px, 300.0px 300px, 276.9px 278px, 253.8px 300px, 230.8px 278px, 207.7px 300px, 184.6px 278px, 161.5px 300px, 138.5px 278px, 115.4px 300px, 92.3px 278px, 69.2px 300px, 46.2px 278px, 23.1px 300px, 0.0px 278px);"></div><div id="wo-gh" class="abs rc" style="left:0; top:22px; width:600px; text-align:center; ">OVERDRAFT COVERAGE</div><div class="abs dash" style="left:30px; top:88px; width:540px;"></div><div id="wo-in" class="abs" style="left:40px; top:116px; width:520px; height:60px;"><div class="abs" style="left:0; top:0; width:56px; height:56px; border:6px solid #151515;"></div><div class="abs rc" style="left:84px; top:6px;">OPTED IN</div></div><div id="wo-out" class="abs" style="left:40px; top:200px; width:520px; height:60px;"><div class="abs" style="left:0; top:0; width:56px; height:56px; border:6px solid #151515;"></div><div class="abs rc" style="left:84px; top:6px;">OPTED OUT</div></div><svg class="abs" style="left:0px; top:0px; overflow:visible" width="600" height="300" viewBox="0 0 600 300"><path id="wo-tin" d="M52 140 L72 166 L112 102" fill="none" stroke="#151515" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1.1"/><path id="wo-strk" d="M30 146 L330 142" fill="none" stroke="#D7261E" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1.1"/><path id="wo-ell" d="M26.3 135.5 L33.6 130.5 L42.7 125.7 L53.5 121.1 L66.0 116.8 L79.9 112.8 L95.2 109.1 L111.8 105.9 L129.3 103.1 L147.6 100.7 L166.5 98.9 L185.9 97.6 L205.4 96.8 L224.9 96.5 L244.2 96.8 L263.0 97.6 L281.2 99.0 L298.5 100.9 L314.7 103.2 L329.8 106.1 L343.4 109.4 L355.4 113.1 L365.8 117.2 L374.4 121.6 L381.0 126.3 L385.7 131.2 L388.3 136.3 L388.9 141.5 L387.4 146.8 L383.8 152.0 L378.2 157.2 L370.6 162.3 L361.1 167.3 L349.8 172.0 L336.8 176.4 L322.4 180.5 L306.5 184.2 L289.4 187.5 L271.3 190.4 L252.4 192.7 L232.9 194.6 L213.0 195.9 L192.9 196.7 L172.8 196.9 L153.0 196.6 L133.7 195.7 L115.1 194.2 L97.4 192.3 L80.7 189.8 L65.4 186.8 L51.5 183.4 L39.3 179.5 L28.7 175.3 L20.1 170.7 L13.4 165.9 L8.8 160.8 L6.2 155.6 L5.8 150.2 L7.6 144.8 L11.4 139.4 L17.4 134.0 L25.3 128.8 L35.2 123.8 L47.0 119.0 L60.4 114.4" fill="none" stroke="#D7261E" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1.1"/><path id="wo-tout" d="M52 224 L72 250 L112 186" fill="none" stroke="#151515" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1.1"/></svg></div>
+  <div id="wo-law" class="abs stamp" data-layout-allow-overlap data-layout-allow-occlusion style="left:513px; top:985px; width:254px; height:110px; font-size:72px; line-height:94px; color:#151515; border-color:#151515;">BY LAW</div>
+</div>
+
+  </div>
+  <script>
+  (function() {
+
+const $ = s => document.querySelector(s);
+const usd = v => '$' + Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+const hide = (tl, sel) => tl.set(sel, {opacity:0}, 0);
+const show = (tl, sel, t) => tl.set(sel, {opacity:1}, t);
+const mouth = (tl, p, from, to, t) => { tl.set('#'+p+'-'+from, {opacity:0}, t); tl.set('#'+p+'-'+to, {opacity:1}, t); };
+const count = (tl, sel, a, b, t, d, fmt, ease) => { const o = {v:a}; tl.fromTo(o, {v:a}, {v:b, duration:d, ease:ease||'power1.inOut', immediateRender:false, onUpdate:() => { $(sel).textContent = fmt(o.v); }}, t); };
+const bump = (tl, sel, t, s) => { tl.fromTo(sel, {scale:1}, {scale:s||1.08, duration:0.1, ease:'power2.out', immediateRender:false}, t); tl.to(sel, {scale:1, duration:0.22, ease:'back.out(2.5)'}, t + 0.1); };
+const hop = (tl, sel, t, h) => { tl.fromTo(sel, {y:0}, {y:-(h||30), duration:0.14, ease:'power2.out', immediateRender:false}, t); tl.to(sel, {y:0, duration:0.3, ease:'bounce.out'}, t + 0.14); };
+const shake = (tl, sel, t, a) => { a = a||10; tl.fromTo(sel, {x:0}, {keyframes:[{x:-a,duration:1/30},{x:a*0.8,duration:1/30},{x:-a*0.4,duration:1/30},{x:0,duration:1/30}], immediateRender:false}, t); };
+// receipt printer: a row types out left to right in character steps
+const print = (tl, sel, t, n, cps) => { const d = Math.max(0.1, n * (cps||0.028)); tl.set(sel, {clipPath:'inset(0% 100% 0% 0%)'}, 0); tl.fromTo(sel, {clipPath:'inset(0% 100% 0% 0%)'}, {clipPath:'inset(0% 0% 0% 0%)', duration:d, ease:'steps(' + n + ')', immediateRender:false}, t); tl.set(sel, {clipPath:'none'}, t + d + 0.01); };
+// rubber stamp: scale 1.4 -> 1 in 0.18 s, slight rotate, 2-frame shake of what it lands on
+const slam = (tl, sel, t, rot, target) => { tl.set(sel, {opacity:0, rotation:rot}, 0); tl.fromTo(sel, {opacity:0, scale:1.4, rotation:rot - 5}, {opacity:0.94, scale:1, rotation:rot, duration:0.18, ease:'power4.in', immediateRender:false}, t); if (target) shake(tl, target, t + 0.18, 7); };
+// red pen: draw a path on
+const draw = (tl, sel, t, d) => tl.fromTo(sel, {attr:{'stroke-dashoffset':1.1}}, {attr:{'stroke-dashoffset':0}, duration:d||0.35, ease:'power1.inOut', immediateRender:false}, t);
+// idle paper drift so no shot is ever frozen
+const idle = (tl, sel, dur, amp, rot) => { const n = Math.max(1, Math.floor(dur / 0.9)); tl.fromTo(sel, {y:0, rotation:0}, {y:-(amp||9), rotation:(rot===undefined?0.6:rot), duration:0.9, ease:'sine.inOut', repeat:n - 1, yoyo:true, immediateRender:false}, 0); };
+// paper feed transitions
+const feedIn = (tl, sel) => tl.fromTo(sel, {y:1500}, {y:0, duration:0.42, ease:'power3.out'}, 0);
+const feedOut = (tl, sel, t) => { tl.fromTo(sel, {y:0}, {y:-1500, duration:0.3, ease:'power3.in', immediateRender:false}, t); tl.set(sel, {autoAlpha:0}, t + 0.31); };
+
+const cash = v => (v < -0.004 ? '-' : '') + '$' + Math.abs(v).toFixed(2);
+
+    const tl = gsap.timeline({ paused: true });
+
+    feedIn(tl, '#wo-stage');
+    hide(tl, ['#wo-dec', '#wo-dst', '#wo-law']);
+    tl.set('#wo-tin', {attr:{'stroke-dashoffset':0}}, 0);
+    idle(tl, '#wo-card', 6.060, 8, 1.2);
+    print(tl, '#wo-gh', 0.2, 18, 0.015);
+    slam(tl, '#wo-law', 0.222, -6, '#wo-g');
+    mouth(tl, 'wo-cd', 'neutral', 'smile', 0.489);
+    hop(tl, '#wo-card', 1.413, 20);
+    bump(tl, '#wo-in', 4.566, 1.06);
+    draw(tl, '#wo-ell', 4.295, 0.4);
+    // S18: opt out -> the tick moves; the coffee is declined, no fee
+    const o0 = 5.564;
+    tl.to('#wo-ell', {opacity:0, duration:0.15}, o0);
+    draw(tl, '#wo-strk', o0, 0.2);
+    draw(tl, '#wo-tout', o0 + 0.2, 0.25);
+    hop(tl, '#wo-g', o0 + 0.45, 14);
+    tl.to('#wo-card', {y:-700, duration:0.3, ease:'power3.in'}, 6.060);
+    tl.set('#wo-card', {autoAlpha:0}, 6.370);
+    show(tl, '#wo-dec', 6.308);
+    tl.fromTo('#wo-q', {y:-400}, {y:0, duration:0.35, ease:'power3.out', immediateRender:false}, 6.308);
+    print(tl, '#wo-q1', 6.408, 15, 0.015);
+    print(tl, '#wo-q2', 6.656, 18, 0.015);
+    slam(tl, '#wo-dst', 7.448, -7, '#wo-q');
+    bump(tl, '#wo-q2', 7.944, 1.1);
+    tl.fromTo('#wo-stage', {scale:1}, {scale:1.04, duration:0.5, ease:'power3.out', immediateRender:false, transformOrigin:'504px 500px'}, 7.944);
+    feedOut(tl, '#wo-stage', 8.570);
+
+    window.__timelines["wayout"] = tl;
+  })();
+  </script>
+</template>
