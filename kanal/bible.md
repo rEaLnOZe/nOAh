@@ -1,6 +1,6 @@
 # Series bible – animated English finance Shorts
 
-Working channel name: **Money Mechanics** (check availability before launch). Everything on the channel is English.
+Working channel name: **open – shortlist in the Zentrale (Tiny Print recommended)**; `@moneymechanics` is taken. Everything on the channel is English.
 Workflow: research, scripts, packaging, SEO, planning and comments go through the **youtube-agent-skill** (`/yt-viral`, `/yt-script`, `/yt-package`, `/yt-seo`, `/yt-plan`, `/yt-comment`, `/yt-retention`, `/yt-audit`). Video is built with HyperFrames. Voice profile: `kanal/voice.md`.
 Evidence: `research-viral.md` (English finance Shorts, ranked by own-channel multiple) and `archive-de/analyse.md` (Kurzgesagt Shorts pattern analysis).
 
@@ -41,35 +41,34 @@ Evidence: `research-viral.md` (English finance Shorts, ranked by own-channel mul
 
 Sentences average 10–14 words; every 3–4 sentences a 3–5-word punch line. Causal chains, not lists. Every number has a source in the episode's `script.md`.
 
-## 4. Look (own identity – not the reference channel's)
+## 4. Look: "Kontoauszug" (statement / receipt) – decided 2026-12-05
 
-Grammar borrowed: flat vector motion design, no photos, no real people, objects with faces, one diagram that grows, a new beat every 2–4 s.
-Identity: light paper ground, thick ink outlines, money colours.
+Idea: every money system is shown as **printed paper** – statements, receipts, bills, contracts, stamps, a red pen. The channel name is the look: the fine print. Styleframe: `kanal/brand/out/receipt-frame.png`, generator `kanal/brand/brand.html?style=receipt`.
 
 | Role | Value |
 |---|---|
-| Ground | `#F3EDE2` paper, floor/surfaces `#E6DCCB` |
-| Ink (outlines, text) | `#1D2130`, 6 px outlines, round corners |
-| Money/positive | `#1E9E6A` |
-| Gold/highlight | `#F2B33D` |
-| Warning/cost | `#E5533C` |
-| Cool/neutral | `#5A9BD8` |
-| Shadow | flat 8 px offset in ink, no blur |
-| Headline face | Archivo Black (bundled), 92–130 px |
-| Caption face | Nunito 900 (bundled), 64 px |
-| Characters | geometric objects (card, account, calendar, bill, coin) with **two dot eyes + line mouth** |
-| Motion | entrances `back.out(1.6)` 0.35 s, wipes or morphs between scenes, punch-in 1.0 → 1.08 on punch lines |
+| Ground | `#ECE9E2` warm grey paper with fine grain (feTurbulence, opacity ~0.35) |
+| Paper objects | `#FFFFFF` receipts/statements with torn zig-zag edges, soft 0 6px 0 shadow `rgba(0,0,0,.12)` |
+| Ink | `#151515` (text, lines, dot eyes) |
+| Red pen / stamp | `#D7261E` – circles, underlines, stamps, the cost; the ONLY accent colour |
+| Positive (way out) | `#151515` text on a white receipt with a black "PAID" stamp – no green |
+| Headline face | Anton, uppercase, 110–140 px, tight leading 1.0 |
+| Body/receipt face | Courier Prime 700 (receipt rows, labels, numbers), 30–44 px |
+| Caption face | Anton 64 px, white on red `#D7261E` block, no rounded corners |
+| Characters | paper objects with **two dot eyes + line mouth** (statement, receipt, bill, card printed in black outline on white, calendar page) |
+| Motion | rows print line by line like a receipt printer (streaming-text style, 25–40 ms per char or per row), stamps slam in (scale 1.4 → 1, 0.18 s, slight rotate, 2-frame shake), red circles/underlines draw on (stroke-dashoffset 0.35 s), paper slides in/out like a printer feed, punch-in 1.0 → 1.06 on punch lines, numbers tick like a till |
+| Transitions | paper feed (scene pushed up out of frame as a new receipt prints in), tear-off, stamp-cut |
 | Safe zone | everything readable between 288 and 1248 px high, 120–888 px wide (780 px below 840) |
 
-Banned: dark purple/space backgrounds, birds, neon glow, photos, stock footage, emojis as icons, bullet slides, three cards in a row.
+Banned: dark purple/space backgrounds, birds, neon glow, photos, stock footage, emojis as icons, bullet slides, three cards in a row, gradients, any accent colour other than red.
 
 ## 5. Captions
-2–4 words per group, word-timed, centred on the graphics axis (x = 504), 1130–1240 px high; numbers and the system's name on a gold pill; uniform 64 px, never auto-shrunk.
+2–4 words per group, word-timed, centred on the graphics axis (x = 504), 1130–1240 px high; Anton 64 px white on a red block; numbers and the system's name get a black block; never auto-shrunk.
 
 ## 6. Titles & thumbnails – checked with `/yt-package` (`title.py`)
 - Title ≤ 50 characters, a question or paradox with "you/your", a number or a name where possible.
 - Thumbnail text ≤ 3 words, different words from the title, same promise.
-- Thumbnail: paper ground, one hero object with a clear emotion, text in the upper third.
+- Thumbnail: grey paper ground, one printed hero object with a clear emotion, Anton text in the upper third, one red circle or stamp.
 - Patterns: "Why Your [thing] Wants You to [lose]", "Is [group] Being [verb]?", "The [named] Trap", "What [X] Really Costs You".
 - Avoid "How X Works", ALL-CAPS titles, clickbait that the video doesn't pay off.
 

@@ -43,8 +43,8 @@ log = subprocess.run(['git', '-C', K, 'log', '--date=format:%d.%m. %H:%M', '--pr
 
 data = {
   'updated': subprocess.run(['date', '+%d.%m.%Y %H:%M'], capture_output=True, text=True, env={**os.environ, 'TZ': 'Europe/Berlin'}).stdout.strip(),
-  'now': {'episode': 1, 'state': 'wartet auf deine Freigabe',
-          'detail': 'Episode 1 ist gebaut und geprüft. Offen sind von dir: Look und Kanalname wählen (unten), danach Freigabe. Nichts wird hochgeladen, bevor du Ja sagst.'},
+  'now': {'episode': 1, 'state': 'Neubau im Kontoauszug-Look',
+          'detail': 'Look entschieden: Kontoauszug. Episode 1 wird in diesem Look neu gebaut, danach Freigabe und Upload-Anleitung. Offen von dir: Kanalname (unten).'},
   'pipeline': [
     ['Recherche', 'done', '/yt-viral: 403 Shorts, 14 Kanäle'],
     ['Bibel & Plan', 'done', 'bible.md, series-plan.md (10 Folgen)'],
@@ -54,7 +54,8 @@ data = {
     ['Bau', 'done', 'HyperFrames, 1080x1920, %.1f s' % dur],
     ['Prüfung', 'done', '2 Runden, 2 Blocker + 8 Polish behoben'],
     ['Packaging', 'done', '/yt-package 100/100, /yt-seo'],
-    ['Freigabe', 'wait', 'dein Ja fehlt'],
+    ['Look-Umbau', 'wait', 'Kontoauszug, läuft'],
+    ['Freigabe', 'todo', 'nach dem Umbau'],
     ['Upload', 'todo', 'YouTube Studio, nach Freigabe'],
   ],
   'video': {'file': 'ep01.mp4', 'poster': 'thumbnail.png', 'duration': round(dur, 2),
@@ -65,7 +66,7 @@ data = {
   'sentences': sentences, 'peaks': peaks, 'sources': sources,
   'upload': {'title': title, 'description': desc, 'tags': tags, 'settings': settings},
   'looks': {
-    'intro': 'Vier Richtungen, alle mit demselben Hook-Frame von Episode 1, Kanalbild und Banner (Name als Platzhalter: Tiny Print). Ein Look gilt dann für alle Folgen. Die Motion-Bausteine stammen aus der HyperFrames-Registry (kostenlos); der youtube-agent-skill macht kein Design, nur Recherche, Skript, Packaging und SEO.',
+    'intro': 'Entschieden: Kontoauszug. Vier Richtungen, alle mit demselben Hook-Frame von Episode 1, Kanalbild und Banner (Name als Platzhalter: Tiny Print). Ein Look gilt dann für alle Folgen. Die Motion-Bausteine stammen aus der HyperFrames-Registry (kostenlos); der youtube-agent-skill macht kein Design, nur Recherche, Skript, Packaging und SEO.',
     'styles': [
       {'name':'Papier','current':True,'frame':'look/paper-frame.png','avatar':'look/paper-avatar.png','banner':'look/paper-banner.jpg',
        'idea':'Warm, freundlich, Figuren mit Gesicht. Nah an Kurzgesagt, deshalb am wenigsten eigen.',
@@ -81,11 +82,11 @@ data = {
        'motion':'Kinetische Typo (kinetic-center-build, caption-kinetic-slam), Halbton-Übergänge (halftone-dissolve).'},
     ],
     'names': [
-      ['Tiny Print','@tinyprint frei','Konzept-Name: jede Folge zeigt das Kleingedruckte','Empfehlung; Kanal „TheTinyPrint“ existiert, vor Anlage prüfen'],
-      ['How Money Bites','@howmoneybites frei','Bild-Name: Geld beißt zurück','frei'],
-      ['Paper Trap','@papertrapmoney frei','Fallen-Name, passt zum Kontoauszug-Look','@thepapertrap vergeben'],
-      ['Payday Traps','@paydaytraps frei','Zielgruppen-Name: erster Gehaltsscheck','frei, aber enger'],
-      ['Money Mechanics','vergeben','bisheriger Arbeitstitel','@moneymechanics existiert, nicht nehmen'],
+      ['Tiny Print','@tinyprint frei','Konzept: jede Folge zeigt das Kleingedruckte','Empfehlung; „TheTinyPrint“ (@thetinyprint) existiert'],
+      ['Past Due','@pastdue frei','Warnung: der Stempel, den keiner will','frei'],
+      ['Paper Cut','@papercut frei','Bild: kleine Kosten, die bluten','„Papercut Money“ existiert, Verwechslungsgefahr'],
+      ['Statement Day','@statementday frei','Ritual: jede Folge ist ein Kontoauszug','frei, länger'],
+      ['Paper Jam','@paperjam frei','Humor: wenn das System hakt','frei, am wenigsten finanzklar'],
     ]},
   'episodes': episodes, 'log': [l.split('\t', 1) for l in log],
 }

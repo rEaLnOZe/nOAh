@@ -115,7 +115,7 @@ td a{color:inherit;text-decoration-color:var(--blue);text-decoration-thickness:2
 <body>
 <header class="band"><div class="wrap">
  <div class="top">
-  <div><h1>Money Mechanics · Zentrale</h1><p id="upd">Lade Projektstand …</p></div>
+  <div><h1>Kanal-Zentrale</h1><p id="upd">Lade Projektstand …</p></div>
   <span class="pill wait" id="statePill">…</span>
  </div>
  <div class="now">
@@ -164,7 +164,7 @@ td a{color:inherit;text-decoration-color:var(--blue);text-decoration-thickness:2
 
 <section class="band" id="claude"><div class="wrap">
  <h2>Mit Claude arbeiten</h2>
- <p class="sub">Hier stellst du Aufträge für den youtube-agent-skill zusammen. Die Seite kann nicht selbst mit der Claude-Sitzung sprechen: Auftrag kopieren, in den Chat einfügen, ich führe ihn aus und aktualisiere diese Seite.</p>
+ <p class="sub">Hier stellst du Aufträge für den youtube-agent-skill zusammen. „An Claude senden“ schickt den Auftrag direkt in meine Sitzung. Er erscheint hier als Kommentar-Thread, meine Antwort kommt in denselben Thread, und danach aktualisiere ich diese Seite. Ohne Verbindung (lokale Datei, Sitzung beendet): kopieren und im Chat einfügen.</p>
  <div class="work">
   <div class="box">
    <div class="quick" id="quick"></div>
@@ -178,8 +178,8 @@ td a{color:inherit;text-decoration-color:var(--blue);text-decoration-thickness:2
   <div>
    <h3>Auftrag</h3>
    <pre id="out"></pre>
-   <button class="pri" id="copy">Auftrag kopieren</button><span class="ok-msg" id="copied" aria-live="polite"></span>
-   <p class="note" id="skillInfo"></p>
+   <button class="pri" id="send" disabled>An Claude senden</button> <button id="copy">Kopieren</button><span class="ok-msg" id="copied" aria-live="polite"></span>
+   <p class="note" id="sendInfo">Verbindung zur Sitzung wird geprüft …</p><p class="note" id="skillInfo"></p>
   </div>
  </div>
 </div></section>
@@ -270,7 +270,7 @@ function render(){
 function renderLooks(){
  const L=D.looks;$('lookSub').textContent=L.intro;
  $('looks').innerHTML=L.styles.map(x=>`<div class="look ${x.rec?'rec':''}"><img class="fr" src="${esc(x.frame)}" alt="Styleframe ${esc(x.name)}" loading="lazy">
-  <h3>${esc(x.name)} ${x.rec?'<span class="pill wait">Empfehlung</span>':x.current?'<span class="pill todo">aktuell</span>':''}</h3>
+  <h3>${esc(x.name)} ${x.rec?'<span class="pill done">gewählt</span>':x.current?'<span class="pill todo">bisher</span>':''}</h3>
   <p>${esc(x.idea)}</p><p class="mo"><b>Motion:</b> ${esc(x.motion)}</p>
   <div class="row2"><img class="av" src="${esc(x.avatar)}" alt="Kanalbild ${esc(x.name)}" loading="lazy"><img src="${esc(x.banner)}" alt="Banner ${esc(x.name)}" loading="lazy"></div>
   <button data-look="${esc(x.name)}">Diesen Look nehmen</button></div>`).join('');
@@ -288,7 +288,22 @@ function copy(text,btn){
  const done=ok=>{$('copied').textContent='';if(btn){const o=btn.textContent;btn.textContent=ok?'Kopiert':'Markieren und kopieren';setTimeout(()=>btn.textContent=o,1600)}};
  navigator.clipboard.writeText(text).then(()=>done(true),()=>done(false));
 }
-$('copy').onclick=()=>navigator.clipboard.writeText($('out').textContent).then(()=>$('copied').textContent='Kopiert, jetzt im Chat einfügen',()=>$('copied').textContent='Kopieren blockiert: Text markieren und kopieren');
+$('copy').onclick=()=>navigator.clipboard.writeText($('out').textContent).then(()=>$('copied').textContent='Kopiert',()=>$('copied').textContent='Kopieren blockiert: Text markieren und kopieren');
+let CM=null;
+async function updSend(){
+ const info=$('sendInfo'),b=$('send');
+ if(!CM){b.disabled=true;info.textContent='Direkt senden geht nur in der Online-Zentrale auf claude.ai. Hier: kopieren und im Chat einfügen.';return}
+ const st=await CM.canSendToClaude().catch(()=>'off');b.disabled=st!=='available';
+ info.textContent={available:'Verbunden: geht direkt an die Claude-Sitzung, Antwort als Kommentar an diesem Auftrag.',no_session:'Gerade keine Claude-Sitzung erreichbar. Kopieren und im Chat einfügen.',writers_only:'Nur Bearbeiter der Seite können senden.'}[st]||'Senden hier nicht verfügbar, bitte kopieren.';
+}
+(async()=>{try{CM=window.claude&&window.claude.use?await window.claude.use('comments'):null}catch(e){CM=null}updSend()})();
+$('send').onclick=async()=>{
+ if(!CM)return;let t=$('out').textContent;const enc=new TextEncoder();while(enc.encode(t).length>4000)t=t.slice(0,-50);
+ $('send').disabled=true;$('copied').textContent='Sende …';
+ try{const anchor=await CM.anchorFor($('out'));await CM.sendToClaude({anchor,text:t});$('copied').textContent='Gesendet. Meine Antwort kommt als Kommentar an diesem Auftrag.'}
+ catch(e){$('copied').textContent=e&&e.code==='consent_required'?'Bitte erlauben, dass die Seite in deinem Namen kommentiert, dann nochmal senden.':e&&e.code==='claude_unavailable'?'Claude gerade nicht erreichbar, nichts gesendet. Bitte kopieren.':'Nicht gesendet ('+((e&&e.code)||'Fehler')+'). Bitte kopieren und im Chat einfügen.'}
+ updSend();
+};
 $('editThis').onclick=()=>{const s=D.sentences[cur];setTask('yt-script',1,`Ändere Satz ${s.n} ("${s.text}"): `);$('note').focus()};
 
 function draw(){
