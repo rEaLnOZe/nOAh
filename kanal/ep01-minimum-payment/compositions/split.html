@@ -64,7 +64,7 @@ const bump = (tl, sel, t, s) => { tl.fromTo(sel, {scale:1}, {scale:s||1.08, dura
 const hop = (tl, sel, t, h) => { tl.fromTo(sel, {y:0}, {y:-(h||30), duration:0.14, ease:'power2.out', immediateRender:false}, t); tl.to(sel, {y:0, duration:0.3, ease:'bounce.out'}, t + 0.14); };
 const shake = (tl, sel, t, a) => { a = a||10; tl.fromTo(sel, {x:0}, {keyframes:[{x:-a,duration:1/30},{x:a*0.8,duration:1/30},{x:-a*0.4,duration:1/30},{x:0,duration:1/30}], immediateRender:false}, t); };
 // receipt printer: a row types out left to right in character steps
-const print = (tl, sel, t, n, cps) => { tl.set(sel, {clipPath:'inset(0% 100% 0% 0%)'}, 0); tl.fromTo(sel, {clipPath:'inset(0% 100% 0% 0%)'}, {clipPath:'inset(0% 0% 0% 0%)', duration:Math.max(0.1, n * (cps||0.028)), ease:'steps(' + n + ')', immediateRender:false}, t); };
+const print = (tl, sel, t, n, cps) => { const d = Math.max(0.1, n * (cps||0.028)); tl.set(sel, {clipPath:'inset(0% 100% 0% 0%)'}, 0); tl.fromTo(sel, {clipPath:'inset(0% 100% 0% 0%)'}, {clipPath:'inset(0% 0% 0% 0%)', duration:d, ease:'steps(' + n + ')', immediateRender:false}, t); tl.set(sel, {clipPath:'none'}, t + d + 0.01); };
 // rubber stamp: scale 1.4 -> 1 in 0.18 s, slight rotate, 2-frame shake of what it lands on
 const slam = (tl, sel, t, rot, target) => { tl.set(sel, {opacity:0, rotation:rot}, 0); tl.fromTo(sel, {opacity:0, scale:1.4, rotation:rot - 5}, {opacity:0.94, scale:1, rotation:rot, duration:0.18, ease:'power4.in', immediateRender:false}, t); if (target) shake(tl, target, t + 0.18, 7); };
 // red pen: draw a path on
@@ -92,7 +92,7 @@ const feedOut = (tl, sel, t) => { tl.fromTo(sel, {y:0}, {y:-1500, duration:0.3, 
     const hit = 3.351;
     show(tl, '#sp-sliver', hit);
     tl.to('#sp-barf', {scaleX:0.9762, duration:0.01}, hit);
-    tl.fromTo('#sp-sliver', {x:0, y:0, rotation:0}, {x:60, y:420, rotation:70, opacity:0, duration:0.7, ease:'power2.in', immediateRender:false}, hit);
+    tl.fromTo('#sp-sliver', {y:-60, opacity:1, scaleY:1}, {y:0, scaleY:0.2, opacity:0, duration:0.3, ease:'power2.in', immediateRender:false}, hit);
     count(tl, '#sp-dv', 5000, 4950, hit, 0.35, usd, 'power1.out');
     bump(tl, '#sp-dv', hit + 0.35, 1.06);
     shake(tl, '#sp-bar', hit, 6);
@@ -116,16 +116,16 @@ const feedOut = (tl, sel, t) => { tl.fromTo(sel, {y:0}, {y:-1500, duration:0.3, 
     count(tl, '#sp-dv', 4950, 4901, 7.440, 0.8, usd, 'power1.inOut');
     tl.to('#sp-barf', {scaleX:0.9802, duration:0.8, ease:'power1.inOut'}, 7.440);
     shake(tl, '#sp-dv', 8.051, 5);
-    [2, 3, 4, 5].forEach((i, k) => tear(i, 8.567 + k * 0.2, 0.18));
-    count(tl, '#sp-dv', 4901, 4707, 8.617, 0.85, usd, 'none');
-    tl.to('#sp-barf', {scaleX:0.9414, duration:0.85, ease:'none'}, 8.617);
+    [2, 3, 4, 5].forEach((i, k) => tear(i, 8.517 + k * 0.13, 0.14));
+    count(tl, '#sp-dv', 4901, 4707, 8.567, 0.6, usd, 'none');
+    tl.to('#sp-barf', {scaleX:0.9414, duration:0.6, ease:'none'}, 8.567);
     // S12: the system gets its name: two red stamps
     const s0 = 9.455;
-    tl.to(['#sp-cal', '#sp-mt'], {y:1000, duration:0.3, ease:'power3.in'}, s0 - 0.12);
-    tl.set(['#sp-cal', '#sp-mt'], {autoAlpha:0}, s0 + 0.19);
-    slam(tl, '#sp-trap1', s0 + 0.08, -4, '#sp-stage');
+    tl.to(['#sp-cal', '#sp-mt'], {y:1000, duration:0.25, ease:'power3.in'}, s0 + 0.05);
+    tl.set(['#sp-cal', '#sp-mt'], {autoAlpha:0}, s0 + 0.31);
+    slam(tl, '#sp-trap1', s0 + 0.22, -4, '#sp-stage');
     slam(tl, '#sp-trap2', 10.243, -4, '#sp-stage');
-    tl.fromTo('#sp-stage', {scale:1}, {scale:1.06, duration:0.6, ease:'power3.out', immediateRender:false, transformOrigin:'504px 830px'}, s0 + 0.08);
+    tl.fromTo('#sp-stage', {scale:1}, {scale:1.06, duration:0.6, ease:'power3.out', immediateRender:false, transformOrigin:'504px 300px'}, s0 + 0.2);
     feedOut(tl, '#sp-stage', 10.961);
 
     window.__timelines["split"] = tl;

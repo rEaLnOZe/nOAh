@@ -22,7 +22,7 @@
 
 #e-t0 { top:292px; font-size:116px; }
 #e-t1 { top:330px; font-size:130px; }
-#e-t2 { top:380px; font-size:150px; }
+#e-t2 { top:390px; font-size:132px; }
 #e-cam { transform-origin:504px 760px; }
 
   </style>
@@ -54,7 +54,7 @@ const bump = (tl, sel, t, s) => { tl.fromTo(sel, {scale:1}, {scale:s||1.08, dura
 const hop = (tl, sel, t, h) => { tl.fromTo(sel, {y:0}, {y:-(h||30), duration:0.14, ease:'power2.out', immediateRender:false}, t); tl.to(sel, {y:0, duration:0.3, ease:'bounce.out'}, t + 0.14); };
 const shake = (tl, sel, t, a) => { a = a||10; tl.fromTo(sel, {x:0}, {keyframes:[{x:-a,duration:1/30},{x:a*0.8,duration:1/30},{x:-a*0.4,duration:1/30},{x:0,duration:1/30}], immediateRender:false}, t); };
 // receipt printer: a row types out left to right in character steps
-const print = (tl, sel, t, n, cps) => { tl.set(sel, {clipPath:'inset(0% 100% 0% 0%)'}, 0); tl.fromTo(sel, {clipPath:'inset(0% 100% 0% 0%)'}, {clipPath:'inset(0% 0% 0% 0%)', duration:Math.max(0.1, n * (cps||0.028)), ease:'steps(' + n + ')', immediateRender:false}, t); };
+const print = (tl, sel, t, n, cps) => { const d = Math.max(0.1, n * (cps||0.028)); tl.set(sel, {clipPath:'inset(0% 100% 0% 0%)'}, 0); tl.fromTo(sel, {clipPath:'inset(0% 100% 0% 0%)'}, {clipPath:'inset(0% 0% 0% 0%)', duration:d, ease:'steps(' + n + ')', immediateRender:false}, t); tl.set(sel, {clipPath:'none'}, t + d + 0.01); };
 // rubber stamp: scale 1.4 -> 1 in 0.18 s, slight rotate, 2-frame shake of what it lands on
 const slam = (tl, sel, t, rot, target) => { tl.set(sel, {opacity:0, rotation:rot}, 0); tl.fromTo(sel, {opacity:0, scale:1.4, rotation:rot - 5}, {opacity:0.94, scale:1, rotation:rot, duration:0.18, ease:'power4.in', immediateRender:false}, t); if (target) shake(tl, target, t + 0.18, 7); };
 // red pen: draw a path on
@@ -86,12 +86,10 @@ const feedOut = (tl, sel, t) => { tl.fromTo(sel, {y:0}, {y:-1500, duration:0.3, 
     bump(tl, '#e-t2 .red', 3.405, 1.15);
     // loop morph: back into frame 0 (title, hero, "$8,000 LOST" stamp)
     const m0 = 3.685;
-    tl.to('#e-cam', {scale:1, duration:0.3, ease:'power2.inOut'}, m0);
-    tl.to('#e-t2', {opacity:0, y:-40, duration:0.14, ease:'power2.in'}, m0);
-    tl.fromTo('#e-t0', {opacity:0, y:30}, {opacity:1, y:0, duration:0.18, ease:'power2.out', immediateRender:false}, m0 + 0.12);
-    tl.to('#e-fe', {scaleX:0, duration:0.08, ease:'power2.in'}, m0 + 0.04);
-    tl.set('#e-fe', {opacity:0}, m0 + 0.12);
-    tl.fromTo('#e-st0', {opacity:0.94, scaleX:0}, {scaleX:1, duration:0.1, ease:'power2.out', immediateRender:false}, m0 + 0.12);
+    tl.set('#e-cam', {scale:1}, m0);
+    tl.set(['#e-t2', '#e-fe'], {opacity:0}, m0);
+    tl.set('#e-t0', {opacity:1}, m0);
+    tl.set('#e-st0', {opacity:0.94}, m0);
 
     window.__timelines["close"] = tl;
   })();

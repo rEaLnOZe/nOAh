@@ -207,7 +207,7 @@ const bump = (tl, sel, t, s) => { tl.fromTo(sel, {scale:1}, {scale:s||1.08, dura
 const hop = (tl, sel, t, h) => { tl.fromTo(sel, {y:0}, {y:-(h||30), duration:0.14, ease:'power2.out', immediateRender:false}, t); tl.to(sel, {y:0, duration:0.3, ease:'bounce.out'}, t + 0.14); };
 const shake = (tl, sel, t, a) => { a = a||10; tl.fromTo(sel, {x:0}, {keyframes:[{x:-a,duration:1/30},{x:a*0.8,duration:1/30},{x:-a*0.4,duration:1/30},{x:0,duration:1/30}], immediateRender:false}, t); };
 // receipt printer: a row types out left to right in character steps
-const print = (tl, sel, t, n, cps) => { tl.set(sel, {clipPath:'inset(0% 100% 0% 0%)'}, 0); tl.fromTo(sel, {clipPath:'inset(0% 100% 0% 0%)'}, {clipPath:'inset(0% 0% 0% 0%)', duration:Math.max(0.1, n * (cps||0.028)), ease:'steps(' + n + ')', immediateRender:false}, t); };
+const print = (tl, sel, t, n, cps) => { const d = Math.max(0.1, n * (cps||0.028)); tl.set(sel, {clipPath:'inset(0% 100% 0% 0%)'}, 0); tl.fromTo(sel, {clipPath:'inset(0% 100% 0% 0%)'}, {clipPath:'inset(0% 0% 0% 0%)', duration:d, ease:'steps(' + n + ')', immediateRender:false}, t); tl.set(sel, {clipPath:'none'}, t + d + 0.01); };
 // rubber stamp: scale 1.4 -> 1 in 0.18 s, slight rotate, 2-frame shake of what it lands on
 const slam = (tl, sel, t, rot, target) => { tl.set(sel, {opacity:0, rotation:rot}, 0); tl.fromTo(sel, {opacity:0, scale:1.4, rotation:rot - 5}, {opacity:0.94, scale:1, rotation:rot, duration:0.18, ease:'power4.in', immediateRender:false}, t); if (target) shake(tl, target, t + 0.18, 7); };
 // red pen: draw a path on
@@ -290,7 +290,7 @@ ext = (f'<div id="h-extc" class="abs" style="left:0; top:{HH - 22}px; width:{HW}
        f'<div id="h-exti" class="abs" style="left:0; top:0; width:{HW}px; height:{EXT_H}px;">'
        f'<div class="abs pbg" style="left:0; top:0; width:{HW}px; height:{EXT_H}px; clip-path:{zig(HW, EXT_H)};"></div>'
        f'{row("h-intl", 34, "INTEREST PAID", "", HW)}'
-       f'<div id="h-cnt" class="abs hl red tab" style="left:28px; top:108px; font-size:{CNT_FS}px;">$0</div>'
+       f'<div id="h-cnt" class="abs hl red tab" style="left:28px; top:108px; font-size:{CNT_FS}px;">$6,000</div>'
        f'</div></div>')
 files[c] = scene(c, f"""
 #h-title {{ top:{TITLE_TOP}px; font-size:{TITLE_FS}px; }}
@@ -307,6 +307,7 @@ files[c] = scene(c, f"""
     </div>
     {stamp("h-st0", STAMP0["text"], STAMP0["cx"], STAMP0["cy"], STAMP0["fs"])}
   </div>
+  {stamp("h-name", "THE MINIMUM PAYMENT TRAP", CX, 1052, 56)}
 </div>
 """, f"""
     // frame 0: title + hero statement + "$8,000 LOST" stamp all visible; everything already moving
@@ -314,7 +315,7 @@ files[c] = scene(c, f"""
     tl.set('#h-ell', {{attr:{{'stroke-dashoffset':0}}}}, 0);
     tl.set('#h-exti', {{y:-{EXT_H + 4}}}, 0);
     hide(tl, ['#h-lost']);
-    tl.fromTo('#h-cam', {{scale:1}}, {{scale:1.035, duration:2.2, ease:'sine.out'}}, 1/30);
+    tl.fromTo('#h-cam', {{scale:1}}, {{scale:1.02, duration:2.2, ease:'sine.out'}}, 1/30);
     tl.fromTo('#h-float', {{rotation:0, y:0}}, {{rotation:-1.2, y:-6, duration:0.55, ease:'sine.inOut', repeat:3, yoyo:true, immediateRender:false}}, 0);
     tl.fromTo('#h-st0', {{scale:1}}, {{scale:1.06, duration:0.5, ease:'sine.inOut', repeat:3, yoyo:true, immediateRender:false}}, 0);
     hop(tl, '#h-rc', {W(1,3):.3f}, 22);
@@ -330,8 +331,8 @@ files[c] = scene(c, f"""
     shake(tl, '#h-rc', {W(2,4) + 0.1:.3f}, 8);
     mouth(tl, 'h-f', 'smile', 'neutral', {W(2,8):.3f});
     tl.fromTo('#h-exti', {{y:-{EXT_H + 4}}}, {{y:0, duration:0.55, ease:'steps(9)', immediateRender:false}}, {W(2,9) - 0.05:.3f});
-    print(tl, '#h-intl', {W(2,9) + 0.1:.3f}, 13);
-    count(tl, '#h-cnt', 0, 8000, {W(2,10):.3f}, {W(2,12) - W(2,10) + 0.1:.3f}, v => usd(Math.round(v/100)*100), 'power2.out');
+    print(tl, '#h-intl', {W(2,9) - 0.05:.3f}, 13, 0.02);
+    count(tl, '#h-cnt', 6000, 8000, {W(2,10):.3f}, {W(2,12) - W(2,10) + 0.1:.3f}, v => usd(Math.round(v/100)*100), 'power2.out');
     tl.set('#h-cnt', {{textContent:'$8,000+'}}, {W(2,12) + 0.22:.3f});
     bump(tl, '#h-cnt', {W(2,12) + 0.22:.3f}, 1.12);
     slam(tl, '#h-lost', {W(2,14) - 0.05:.3f}, -10, '#h-rc');
@@ -340,6 +341,7 @@ files[c] = scene(c, f"""
     tl.fromTo('#h-cam', {{scale:1}}, {{scale:1.06, duration:0.6, ease:'power3.out', immediateRender:false}}, {W(3,0):.3f});
     tl.set('#h-cam', {{transformOrigin:'504px 640px'}}, {W(3,0):.3f});
     draw(tl, '#h-ell', {W(3,3) - 0.12:.3f}, 0.35);
+    slam(tl, '#h-name', {W(3,0) - 0.1:.3f}, -3, '#h-rc');
     shake(tl, '#h-rc', {W(3,3) + 0.25:.3f}, 6);
     feedOut(tl, '#h-stage', {SC[c]['exit'] - 0.22:.3f});
 """)
@@ -383,12 +385,11 @@ files[c] = scene(c, "", f"""
     idle(tl, '#st-float', {SC[c]['dur']:.3f}, 8, 0.5);
     hide(tl, ['#st-f-neutral']); show(tl, '#st-f-smile', 0);
     hop(tl, '#st-s', {L(c, W(4,1)):.3f}, 26);
-    print(tl, '#st-bl', {L(c, W(4,2)):.3f}, 7);
-    print(tl, '#st-bv', {L(c, W(4,5)) - 0.1:.3f}, 6, 0.05);
+    print(tl, '#st-bl', 0.12, 7, 0.02);
+    print(tl, '#st-bv', 0.3, 6, 0.04);
     bump(tl, '#st-bv', {L(c, W(4,7)):.3f}, 1.08);
-    print(tl, '#st-min', {L(c, W(4,10)) - 0.15:.3f}, 16, 0.022);
-    tl.fromTo('#st-mv', {{scale:1}}, {{scale:0.7, duration:0.2, ease:'power2.out', immediateRender:false}}, {L(c, W(4,11)):.3f});
-    tl.to('#st-mv', {{scale:1, duration:0.3, ease:'back.out(2)'}}, {L(c, W(4,12)) + 0.1:.3f});
+    print(tl, '#st-min', {L(c, W(4,4)):.3f}, 16, 0.02);
+    bump(tl, '#st-mv', {L(c, W(4,11)):.3f}, 1.2);
     // S5: the box is printed, a black pen ticks it: "responsible"
     print(tl, '#st-cb', {L(c, W(5,0)) - 0.1:.3f}, 13);
     print(tl, '#st-fine', {L(c, W(5,2)):.3f}, 10, 0.03);
@@ -401,7 +402,7 @@ files[c] = scene(c, "", f"""
     shake(tl, '#st-s', {L(c, W(6,0)) + 0.2:.3f}, 8);
     bump(tl, '#st-mv', {L(c, W(6,4)) - 0.05:.3f}, 1.35);
     tl.to('#st-mv', {{color:'{RED}', duration:0.1}}, {L(c, W(6,4)) - 0.05:.3f});
-    tl.fromTo('#st-s', {{scale:1}}, {{scale:1.06, duration:0.5, ease:'power3.out', immediateRender:false, transformOrigin:'50% 70%'}}, {L(c, W(6,4)):.3f});
+    tl.fromTo('#st-s', {{scale:1}}, {{scale:1.03, duration:0.5, ease:'power3.out', immediateRender:false, transformOrigin:'50% 70%'}}, {L(c, W(6,4)):.3f});
     mouth(tl, 'st-f', 'neutral', 'shock', {L(c, W(6,6)):.3f});
     shake(tl, '#st-min', {L(c, W(6,6)):.3f}, 10);
     feedOut(tl, '#st-stage', {SC[c]['exit'] - 0.22:.3f});
@@ -471,7 +472,7 @@ files[c] = scene(c, f"""
     const hit = {L(c, W(8,4)):.3f};
     show(tl, '#sp-sliver', hit);
     tl.to('#sp-barf', {{scaleX:{(PW - 12 - 14) / (PW - 12):.4f}, duration:0.01}}, hit);
-    tl.fromTo('#sp-sliver', {{x:0, y:0, rotation:0}}, {{x:60, y:420, rotation:70, opacity:0, duration:0.7, ease:'power2.in', immediateRender:false}}, hit);
+    tl.fromTo('#sp-sliver', {{y:-60, opacity:1, scaleY:1}}, {{y:0, scaleY:0.2, opacity:0, duration:0.3, ease:'power2.in', immediateRender:false}}, hit);
     count(tl, '#sp-dv', 5000, 4950, hit, 0.35, usd, 'power1.out');
     bump(tl, '#sp-dv', hit + 0.35, 1.06);
     shake(tl, '#sp-bar', hit, 6);
@@ -495,16 +496,16 @@ files[c] = scene(c, f"""
     count(tl, '#sp-dv', 4950, 4901, {L(c, W(10,2)):.3f}, 0.8, usd, 'power1.inOut');
     tl.to('#sp-barf', {{scaleX:{(4901 / 5000):.4f}, duration:0.8, ease:'power1.inOut'}}, {L(c, W(10,2)):.3f});
     shake(tl, '#sp-dv', {L(c, W(10,4)):.3f}, 5);
-    [2, 3, 4, 5].forEach((i, k) => tear(i, {L(c, W(11,0)) - 0.05:.3f} + k * 0.2, 0.18));
-    count(tl, '#sp-dv', 4901, 4707, {L(c, W(11,0)):.3f}, 0.85, usd, 'none');
-    tl.to('#sp-barf', {{scaleX:{(4707 / 5000):.4f}, duration:0.85, ease:'none'}}, {L(c, W(11,0)):.3f});
+    [2, 3, 4, 5].forEach((i, k) => tear(i, {L(c, W(11,0)) - 0.1:.3f} + k * 0.13, 0.14));
+    count(tl, '#sp-dv', 4901, 4707, {L(c, W(11,0)) - 0.05:.3f}, 0.6, usd, 'none');
+    tl.to('#sp-barf', {{scaleX:{(4707 / 5000):.4f}, duration:0.6, ease:'none'}}, {L(c, W(11,0)) - 0.05:.3f});
     // S12: the system gets its name: two red stamps
     const s0 = {L(c, W(12,0)) - 0.1:.3f};
-    tl.to(['#sp-cal', '#sp-mt'], {{y:1000, duration:0.3, ease:'power3.in'}}, s0 - 0.12);
-    tl.set(['#sp-cal', '#sp-mt'], {{autoAlpha:0}}, s0 + 0.19);
-    slam(tl, '#sp-trap1', s0 + 0.08, -4, '#sp-stage');
+    tl.to(['#sp-cal', '#sp-mt'], {{y:1000, duration:0.25, ease:'power3.in'}}, s0 + 0.05);
+    tl.set(['#sp-cal', '#sp-mt'], {{autoAlpha:0}}, s0 + 0.31);
+    slam(tl, '#sp-trap1', s0 + 0.22, -4, '#sp-stage');
     slam(tl, '#sp-trap2', {L(c, W(12,3)) - 0.12:.3f}, -4, '#sp-stage');
-    tl.fromTo('#sp-stage', {{scale:1}}, {{scale:1.06, duration:0.6, ease:'power3.out', immediateRender:false, transformOrigin:'504px 830px'}}, s0 + 0.08);
+    tl.fromTo('#sp-stage', {{scale:1}}, {{scale:1.06, duration:0.6, ease:'power3.out', immediateRender:false, transformOrigin:'504px 300px'}}, s0 + 0.2);
     feedOut(tl, '#sp-stage', {SC[c]['exit'] - 0.22:.3f});
 """)
 
@@ -547,7 +548,7 @@ files[c] = scene(c, "", f"""
     bump(tl, '#rd-r', {L(c, W(13,7)):.3f}, 1.04);
     slam(tl, '#rd-19', {L(c, W(13,8)) - 0.06:.3f}, -8, '#rd-r');
     mouth(tl, 'rd-f', 'neutral', 'frown', {L(c, W(13,10)):.3f});
-    tl.fromTo('#rd-stage', {{scale:1}}, {{scale:1.06, duration:0.6, ease:'power3.out', immediateRender:false, transformOrigin:'504px 760px'}}, {L(c, W(13,8)):.3f});
+    tl.fromTo('#rd-stage', {{scale:1}}, {{scale:1.04, duration:0.6, ease:'power3.out', immediateRender:false, transformOrigin:'504px 500px'}}, {L(c, W(13,8)):.3f});
     feedOut(tl, '#rd-stage', {SC[c]['exit'] - 0.22:.3f});
 """)
 
@@ -564,7 +565,7 @@ def tower_paper(pid, x, h, label, vid, val, red=False):
             f'<div class="abs pbg" style="left:0; top:0; width:{TW_}px; height:{h}px; clip-path:{zig(TW_, h, 18, 40)};"></div>{bars}'
             f'<div id="{vid}" class="abs hl tab" style="left:0; top:{h - 126}px; width:{TW_}px; text-align:center; font-size:96px; {col}">{val}</div>'
             f'</div></div>'
-            f'<div class="slot" style="left:{x - 16}px; top:{SLOT_Y}px; width:{TW_ + 32}px;"></div>'
+            f'<div class="slot" style="left:{x - 8}px; top:{SLOT_Y}px; width:{TW_ + 16}px;"></div>'
             f'<div class="abs rc" style="left:{x}px; top:{SLOT_Y - 84}px; width:{TW_}px; text-align:center;">{label}</div>')
 assert tw("$13,200", "anton", 96) < TW_ - 20
 files[c] = scene(c, "", f"""
@@ -573,17 +574,17 @@ files[c] = scene(c, "", f"""
   {tower_paper("tw-b", T2X, H13, "PAID BACK", "tw-bv", "$5,000", red=True)}
 </div>
 """, f"""
-    feedIn(tl, '#tw-stage');
-    tl.set('#tw-b', {{y:-{H13 - H5}}}, 0);
-    tl.fromTo('#tw-a', {{y:-{H5}}}, {{y:0, duration:0.35, ease:'steps(7)', immediateRender:false}}, 0.1);
-    tl.fromTo('#tw-b', {{y:-{H13}}}, {{y:-{H13 - H5}, duration:0.35, ease:'steps(7)', immediateRender:false}}, 0.2);
+    tl.set('#tw-a', {{y:-{H5}}}, 0);
+    tl.set('#tw-b', {{y:-{H13}}}, 0);
+    tl.fromTo('#tw-a', {{y:-{H5}}}, {{y:0, duration:0.2, ease:'steps(5)', immediateRender:false}}, 0.04);
+    tl.fromTo('#tw-b', {{y:-{H13}}}, {{y:-{H13 - H5}, duration:0.2, ease:'steps(5)', immediateRender:false}}, 0.08);
     const g0 = 0.6, g1 = {L(c, W(14,7)) + 0.1:.3f};
     tl.to('#tw-b', {{y:0, duration:g1 - g0, ease:'steps(24)'}}, g0);
     count(tl, '#tw-bv', 5000, 13200, g0, g1 - g0, v => usd(Math.round(v/100)*100), 'none');
     bump(tl, '#tw-bv', g1 + 0.02, 1.12);
     shake(tl, '#tw-b', g1 + 0.02, 6);
     bump(tl, '#tw-av', {L(c, W(14,9)):.3f}, 1.14);
-    tl.fromTo('#tw-stage', {{scale:1}}, {{scale:1.05, duration:{SC[c]['exit'] - 0.3:.3f}, ease:'sine.inOut', immediateRender:false, transformOrigin:'504px 700px'}}, 0.4);
+    tl.fromTo('#tw-stage', {{scale:1}}, {{scale:1.02, duration:{SC[c]['exit'] - 0.3:.3f}, ease:'sine.inOut', immediateRender:false, transformOrigin:'504px 700px'}}, 0.4);
     feedOut(tl, '#tw-stage', {SC[c]['exit'] - 0.22:.3f});
 """)
 
@@ -618,7 +619,7 @@ files[c] = scene(c, "", f"""
     bump(tl, '#tr-num', {L(c, W(15,8)):.3f}, 1.1);
     tl.to('#tr-num', {{color:'{RED}', duration:0.1}}, {L(c, W(15,8)):.3f});
     bump(tl, '#tr-tri', {L(c, W(15,9)):.3f}, 1.1);
-    print(tl, '#tr-lab', {L(c, W(15,10)) - 0.2:.3f}, 20, 0.02);
+    print(tl, '#tr-lab', 0.6, 20, 0.02);
     const order = {json.dumps([[i, rot] for (_, _, i, rot) in order])};
     const a = 0.2, b = {L(c, W(15,12)) - 0.3:.3f};
     order.forEach(([i, rot], k) => {{
@@ -626,7 +627,7 @@ files[c] = scene(c, "", f"""
       tl.set('#ts' + i, {{opacity:0}}, 0);
       tl.fromTo('#ts' + i, {{opacity:0, y:-90, rotation:rot * 3}}, {{opacity:1, y:0, rotation:rot, duration:0.24, ease:'power2.in', immediateRender:false}}, t);
     }});
-    tl.fromTo('#tr-stage', {{scale:1}}, {{scale:1.05, duration:{SC[c]['exit'] - 0.3:.3f}, ease:'sine.inOut', immediateRender:false, transformOrigin:'504px 400px'}}, 0.4);
+    tl.fromTo('#tr-num', {{scale:1}}, {{scale:1.04, duration:{SC[c]['exit'] - 0.3:.3f}, ease:'sine.inOut', immediateRender:false}}, 0.4);
     feedOut(tl, '#tr-stage', {SC[c]['exit'] - 0.22:.3f});
 """)
 
@@ -660,7 +661,7 @@ files[c] = scene(c, "", f"""
     slam(tl, '#wo-law', {L(c, W(17,0)) - 0.05:.3f}, 8, '#wo-s');
     mouth(tl, 'wo-f', 'shock', 'smile', {L(c, W(17,2)):.3f});
     draw(tl, '#wo-ell', {L(c, W(17,5)) - 0.1:.3f}, 0.45);
-    tl.fromTo('#wo-s', {{scale:1}}, {{scale:1.06, duration:0.5, ease:'power3.out', immediateRender:false, transformOrigin:'50% 80%'}}, {L(c, W(17,5)):.3f});
+    tl.fromTo('#wo-s', {{scale:1}}, {{scale:1.04, duration:0.5, ease:'power3.out', immediateRender:false, transformOrigin:'50% 80%'}}, {L(c, W(17,5)):.3f});
     bump(tl, '#wo-3y', {L(c, W(17,11)):.3f}, 1.25);
     hop(tl, '#wo-s', {L(c, W(17,12)) + 0.1:.3f}, 16);
     feedOut(tl, '#wo-stage', {SC[c]['exit'] - 0.22:.3f});
@@ -668,7 +669,7 @@ files[c] = scene(c, "", f"""
 
 # ================================================================ 8 compare (S18): $143 vs $192, +$49
 c = "compare"
-CPW = 600; CPX = CX - CPW // 2; CPY = 306; CPH = 400
+CPW = 600; CPX = CX - CPW // 2; CPY = 312; CPH = 400
 KB = 2.6; B1 = round(143 * KB); B2 = round(192 * KB)
 files[c] = scene(c, f"""
 .cbar {{ left:30px; height:44px; background:{INK}; transform-origin:0 50%; }}
@@ -701,10 +702,10 @@ files[c] = scene(c, f"""
     count(tl, '#cp-plus', 0, 49, {L(c, W(18,5)) - 0.05:.3f}, 0.4, v => '+$' + Math.round(v), 'power1.out');
     draw(tl, '#cp-arr', {L(c, W(18,5)) - 0.1:.3f}, 0.3);
     draw(tl, '#cp-ell', {L(c, W(18,6)):.3f}, 0.35);
-    print(tl, '#cp-mo', {L(c, W(18,7)):.3f}, 12, 0.025);
-    show(tl, '#cp-mo', {L(c, W(18,7)):.3f});
+    print(tl, '#cp-mo', {L(c, W(18,5)) + 0.1:.3f}, 12, 0.025);
+    show(tl, '#cp-mo', {L(c, W(18,5)) + 0.1:.3f});
     bump(tl, '#cp-plus', {L(c, W(18,9)) - 0.1:.3f}, 1.1);
-    tl.fromTo('#cp-stage', {{scale:1}}, {{scale:1.05, duration:{SC[c]['exit'] - 0.3:.3f}, ease:'sine.inOut', immediateRender:false, transformOrigin:'504px 700px'}}, 0.3);
+    tl.fromTo('#cp-stage', {{scale:1}}, {{scale:1.04, duration:{SC[c]['exit'] - 0.3:.3f}, ease:'sine.inOut', immediateRender:false, transformOrigin:'504px 700px'}}, 0.3);
     feedOut(tl, '#cp-stage', {SC[c]['exit'] - 0.22:.3f});
 """)
 
@@ -720,14 +721,14 @@ def tl_paper(pid, x, h, n_bars):
             f'<div class="slot" style="left:{x - 16}px; top:{TL_SLOT}px; width:{TLW + 32}px;"></div>')
 files[c] = scene(c, "", f"""
 <div id="tl-stage" class="abs full">
-  <div id="tl-l3" class="abs hl" style="left:{L3X}px; top:296px; width:{TLW}px; text-align:center; font-size:84px;">3 YEARS</div>
-  <div id="tl-l19" class="abs hl red" style="left:{L19X}px; top:296px; width:{TLW}px; text-align:center; font-size:84px;">19 YEARS</div>
+  <div id="tl-l3" class="abs hl" style="left:{L3X}px; top:300px; width:{TLW}px; text-align:center; font-size:84px;">3 YEARS</div>
+  <div id="tl-l19" class="abs hl red" style="left:{L19X}px; top:300px; width:{TLW}px; text-align:center; font-size:84px;">19 YEARS</div>
   {tl_paper("tl-p3", L3X, H3, 3)}
   {tl_paper("tl-p19", L19X, H19, 16)}
   {pen_svg(pen("tl-x1", f"M{L19X + 10} {TL_SLOT + 60} L{L19X + TLW - 10} {TL_SLOT + H19 - 60}", 12) + pen("tl-x2", f"M{L19X + TLW - 10} {TL_SLOT + 60} L{L19X + 10} {TL_SLOT + H19 - 60}", 12))}
   {stamp("tl-paid", "PAID", L3X + TLW // 2, TL_SLOT + 92, 80, INK)}
-  <div id="tl-save" class="abs hl tab" style="left:{L3X - 30}px; top:700px; width:{TLW + 60}px; text-align:center; font-size:110px;">≈$0</div>
-  <div id="tl-less" class="abs rc" style="left:{L3X - 30}px; top:840px; width:{TLW + 60}px; text-align:center; line-height:1.15;">LESS<br>INTEREST</div>
+  <div id="tl-less" class="abs hl" style="left:{L3X - 20}px; top:640px; width:{TLW + 40}px; text-align:center; font-size:72px; line-height:1.05;">LESS<br>INTEREST</div>
+  <div id="tl-save" class="abs hl tab" style="left:{L3X - 20}px; top:812px; width:{TLW + 40}px; text-align:center; font-size:110px;">$0</div>
 </div>
 """, f"""
     feedIn(tl, '#tl-stage');
@@ -739,12 +740,14 @@ files[c] = scene(c, "", f"""
     draw(tl, '#tl-x1', {L(c, W(19,4)):.3f}, 0.18);
     draw(tl, '#tl-x2', {L(c, W(19,4)) + 0.16:.3f}, 0.18);
     shake(tl, '#tl-p19', {L(c, W(19,4)) + 0.3:.3f}, 8);
+    show(tl, '#tl-less', {L(c, W(19,5)):.3f});
+    print(tl, '#tl-less', {L(c, W(19,5)):.3f}, 12, 0.025);
     show(tl, '#tl-save', {L(c, W(19,6)):.3f});
-    count(tl, '#tl-save', 0, 6300, {L(c, W(19,6)):.3f}, {L(c, W(19,9)) - L(c, W(19,6)) + 0.1:.3f}, v => '\\u2248' + usd(Math.round(v/100)*100), 'power2.out');
-    show(tl, '#tl-less', {L(c, W(19,10)) - 0.1:.3f});
-    print(tl, '#tl-less', {L(c, W(19,10)) - 0.1:.3f}, 8, 0.03);
-    bump(tl, '#tl-save', {L(c, W(19,11)):.3f}, 1.1);
-    tl.fromTo('#tl-stage', {{scale:1}}, {{scale:1.05, duration:{SC[c]['exit'] - 0.3:.3f}, ease:'sine.inOut', immediateRender:false, transformOrigin:'504px 700px'}}, 0.3);
+    count(tl, '#tl-save', 0, 6000, {L(c, W(19,6)):.3f}, {L(c, W(19,8)) - L(c, W(19,6)) + 0.1:.3f}, v => usd(Math.round(v/100)*100), 'power2.out');
+    tl.set('#tl-save', {{textContent:'$6,000+'}}, {L(c, W(19,8)) + 0.12:.3f});
+    bump(tl, '#tl-save', {L(c, W(19,8)) + 0.12:.3f}, 1.1);
+    bump(tl, '#tl-less', {L(c, W(19,10)):.3f}, 1.08);
+    tl.fromTo('#tl-stage', {{scale:1}}, {{scale:1.015, duration:{SC[c]['exit'] - 0.3:.3f}, ease:'sine.inOut', immediateRender:false, transformOrigin:'504px 700px'}}, 0.3);
     feedOut(tl, '#tl-stage', {SC[c]['exit'] - 0.22:.3f});
 """)
 
@@ -754,7 +757,7 @@ m0 = round(L(c, W(21, 5)) + 0.28, 3)
 files[c] = scene(c, f"""
 #e-t0 {{ top:{TITLE_TOP}px; font-size:{TITLE_FS}px; }}
 #e-t1 {{ top:330px; font-size:130px; }}
-#e-t2 {{ top:380px; font-size:150px; }}
+#e-t2 {{ top:390px; font-size:132px; }}
 #e-cam {{ transform-origin:504px 760px; }}
 """, f"""
 <div id="e-cam" class="abs full">
@@ -788,12 +791,10 @@ files[c] = scene(c, f"""
     bump(tl, '#e-t2 .red', {L(c, W(21,5)):.3f}, 1.15);
     // loop morph: back into frame 0 (title, hero, "$8,000 LOST" stamp)
     const m0 = {m0:.3f};
-    tl.to('#e-cam', {{scale:1, duration:0.3, ease:'power2.inOut'}}, m0);
-    tl.to('#e-t2', {{opacity:0, y:-40, duration:0.14, ease:'power2.in'}}, m0);
-    tl.fromTo('#e-t0', {{opacity:0, y:30}}, {{opacity:1, y:0, duration:0.18, ease:'power2.out', immediateRender:false}}, m0 + 0.12);
-    tl.to('#e-fe', {{scaleX:0, duration:0.08, ease:'power2.in'}}, m0 + 0.04);
-    tl.set('#e-fe', {{opacity:0}}, m0 + 0.12);
-    tl.fromTo('#e-st0', {{opacity:0.94, scaleX:0}}, {{scaleX:1, duration:0.1, ease:'power2.out', immediateRender:false}}, m0 + 0.12);
+    tl.set('#e-cam', {{scale:1}}, m0);
+    tl.set(['#e-t2', '#e-fe'], {{opacity:0}}, m0);
+    tl.set('#e-t0', {{opacity:1}}, m0);
+    tl.set('#e-st0', {{opacity:0.94}}, m0);
 """)
 
 # ================================================================ captions (Anton 64, white on red; numbers + name on black)

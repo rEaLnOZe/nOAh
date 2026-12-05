@@ -24,14 +24,14 @@
   <div id="root" data-composition-id="timelines" data-width="1080" data-height="1920">
 
 <div id="tl-stage" class="abs full">
-  <div id="tl-l3" class="abs hl" style="left:150px; top:296px; width:300px; text-align:center; font-size:84px;">3 YEARS</div>
-  <div id="tl-l19" class="abs hl red" style="left:560px; top:296px; width:300px; text-align:center; font-size:84px;">19 YEARS</div>
+  <div id="tl-l3" class="abs hl" style="left:150px; top:300px; width:300px; text-align:center; font-size:84px;">3 YEARS</div>
+  <div id="tl-l19" class="abs hl red" style="left:560px; top:300px; width:300px; text-align:center; font-size:84px;">19 YEARS</div>
   <div class="abs" style="left:150px; top:407px; width:300px; height:700px; overflow:hidden;"><div id="tl-p3" class="abs shadow" style="left:0; top:0; width:300px; height:150px;"><div class="abs pbg" style="left:0; top:0; width:300px; height:150px; clip-path:polygon(0px 0px, 300px 0px, 300px 132px, 281.2px 150px, 262.5px 132px, 243.8px 150px, 225.0px 132px, 206.2px 150px, 187.5px 132px, 168.8px 150px, 150.0px 132px, 131.2px 150px, 112.5px 132px, 93.8px 150px, 75.0px 132px, 56.2px 150px, 37.5px 132px, 18.8px 150px, 0.0px 132px);"></div><div class="abs fine" style="left:26px; top:26px; width:248px;"></div><div class="abs fine" style="left:26px; top:66px; width:207px;"></div><div class="abs fine" style="left:26px; top:106px; width:246px;"></div></div></div><div class="slot" style="left:134px; top:400px; width:332px;"></div>
   <div class="abs" style="left:560px; top:407px; width:300px; height:700px; overflow:hidden;"><div id="tl-p19" class="abs shadow" style="left:0; top:0; width:300px; height:700px;"><div class="abs pbg" style="left:0; top:0; width:300px; height:700px; clip-path:polygon(0px 0px, 300px 0px, 300px 682px, 281.2px 700px, 262.5px 682px, 243.8px 700px, 225.0px 682px, 206.2px 700px, 187.5px 682px, 168.8px 700px, 150.0px 682px, 131.2px 700px, 112.5px 682px, 93.8px 700px, 75.0px 682px, 56.2px 700px, 37.5px 682px, 18.8px 700px, 0.0px 682px);"></div><div class="abs fine" style="left:26px; top:26px; width:248px;"></div><div class="abs fine" style="left:26px; top:66px; width:207px;"></div><div class="abs fine" style="left:26px; top:106px; width:246px;"></div><div class="abs fine" style="left:26px; top:146px; width:205px;"></div><div class="abs fine" style="left:26px; top:186px; width:244px;"></div><div class="abs fine" style="left:26px; top:226px; width:203px;"></div><div class="abs fine" style="left:26px; top:266px; width:242px;"></div><div class="abs fine" style="left:26px; top:306px; width:201px;"></div><div class="abs fine" style="left:26px; top:346px; width:240px;"></div><div class="abs fine" style="left:26px; top:386px; width:199px;"></div><div class="abs fine" style="left:26px; top:426px; width:238px;"></div><div class="abs fine" style="left:26px; top:466px; width:197px;"></div><div class="abs fine" style="left:26px; top:506px; width:236px;"></div><div class="abs fine" style="left:26px; top:546px; width:195px;"></div><div class="abs fine" style="left:26px; top:586px; width:234px;"></div><div class="abs fine" style="left:26px; top:626px; width:193px;"></div></div></div><div class="slot" style="left:544px; top:400px; width:332px;"></div>
   <svg class="abs" style="left:0px; top:0px; overflow:visible" width="1080" height="1920" viewBox="0 0 1080 1920"><path id="tl-x1" d="M570 460 L850 1040" fill="none" stroke="#D7261E" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1.1"/><path id="tl-x2" d="M850 460 L570 1040" fill="none" stroke="#D7261E" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1.1"/></svg>
   <div id="tl-paid" class="abs stamp" data-layout-allow-overlap data-layout-allow-occlusion style="left:205px; top:432px; width:190px; height:120px; font-size:80px; line-height:104px; color:#151515; border-color:#151515;">PAID</div>
-  <div id="tl-save" class="abs hl tab" style="left:120px; top:700px; width:360px; text-align:center; font-size:110px;">≈$0</div>
-  <div id="tl-less" class="abs rc" style="left:120px; top:840px; width:360px; text-align:center; line-height:1.15;">LESS<br>INTEREST</div>
+  <div id="tl-less" class="abs hl" style="left:130px; top:640px; width:340px; text-align:center; font-size:72px; line-height:1.05;">LESS<br>INTEREST</div>
+  <div id="tl-save" class="abs hl tab" style="left:130px; top:812px; width:340px; text-align:center; font-size:110px;">$0</div>
 </div>
 
   </div>
@@ -48,7 +48,7 @@ const bump = (tl, sel, t, s) => { tl.fromTo(sel, {scale:1}, {scale:s||1.08, dura
 const hop = (tl, sel, t, h) => { tl.fromTo(sel, {y:0}, {y:-(h||30), duration:0.14, ease:'power2.out', immediateRender:false}, t); tl.to(sel, {y:0, duration:0.3, ease:'bounce.out'}, t + 0.14); };
 const shake = (tl, sel, t, a) => { a = a||10; tl.fromTo(sel, {x:0}, {keyframes:[{x:-a,duration:1/30},{x:a*0.8,duration:1/30},{x:-a*0.4,duration:1/30},{x:0,duration:1/30}], immediateRender:false}, t); };
 // receipt printer: a row types out left to right in character steps
-const print = (tl, sel, t, n, cps) => { tl.set(sel, {clipPath:'inset(0% 100% 0% 0%)'}, 0); tl.fromTo(sel, {clipPath:'inset(0% 100% 0% 0%)'}, {clipPath:'inset(0% 0% 0% 0%)', duration:Math.max(0.1, n * (cps||0.028)), ease:'steps(' + n + ')', immediateRender:false}, t); };
+const print = (tl, sel, t, n, cps) => { const d = Math.max(0.1, n * (cps||0.028)); tl.set(sel, {clipPath:'inset(0% 100% 0% 0%)'}, 0); tl.fromTo(sel, {clipPath:'inset(0% 100% 0% 0%)'}, {clipPath:'inset(0% 0% 0% 0%)', duration:d, ease:'steps(' + n + ')', immediateRender:false}, t); tl.set(sel, {clipPath:'none'}, t + d + 0.01); };
 // rubber stamp: scale 1.4 -> 1 in 0.18 s, slight rotate, 2-frame shake of what it lands on
 const slam = (tl, sel, t, rot, target) => { tl.set(sel, {opacity:0, rotation:rot}, 0); tl.fromTo(sel, {opacity:0, scale:1.4, rotation:rot - 5}, {opacity:0.94, scale:1, rotation:rot, duration:0.18, ease:'power4.in', immediateRender:false}, t); if (target) shake(tl, target, t + 0.18, 7); };
 // red pen: draw a path on
@@ -70,12 +70,14 @@ const feedOut = (tl, sel, t) => { tl.fromTo(sel, {y:0}, {y:-1500, duration:0.3, 
     draw(tl, '#tl-x1', 1.345, 0.18);
     draw(tl, '#tl-x2', 1.505, 0.18);
     shake(tl, '#tl-p19', 1.645, 8);
+    show(tl, '#tl-less', 1.842);
+    print(tl, '#tl-less', 1.842, 12, 0.025);
     show(tl, '#tl-save', 2.091);
-    count(tl, '#tl-save', 0, 6300, 2.091, 1.245, v => '\u2248' + usd(Math.round(v/100)*100), 'power2.out');
-    show(tl, '#tl-less', 3.584);
-    print(tl, '#tl-less', 3.584, 8, 0.03);
-    bump(tl, '#tl-save', 3.983, 1.1);
-    tl.fromTo('#tl-stage', {scale:1}, {scale:1.05, duration:4.581, ease:'sine.inOut', immediateRender:false, transformOrigin:'504px 700px'}, 0.3);
+    count(tl, '#tl-save', 0, 6000, 2.091, 0.747, v => usd(Math.round(v/100)*100), 'power2.out');
+    tl.set('#tl-save', {textContent:'$6,000+'}, 2.858);
+    bump(tl, '#tl-save', 2.858, 1.1);
+    bump(tl, '#tl-less', 3.684, 1.08);
+    tl.fromTo('#tl-stage', {scale:1}, {scale:1.015, duration:4.581, ease:'sine.inOut', immediateRender:false, transformOrigin:'504px 700px'}, 0.3);
     feedOut(tl, '#tl-stage', 4.661);
 
     window.__timelines["timelines"] = tl;
