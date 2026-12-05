@@ -54,8 +54,8 @@ const bump = (tl, sel, t, s) => { tl.fromTo(sel, {scale:1}, {scale:s||1.08, dura
 const hop = (tl, sel, t, h) => { tl.fromTo(sel, {y:0}, {y:-(h||40), duration:0.15, ease:'power2.out', immediateRender:false}, t); tl.to(sel, {y:0, duration:0.3, ease:'bounce.out'}, t + 0.15); };
 const shake = (tl, sel, t, a) => { a = a||14; tl.fromTo(sel, {x:0}, {keyframes:[{x:-a,duration:0.05},{x:a*0.8,duration:0.05},{x:-a*0.4,duration:0.05},{x:0,duration:0.06}], immediateRender:false}, t); };
 const float = (tl, sel, dur) => { const n = Math.max(1, Math.floor(dur / 0.8)); tl.fromTo(sel, {y:0}, {y:-10, duration:0.8, ease:'sine.inOut', repeat:n - 1, yoyo:true, immediateRender:false}, 0); };
-const whipIn = (tl, sel, t) => tl.fromTo(sel, {x:1100, filter:'blur(10px)'}, {x:0, filter:'blur(0px)', duration:0.42, ease:'power3.out'}, t);
-const whipOut = (tl, sel, t) => { tl.fromTo(sel, {x:0, filter:'blur(0px)'}, {x:-1100, filter:'blur(10px)', duration:0.3, ease:'power3.in', immediateRender:false}, t); tl.set(sel, {autoAlpha:0}, t + 0.31); };
+const whipIn = (tl, sel, t) => tl.fromTo(sel, {x:1100}, {x:0, duration:0.42, ease:'power3.out'}, t);
+const whipOut = (tl, sel, t) => { tl.fromTo(sel, {x:0}, {x:-1100, duration:0.3, ease:'power3.in', immediateRender:false}, t); tl.set(sel, {autoAlpha:0}, t + 0.31); };
 
     const tl = gsap.timeline({ paused: true });
 

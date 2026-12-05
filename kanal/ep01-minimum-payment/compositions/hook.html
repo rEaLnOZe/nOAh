@@ -21,7 +21,7 @@
 #h-cnt { top:318px; font-size:150px; color:#E5533C; -webkit-text-stroke:6px #1D2130; paint-order:stroke fill; }
 #h-lab { top:490px; }
 #h-lab .pill { background:#E5533C; }
-#h-stamp { left:225px; top:942px; width:350px; height:116px; border:7px solid #E5533C; border-radius:16px; background:#FBF8F1;
+#h-stamp { left:215px; top:932px; width:350px; height:116px; border:7px solid #E5533C; border-radius:16px; background:#FBF8F1;
   font-size:84px; color:#E5533C; display:flex; align-items:center; justify-content:center; transform:rotate(-6deg); box-shadow:6px 6px 0 #1D2130; }
 .sgn { position:absolute; inset:0; border:6px solid #1D2130; border-radius:22px; background:#F2B33D; box-shadow:8px 8px 0 #1D2130;
   font-family:'Nunito', sans-serif; font-weight:900; font-size:52px; color:#1D2130; display:flex; align-items:center; justify-content:center; letter-spacing:1px; }
@@ -68,8 +68,8 @@ const bump = (tl, sel, t, s) => { tl.fromTo(sel, {scale:1}, {scale:s||1.08, dura
 const hop = (tl, sel, t, h) => { tl.fromTo(sel, {y:0}, {y:-(h||40), duration:0.15, ease:'power2.out', immediateRender:false}, t); tl.to(sel, {y:0, duration:0.3, ease:'bounce.out'}, t + 0.15); };
 const shake = (tl, sel, t, a) => { a = a||14; tl.fromTo(sel, {x:0}, {keyframes:[{x:-a,duration:0.05},{x:a*0.8,duration:0.05},{x:-a*0.4,duration:0.05},{x:0,duration:0.06}], immediateRender:false}, t); };
 const float = (tl, sel, dur) => { const n = Math.max(1, Math.floor(dur / 0.8)); tl.fromTo(sel, {y:0}, {y:-10, duration:0.8, ease:'sine.inOut', repeat:n - 1, yoyo:true, immediateRender:false}, 0); };
-const whipIn = (tl, sel, t) => tl.fromTo(sel, {x:1100, filter:'blur(10px)'}, {x:0, filter:'blur(0px)', duration:0.42, ease:'power3.out'}, t);
-const whipOut = (tl, sel, t) => { tl.fromTo(sel, {x:0, filter:'blur(0px)'}, {x:-1100, filter:'blur(10px)', duration:0.3, ease:'power3.in', immediateRender:false}, t); tl.set(sel, {autoAlpha:0}, t + 0.31); };
+const whipIn = (tl, sel, t) => tl.fromTo(sel, {x:1100}, {x:0, duration:0.42, ease:'power3.out'}, t);
+const whipOut = (tl, sel, t) => { tl.fromTo(sel, {x:0}, {x:-1100, duration:0.3, ease:'power3.in', immediateRender:false}, t); tl.set(sel, {autoAlpha:0}, t + 0.31); };
 
     const tl = gsap.timeline({ paused: true });
 
@@ -88,7 +88,8 @@ const whipOut = (tl, sel, t) => { tl.fromTo(sel, {x:0, filter:'blur(0px)'}, {x:-
     tl.to('#h-title', {opacity:0, y:-30, scale:0.9, duration:0.22, ease:'power2.in'}, 2.264);
     tl.to('#h-cam', {scale:1, duration:0.4, ease:'power2.inOut'}, 2.364);
     hop(tl, '#h-sign', 2.837, 24);
-    tl.fromTo('#h-stamp', {opacity:0, scale:2.4}, {opacity:1, scale:1, duration:0.2, ease:'power4.in', immediateRender:false}, 3.333);
+    tl.set('#h-stamp', {opacity:1}, 3.353);
+    tl.fromTo('#h-stamp', {scale:1.15, rotation:-12, x:-50, y:50}, {scale:1, rotation:-6, x:0, y:0, duration:0.12, ease:'power4.in', immediateRender:false}, 3.353);
     shake(tl, '#h-card', 3.533, 10);
     tl.fromTo('#h-cntw', {opacity:0, y:520, scale:0.3}, {opacity:1, y:0, scale:1, duration:0.7, ease:'power3.out', immediateRender:false}, 5.111);
     count(tl, '#h-cnt', 0, 8000, 5.111, 1.000, v => usd(Math.round(v/100)*100), 'power2.out');

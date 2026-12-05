@@ -132,8 +132,8 @@ const bump = (tl, sel, t, s) => { tl.fromTo(sel, {scale:1}, {scale:s||1.08, dura
 const hop = (tl, sel, t, h) => { tl.fromTo(sel, {y:0}, {y:-(h||40), duration:0.15, ease:'power2.out', immediateRender:false}, t); tl.to(sel, {y:0, duration:0.3, ease:'bounce.out'}, t + 0.15); };
 const shake = (tl, sel, t, a) => { a = a||14; tl.fromTo(sel, {x:0}, {keyframes:[{x:-a,duration:0.05},{x:a*0.8,duration:0.05},{x:-a*0.4,duration:0.05},{x:0,duration:0.06}], immediateRender:false}, t); };
 const float = (tl, sel, dur) => { const n = Math.max(1, Math.floor(dur / 0.8)); tl.fromTo(sel, {y:0}, {y:-10, duration:0.8, ease:'sine.inOut', repeat:n - 1, yoyo:true, immediateRender:false}, 0); };
-const whipIn = (tl, sel, t) => tl.fromTo(sel, {x:1100, filter:'blur(10px)'}, {x:0, filter:'blur(0px)', duration:0.42, ease:'power3.out'}, t);
-const whipOut = (tl, sel, t) => { tl.fromTo(sel, {x:0, filter:'blur(0px)'}, {x:-1100, filter:'blur(10px)', duration:0.3, ease:'power3.in', immediateRender:false}, t); tl.set(sel, {autoAlpha:0}, t + 0.31); };
+const whipIn = (tl, sel, t) => tl.fromTo(sel, {x:1100}, {x:0, duration:0.42, ease:'power3.out'}, t);
+const whipOut = (tl, sel, t) => { tl.fromTo(sel, {x:0}, {x:-1100, duration:0.3, ease:'power3.in', immediateRender:false}, t); tl.set(sel, {autoAlpha:0}, t + 0.31); };
 """
 
 def scene(cid, css, body, js):
@@ -209,7 +209,7 @@ files[c] = scene(c, f"""
 #h-cnt {{ top:{CNT_TOP}px; font-size:150px; color:{RED}; -webkit-text-stroke:6px {INK}; paint-order:stroke fill; }}
 #h-lab {{ top:{CNT_TOP + 172}px; }}
 #h-lab .pill {{ background:{RED}; }}
-#h-stamp {{ left:{400 - 175}px; top:942px; width:350px; height:116px; border:7px solid {RED}; border-radius:16px; background:{WHITE};
+#h-stamp {{ left:{390 - 175}px; top:{990 - 58}px; width:350px; height:116px; border:7px solid {RED}; border-radius:16px; background:{WHITE};
   font-size:84px; color:{RED}; display:flex; align-items:center; justify-content:center; transform:rotate(-6deg); box-shadow:6px 6px 0 {INK}; }}
 {SIGN_CSS}
 """, f"""
@@ -240,7 +240,8 @@ files[c] = scene(c, f"""
     tl.to('#h-title', {{opacity:0, y:-30, scale:0.9, duration:0.22, ease:'power2.in'}}, {W(2,0) - 0.1:.3f});
     tl.to('#h-cam', {{scale:1, duration:0.4, ease:'power2.inOut'}}, {W(2,0):.3f});
     hop(tl, '#h-sign', {W(2,2):.3f}, 24);
-    tl.fromTo('#h-stamp', {{opacity:0, scale:2.4}}, {{opacity:1, scale:1, duration:0.2, ease:'power4.in', immediateRender:false}}, {W(2,4) - 0.12:.3f});
+    tl.set('#h-stamp', {{opacity:1}}, {W(2,4) - 0.1:.3f});
+    tl.fromTo('#h-stamp', {{scale:1.15, rotation:-12, x:-50, y:50}}, {{scale:1, rotation:-6, x:0, y:0, duration:0.12, ease:'power4.in', immediateRender:false}}, {W(2,4) - 0.1:.3f});
     shake(tl, '#h-card', {W(2,4) + 0.08:.3f}, 10);
     tl.fromTo('#h-cntw', {{opacity:0, y:520, scale:0.3}}, {{opacity:1, y:0, scale:1, duration:0.7, ease:'power3.out', immediateRender:false}}, {W(2,9):.3f});
     count(tl, '#h-cnt', 0, 8000, {W(2,9):.3f}, {W(2,12) - W(2,9) + 0.1:.3f}, v => usd(Math.round(v/100)*100), 'power2.out');
@@ -357,19 +358,19 @@ BANKP = dict(w=260); BANKP["left"] = 520; BANKP["top"] = 1087 - round(220 * BANK
 CAL = dict(left=140, top=1087 - 300, w=260, h=300)
 months = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL"]
 cal_months = "".join(f'<div id="cm{i}" class="abs hl mon">{m}</div>' for i, m in enumerate(months))
-SPC = (CX, 780)
+SPC = (CX, 700)
 pts = []
-th_end = math.radians(-50) + 4 * math.pi
-for k in range(0, 241):
+th_end = math.radians(-50) + 6 * math.pi
+for k in range(0, 241):  # 3 turns, outer radius 210
     th = th_end * k / 240
-    r = 16 + 274 * k / 240
+    r = 12 + 198 * k / 240
     pts.append((SPC[0] + r * math.cos(th), SPC[1] + r * math.sin(th)))
 pts.reverse()
 spiral_d = f"M{BAR['left'] + BAR['w'] - 36} {BAR['top'] + BAR['h']} L{pts[0][0]:.1f} {pts[0][1]:.1f} " + " ".join(f"L{x:.1f} {y:.1f}" for x, y in pts[1:])
 files[c] = scene(c, f"""
 #sp-bl {{ left:{BAR['left']}px; top:{BAR['top'] - 72}px; font-size:48px; }}
 #sp-bar {{ left:{BAR['left']}px; top:{BAR['top']}px; width:{BAR['w']}px; height:{BAR['h']}px; background:{RED}; border:6px solid {INK}; border-radius:18px; box-shadow:8px 8px 0 {INK}; }}
-#sp-sliver {{ left:{BAR['left'] + BAR['w'] - 20}px; top:{BAR['top']}px; width:20px; height:{BAR['h']}px; background:{GREEN}; border:6px solid {INK}; border-radius:0 18px 18px 0; }}
+#sp-sliver {{ left:{BAR['left'] + BAR['w'] - 60}px; top:{BAR['top'] - 40}px; width:150px; height:150px; border-radius:75px; background:{GREEN}; border:6px solid {INK}; }}
 #sp-debt {{ right:{1080 - 888}px; top:{BAR['top'] + BAR['h'] + 26}px; }}
 #sp-debt .pill {{ background:{GREEN}; }}
 #sp-sum {{ left:{120 + 190 - 130}px; top:{1087 - 340 - 120}px; width:260px; text-align:center; }}
@@ -384,7 +385,7 @@ files[c] = scene(c, f"""
 .ring {{ position:absolute; top:-22px; width:22px; height:52px; border-radius:11px; background:{INK}; }}
 #sp-tag {{ top:{620}px; }}
 #sp-tagi {{ display:inline-block; transform-origin:50% 50%; }}
-#sp-name {{ left:{CX - 250}px; top:{SPC[1] - 92}px; width:500px; height:184px; border:6px solid {INK}; border-radius:40px; background:{GOLD}; box-shadow:8px 8px 0 {INK};
+#sp-name {{ left:{CX - 250}px; top:{960 - 92}px; width:500px; height:184px; border:6px solid {INK}; border-radius:40px; background:{GOLD}; box-shadow:8px 8px 0 {INK};
   font-size:60px; line-height:1.1; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }}
 """, f"""
 <div id="sp-stage" class="abs full">
@@ -401,7 +402,7 @@ files[c] = scene(c, f"""
   {stack("sp-g", 4, 318, GREEN)}
   <div id="sp-cal" class="abs"><div id="sp-calbox"><div id="sp-calhd"></div><div id="sp-page">{cal_months}</div></div>
     <div class="ring" style="left:60px"></div><div class="ring" style="left:178px"></div></div>
-  <div id="sp-tag" class="abs lbl ctr"><span id="sp-tagi" class="pill tab">Minimum <span id="sp-t143">$143</span><span id="sp-t142" style="display:none">$142</span></span></div>
+  <div id="sp-tag" class="abs lbl ctr"><span id="sp-tagi" class="pill tab">Minimum <span id="sp-t143">$143</span><span id="sp-t142" style="display:none">$142</span><span id="sp-t140" style="display:none">$140</span><span id="sp-t135" style="display:none">$135</span></span></div>
   <div id="sp-bank" class="abs">{bank("sp-b", BANKP['w'], "neutral")}</div>
   <div id="sp-int" class="abs lbl"><span class="pill">Interest $93</span></div>
   <div id="sp-name" class="abs lbl">The minimum<br>payment trap</div>
@@ -421,19 +422,18 @@ files[c] = scene(c, f"""
     pop(tl, '#sp-int', {L(c, W(7,3)) - 0.05:.3f});
     // S8: green part -> balance bar, bar shrinks a sliver
     tl.to('.sp-g-c', {{opacity:1, duration:0.15, stagger:0.03}}, {L(c, W(8,1)) - 0.05:.3f});
-    hop(tl, '#sp-g', {L(c, W(8,1)) + 0.15:.3f}, 24);
-    tl.fromTo('#sp-g', {{x:0, y:0, scale:1}}, {{x:{888 - 30 - 408}, y:{BAR['top'] + 36 - 1011}, scale:0.3, duration:0.38, ease:'power2.in', immediateRender:false}}, {L(c, W(8,3)):.3f});
-    tl.set('#sp-g', {{opacity:0}}, {L(c, W(8,3)) + 0.38:.3f});
-    tl.set('#sp-sliver', {{opacity:1}}, {L(c, W(8,3)) + 0.38:.3f});
-    tl.to('#sp-bar', {{width:W0 - 20, duration:0.2, ease:'power2.out'}}, {L(c, W(8,3)) + 0.38:.3f});
-    shake(tl, '#sp-bar', {L(c, W(8,3)) + 0.38:.3f}, 6);
-    tl.to('#sp-sliver', {{y:110, rotation:20, opacity:0, duration:0.45, ease:'power2.in'}}, {L(c, W(8,3)) + 0.6:.3f});
-    pop(tl, '#sp-debt', {L(c, W(8,5)) - 0.08:.3f});
+    const hit = {21.45 - SC[c]['start']:.3f};
+    tl.fromTo('#sp-g', {{x:0, y:0, scale:1}}, {{x:{888 - 30 - 408}, y:{BAR['top'] + 36 - 1011}, scale:0.45, duration:0.38, ease:'power2.in', immediateRender:false}}, hit - 0.38);
+    tl.set('#sp-g', {{opacity:0}}, hit);
+    tl.to('#sp-bar', {{width:W0 - 8, duration:0.15, ease:'power2.out'}}, hit);
+    shake(tl, '#sp-bar', hit, 6);
+    tl.fromTo('#sp-sliver', {{opacity:1, scale:0.2}}, {{opacity:0, scale:1.3, duration:0.3, ease:'power2.out', immediateRender:false}}, hit);
+    pop(tl, '#sp-debt', {21.0 - SC[c]['start']:.3f});
     mouth(tl, 'sp-b', 'smile', 'neutral', {L(c, W(8,5)):.3f});
     // S9: calendar + shrinking minimum tag
     tl.to(['#sp-debt', '#sp-int'], {{opacity:0, scale:0.7, duration:0.2, ease:'power2.in'}}, {L(c, W(9,1)) + 0.3:.3f});
     pop(tl, '#sp-cal', {L(c, W(8,5)) + 0.25:.3f}, {{from:{{y:60}}, to:{{y:0}}}});
-    pop(tl, '#sp-tag', {L(c, W(9,0)) + 0.12:.3f});
+    pop(tl, '#sp-tag', {L(c, W(8,5)) + 0.4:.3f});
     const flip = (i, t, d) => {{
       tl.to('#sp-page', {{scaleY:0.05, duration:d, ease:'power2.in'}}, t);
       tl.set('#cm' + (i-1), {{opacity:0}}, t + d);
@@ -441,21 +441,24 @@ files[c] = scene(c, f"""
       tl.to('#sp-page', {{scaleY:1, duration:d * 1.4, ease:'back.out(2)'}}, t + d);
       if (d >= 0.1) hop(tl, '#sp-bank', t + d, 16);
     }};
+    const tagv = (a, b, t) => {{ tl.set('#sp-t' + a, {{display:'none'}}, t); tl.set('#sp-t' + b, {{display:'inline'}}, t); bump(tl, '#sp-tag', t, 1.1); }};
     flip(1, {L(c, W(9,1)) - 0.1:.3f}, 0.1);
+    tagv(143, 142, {L(c, W(9,1)):.3f});
     tl.to('#sp-tagi', {{scale:0.88, duration:0.25, ease:'power2.out'}}, {L(c, W(9,4)):.3f});
-    tl.set('#sp-t143', {{display:'none'}}, {L(c, W(9,4)) + 0.12:.3f});
-    tl.set('#sp-t142', {{display:'inline'}}, {L(c, W(9,4)) + 0.12:.3f});
-    tl.to('#sp-bar', {{width:W0 - 30, duration:0.5, ease:'power1.inOut'}}, {L(c, W(9,7)):.3f});
+
+    tl.to('#sp-bar', {{width:W0 - 12, duration:0.5, ease:'power1.inOut'}}, {L(c, W(9,7)):.3f});
     // S10: barely moves
     flip(2, {L(c, W(10,0)):.3f}, 0.1);
-    tl.to('#sp-bar', {{width:W0 - 36, duration:0.6, ease:'power1.inOut'}}, {L(c, W(10,3)):.3f});
+    tagv(142, 140, {L(c, W(10,0)) + 0.1:.3f});
+    tl.to('#sp-bar', {{width:W0 - 15, duration:0.6, ease:'power1.inOut'}}, {L(c, W(10,3)):.3f});
     shake(tl, '#sp-bar', {L(c, W(10,4)):.3f}, 4);
     // S11: faster flips, bar almost frozen
     flip(3, {L(c, W(11,0)) - 0.05:.3f}, 0.06);
     flip(4, {L(c, W(11,0)) + 0.17:.3f}, 0.06);
     flip(5, {L(c, W(11,0)) + 0.39:.3f}, 0.06);
     flip(6, {L(c, W(11,0)) + 0.61:.3f}, 0.06);
-    tl.to('#sp-bar', {{width:W0 - 38, duration:0.6, ease:'none'}}, {L(c, W(11,0)):.3f});
+    tagv(140, 135, {L(c, W(11,0)) + 0.67:.3f});
+    tl.to('#sp-bar', {{width:W0 - 16, duration:0.6, ease:'none'}}, {L(c, W(11,0)):.3f});
     // S12: spiral from the bar, name on gold pill
     tl.to(['#sp-cal', '#sp-tag', '#sp-bank'], {{scale:0.3, opacity:0, duration:0.22, ease:'power2.in'}}, {L(c, W(12,0)) - 0.2:.3f});
     tl.to(['#sp-sp0', '#sp-sp1'], {{attr:{{'stroke-dashoffset':0}}, duration:0.9, ease:'power2.inOut'}}, {L(c, W(12,0)) - 0.05:.3f});
@@ -485,7 +488,7 @@ files[c] = scene(c, f"""
 #rd-track {{ left:{TLN['left']}px; top:{TLN['top']}px; width:{TLN['w']}px; height:{TLN['h']}px; background:{SURF}; border:6px solid {INK}; border-radius:15px; overflow:hidden; }}
 #rd-fill {{ position:absolute; left:0; top:0; height:100%; width:100%; background:{RED}; transform-origin:0 50%; }}
 #rd-dot {{ left:{TLN['left'] - 24}px; top:{TLN['top'] - 9}px; width:48px; height:48px; border-radius:24px; background:{GOLD}; border:6px solid {INK}; box-shadow:4px 4px 0 {INK}; }}
-.yl {{ top:{TLN['top'] + 50}px; font-size:44px; }}
+.yl {{ top:{TLN['top'] + 46}px; font-size:52px; }}
 #rd-19 {{ top:{TLN['top'] + 128}px; }}
 #rd-card {{ left:{RC['x0']}px; top:{RC['top']}px; width:{RC['w']}px; height:{RC['h']}px; }}
 #rd-bob {{ position:absolute; inset:0; }}
@@ -581,7 +584,7 @@ for r in range(rows):
                   f'{card(False, ICW, fill=icon_cols[(i*3) % 4], shadow=False)}</div>')
 files[c] = scene(c, f"""
 #tr-num {{ top:330px; font-size:170px; }}
-#tr-tri {{ top:520px; font-size:100px; }}
+#tr-tri {{ top:516px; font-size:92px; }}
 """, f"""
 <div id="tr-stage" class="abs full">
   <div id="tr-num" class="abs hl ctr tab">$0.00</div>
@@ -589,16 +592,16 @@ files[c] = scene(c, f"""
   {icons}
 </div>
 """, f"""
-    hide(tl, ['#tr-tri', {", ".join(f"'#tr-i{i}'" for i in range(cols*rows))}]);
+    hide(tl, [{", ".join(f"'#tr-i{i}'" for i in range(cols*rows))}]);
     whipIn(tl, '#tr-stage', 0);
     const fmt = v => '$' + v.toFixed(2);
-    count(tl, '#tr-num', 0, 1, 0.25, {L(c, W(15,4)) - 0.25:.3f}, fmt, 'power1.in');
-    count(tl, '#tr-num', 1, 1.29, {L(c, W(15,4)):.3f}, {L(c, W(15,7)) - L(c, W(15,4)) + 0.1:.3f}, fmt, 'power1.out');
-    bump(tl, '#tr-num', {L(c, W(15,7)) + 0.12:.3f}, 1.1);
-    pop(tl, '#tr-tri', {L(c, W(15,8)) - 0.05:.3f}, {{to:{{ease:'back.out(2.2)'}}}});
-    const order = [5, 10, 0, 15, 6, 3, 12, 9, 1, 14, 7, 4, 11, 2, 13, 8];
-    const a = {L(c, W(15,1)) - 0.05:.3f}, b = {L(c, W(15,12)) - 0.35:.3f};
-    order.forEach((n, k) => tl.fromTo('#tr-i' + n, {{opacity:0, scale:0.2, y:-60}}, {{opacity:1, scale:1, y:0, duration:0.3, ease:'back.out(2)', immediateRender:false}}, a + k * (b - a) / 15));
+    count(tl, '#tr-num', 0, 1.29, 0.05, {39.9 - SC[c]['start'] - 0.05:.3f}, fmt, 'power1.inOut');
+    bump(tl, '#tr-num', {39.9 - SC[c]['start'] + 0.02:.3f}, 1.1);
+    bump(tl, '#tr-tri', {L(c, W(15,8)):.3f}, 1.12);
+    const order = [0, 1, 2, 3, 5, 10, 15, 6, 12, 9, 14, 7, 4, 11, 13, 8];
+    for (let k = 0; k < 4; k++) tl.fromTo('#tr-i' + k, {{opacity:0, scale:0.2, y:-60}}, {{opacity:1, scale:1, y:0, duration:0.3, ease:'back.out(2)', immediateRender:false}}, 0.1 + k * 0.06);
+    const a = {L(c, W(15,3)):.3f}, b = {L(c, W(15,12)) - 0.35:.3f};
+    order.slice(4).forEach((n, k) => tl.fromTo('#tr-i' + n, {{opacity:0, scale:0.2, y:-60}}, {{opacity:1, scale:1, y:0, duration:0.3, ease:'back.out(2)', immediateRender:false}}, a + k * (b - a) / 11));
     tl.fromTo('#tr-stage', {{y:0}}, {{y:0, duration:0.01}}, 0);
     for (let i = 0; i < 16; i++) hop(tl, '#tr-i' + i, {L(c, W(15,12)):.3f} + (i % 4) * 0.04 + Math.floor(i / 4) * 0.03, 18);
     whipOut(tl, '#tr-stage', {SC[c]['exit'] - 0.22:.3f});
@@ -690,44 +693,43 @@ files[c] = scene(c, f"""
 
 # ================================================================ 9 timelines (S19)
 c = "timelines"
-GL = round(768 * 3 / 19)
+GL = 120; RL = 760
+APPROX = (f'<svg viewBox="0 0 56 50" width="56" height="50" style="display:inline-block; vertical-align:middle; margin-right:14px; overflow:visible">'
+          f'<path d="M4 18 Q16 6 28 18 T52 18 M4 38 Q16 26 28 38 T52 38" fill="none" stroke="{INK}" stroke-width="9" stroke-linecap="round"/></svg>')
 files[c] = scene(c, f"""
-.tll {{ left:120px; width:768px; font-size:52px; }}
-.tbar {{ left:120px; height:90px; border:6px solid {INK}; border-radius:20px; box-shadow:8px 8px 0 {INK}; transform-origin:0 50%; }}
-#tl-red {{ top:396px; width:768px; background:{RED}; }}
+.tll {{ left:120px; width:760px; font-size:52px; }}
+.tbar {{ left:120px; height:70px; border:6px solid {INK}; border-radius:18px; box-shadow:8px 8px 0 {INK}; transform-origin:0 50%; }}
+#tl-red {{ top:480px; width:{RL}px; background:{RED}; }}
 #tl-grn {{ top:640px; width:{GL}px; background:{GREEN}; }}
-#tl-3y {{ left:{120 + GL + 26}px; top:648px; font-size:52px; }}
-#tl-strike {{ left:110px; top:{320 + 34}px; width:788px; height:10px; background:{INK}; border-radius:5px; transform-origin:0 50%; }}
-#tl-save {{ top:790px; }}
-#tl-save .pill {{ background:{GREEN}; font-family:'Archivo Black', sans-serif; font-size:110px; line-height:1.05; padding:4px 34px 14px; }}
-#tl-int {{ top:{790 + 170}px; font-size:56px; }}
+#tl-3y {{ left:{120 + GL + 26}px; top:640px; font-size:52px; white-space:nowrap; }}
+#tl-strike {{ left:104px; top:{480 + 29}px; width:{RL + 32}px; height:12px; background:{INK}; border-radius:6px; transform-origin:0 50%; }}
+#tl-save {{ top:{900 - 60}px; font-size:110px; white-space:nowrap; }}
+#tl-int {{ top:{900 + 64}px; font-size:56px; }}
 """, f"""
 <div id="tl-stage" class="abs full">
-  <div class="abs lbl tll" style="top:320px">Minimum only<span class="abs" style="right:0; top:0">19 years</span></div>
-  <div id="tl-strike" class="abs"></div>
+  <div class="abs lbl tll" style="top:404px">Minimum only<span class="abs" style="right:0; top:0">19 years</span></div>
   <div id="tl-red" class="abs tbar"></div>
-  <div class="abs lbl tll" style="top:564px">Pay $192/mo</div>
+  <div id="tl-strike" class="abs"></div>
   <div id="tl-grn" class="abs tbar"></div>
-  <div id="tl-3y" class="abs lbl">3 years</div>
-  <div id="tl-save" class="abs lbl ctr tab"><span class="pill" id="tl-num">−$6,300</span></div>
+  <div id="tl-3y" class="abs lbl">3 years <span style="font-size:44px">(pay $192/mo)</span></div>
+  <div id="tl-save" class="abs hl ctr tab">{APPROX}<span id="tl-num">\u2212$6,300</span></div>
   <div id="tl-int" class="abs lbl ctr">interest</div>
 </div>
 """, f"""
-    hide(tl, ['#tl-save', '#tl-int', '#tl-strike']);
+    hide(tl, ['#tl-save', '#tl-int', '#tl-strike', '#tl-3y']);
     whipIn(tl, '#tl-stage', 0);
     tl.fromTo('#tl-red', {{scaleX:0}}, {{scaleX:1, duration:0.55, ease:'power2.out', immediateRender:false}}, 0.12);
-    tl.fromTo('#tl-grn', {{scaleX:0}}, {{scaleX:1, duration:0.3, ease:'power2.out', immediateRender:false}}, {L(c, W(19,1)):.3f});
-    pop(tl, '#tl-3y', {L(c, W(19,1)) + 0.1:.3f}, {{from:{{x:-30}}, to:{{x:0}}}});
-    bump(tl, '#tl-grn', {L(c, W(19,2)):.3f}, 1.06);
-    // the long red one collapses
+    tl.fromTo('#tl-grn', {{scaleX:0}}, {{scaleX:1, duration:0.3, ease:'power2.out', immediateRender:false}}, {L(c, W(19,1)) - 0.2:.3f});
+    pop(tl, '#tl-3y', {L(c, W(19,1)) - 0.1:.3f}, {{from:{{x:-30}}, to:{{x:0}}}});
+    bump(tl, '#tl-grn', {L(c, W(19,2)):.3f}, 1.08);
+    // the long red one gets crossed out ("instead of nineteen")
     shake(tl, '#tl-red', {L(c, W(19,4)) - 0.1:.3f}, 12);
-    tl.to('#tl-red', {{scaleX:0.02, duration:0.45, ease:'power3.in'}}, {L(c, W(19,4)) + 0.12:.3f});
-    tl.set('#tl-red', {{opacity:0}}, {L(c, W(19,4)) + 0.58:.3f});
-    tl.fromTo('#tl-strike', {{opacity:1, scaleX:0}}, {{scaleX:1, duration:0.3, ease:'power2.out', immediateRender:false}}, {L(c, W(19,4)) + 0.3:.3f});
-    pop(tl, '#tl-save', {L(c, W(19,7)) - 0.1:.3f}, {{to:{{ease:'back.out(2)'}}}});
-    count(tl, '#tl-num', 0, 6300, {L(c, W(19,7)) - 0.1:.3f}, {L(c, W(19,9)) - L(c, W(19,7)) + 0.2:.3f}, v => '\\u2212' + usd(Math.round(v/100)*100), 'power2.out');
-    pop(tl, '#tl-int', {L(c, W(19,11)) - 0.05:.3f});
-    bump(tl, '#tl-save', {L(c, W(19,10)):.3f}, 1.1);
+    tl.fromTo('#tl-strike', {{opacity:1, scaleX:0}}, {{scaleX:1, duration:0.3, ease:'power2.out', immediateRender:false}}, {L(c, W(19,4)) + 0.1:.3f});
+    pop(tl, '#tl-save', {L(c, W(19,6)):.3f}, {{to:{{ease:'back.out(2)'}}}});
+    count(tl, '#tl-num', 0, 6300, {L(c, W(19,6)):.3f}, {L(c, W(19,9)) - L(c, W(19,6)) + 0.1:.3f}, v => '\\u2212' + usd(Math.round(v/100)*100), 'power2.out');
+    pop(tl, '#tl-int', {L(c, W(19,10)) - 0.05:.3f});
+    bump(tl, '#tl-save', {L(c, W(19,11)):.3f}, 1.08);
+    float(tl, '#tl-stage', {SC[c]['exit'] - 0.25:.3f});
     whipOut(tl, '#tl-stage', {SC[c]['exit'] - 0.22:.3f});
 """)
 
@@ -793,17 +795,17 @@ files[c] = scene(c, f"""
 # spoken words -> caption tokens (merges keep the first word's start time)
 MERGE = {(2, 4, 7): "$5,000,", (2, 11, 13): "$8,000", (7, 0, 2): "$93", (8, 1, 3): "$50", (13, 8, 10): "19 years",
          (14, 5, 8): "$13,000", (15, 4, 10): "$1.29 trillion", (17, 11, 13): "3 years.", (18, 5, 7): "$49",
-         (19, 0, 2): "3 years", (19, 4, 5): "19,", (19, 7, 10): "$6,000"}
-GOLD_T = {"$5,000,", "$8,000", "$93", "$50", "19 years", "$13,000", "$1.29 trillion", "3 years.", "$49", "3 years", "19,", "$6,000"}
+         (19, 0, 2): "3 years", (19, 4, 5): "19,", (19, 7, 10): "$6,000", (12, 2, 5): "minimum payment trap."}
+GOLD_T = {"$5,000,", "$8,000", "$93", "$50", "19 years", "$13,000", "$1.29 trillion", "3 years.", "$49", "3 years", "19,", "minimum payment trap."}
 def tokens(n):
     ws = S[n]["words"]; out = []; i = 0
     while i < len(ws):
         m = [(a, b, t) for (nn, a, b), t in MERGE.items() if nn == n and a == i]
         if m:
             a, b, t = m[0]
-            out.append(dict(w=t, start=ws[a]["start"], gold=True)); i = b
+            out.append(dict(w=t, start=ws[a]["start"], gold=t in GOLD_T)); i = b
         else:
-            gold = (n == 12 and i >= 2)
+            gold = False
             out.append(dict(w=ws[i]["w"], start=ws[i]["start"], gold=gold)); i += 1
     return out
 CAP_FS = 64; CAP_MAXW = 540; PILL_EXTRA = 2 * 20 + 2 * 5
@@ -836,9 +838,10 @@ for i, g in enumerate(groups):
     g["end"] = min(S[g["n"]]["end"] + 0.3, nxt) if g["last"] else nxt
 cap_html = ""; cap_js = ""
 for i, g in enumerate(groups):
-    spans = [f'<span class="gp">{w["w"]}</span>' if w["gold"] else f'<span class="w">{w["w"]}</span>' for w in g["words"]]
+    spans = [(f'<span class="gp gp2">{w["w"].replace("minimum ", "minimum<br>")}</span>' if w["w"] == "minimum payment trap." else f'<span class="gp">{w["w"]}</span>') if w["gold"] else f'<span class="w">{w["w"]}</span>' for w in g["words"]]
     dur = round(g["end"] - g["start"], 3)
-    cap_html += f'    <div id="cap{i}" class="clip cap" data-start="{g["start"]:.3f}" data-duration="{dur}" data-track-index="0"><div class="cin" id="cin{i}">{" ".join(spans)}</div></div>\n'
+    st_ = ' style="top:1130px"' if any(w["w"] == "minimum payment trap." for w in g["words"]) else ""
+    cap_html += f'    <div id="cap{i}"{st_} class="clip cap" data-start="{g["start"]:.3f}" data-duration="{dur}" data-track-index="0"><div class="cin" id="cin{i}">{" ".join(spans)}</div></div>\n'
     cap_js += f"    tl.fromTo('#cin{i}', {{scale:0.86, y:14}}, {{scale:1, y:0, duration:0.16, ease:'back.out(2)'}}, {g['start']:.3f});\n"
 CAPL = CX - 276
 files["captions"] = f"""<template>
@@ -847,6 +850,7 @@ files["captions"] = f"""<template>
     .cap {{ position:absolute; left:{CAPL}px; width:552px; top:1144px; height:96px; display:flex; align-items:center; justify-content:center; text-align:center; }}
     .cin {{ font-family:'Nunito', sans-serif; font-weight:900; font-size:{CAP_FS}px; line-height:1; color:{INK}; white-space:nowrap; transform-origin:50% 60%; }}
     .cin .w {{ -webkit-text-stroke:12px {PAPER}; paint-order:stroke fill; }}
+    .cin .gp.gp2 {{ line-height:0.92; padding:4px 22px 10px; }}
     .cin .gp {{ display:inline-block; background:{GOLD}; border:5px solid {INK}; border-radius:999px; padding:2px 20px 8px; box-shadow:5px 5px 0 {INK}; }}
   </style>
   <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">

@@ -15,7 +15,7 @@
 
 
 #tr-num { top:330px; font-size:170px; }
-#tr-tri { top:520px; font-size:100px; }
+#tr-tri { top:516px; font-size:92px; }
 
   </style>
   <div id="root" data-composition-id="trillion" data-width="1080" data-height="1920">
@@ -136,21 +136,21 @@ const bump = (tl, sel, t, s) => { tl.fromTo(sel, {scale:1}, {scale:s||1.08, dura
 const hop = (tl, sel, t, h) => { tl.fromTo(sel, {y:0}, {y:-(h||40), duration:0.15, ease:'power2.out', immediateRender:false}, t); tl.to(sel, {y:0, duration:0.3, ease:'bounce.out'}, t + 0.15); };
 const shake = (tl, sel, t, a) => { a = a||14; tl.fromTo(sel, {x:0}, {keyframes:[{x:-a,duration:0.05},{x:a*0.8,duration:0.05},{x:-a*0.4,duration:0.05},{x:0,duration:0.06}], immediateRender:false}, t); };
 const float = (tl, sel, dur) => { const n = Math.max(1, Math.floor(dur / 0.8)); tl.fromTo(sel, {y:0}, {y:-10, duration:0.8, ease:'sine.inOut', repeat:n - 1, yoyo:true, immediateRender:false}, 0); };
-const whipIn = (tl, sel, t) => tl.fromTo(sel, {x:1100, filter:'blur(10px)'}, {x:0, filter:'blur(0px)', duration:0.42, ease:'power3.out'}, t);
-const whipOut = (tl, sel, t) => { tl.fromTo(sel, {x:0, filter:'blur(0px)'}, {x:-1100, filter:'blur(10px)', duration:0.3, ease:'power3.in', immediateRender:false}, t); tl.set(sel, {autoAlpha:0}, t + 0.31); };
+const whipIn = (tl, sel, t) => tl.fromTo(sel, {x:1100}, {x:0, duration:0.42, ease:'power3.out'}, t);
+const whipOut = (tl, sel, t) => { tl.fromTo(sel, {x:0}, {x:-1100, duration:0.3, ease:'power3.in', immediateRender:false}, t); tl.set(sel, {autoAlpha:0}, t + 0.31); };
 
     const tl = gsap.timeline({ paused: true });
 
-    hide(tl, ['#tr-tri', '#tr-i0', '#tr-i1', '#tr-i2', '#tr-i3', '#tr-i4', '#tr-i5', '#tr-i6', '#tr-i7', '#tr-i8', '#tr-i9', '#tr-i10', '#tr-i11', '#tr-i12', '#tr-i13', '#tr-i14', '#tr-i15']);
+    hide(tl, ['#tr-i0', '#tr-i1', '#tr-i2', '#tr-i3', '#tr-i4', '#tr-i5', '#tr-i6', '#tr-i7', '#tr-i8', '#tr-i9', '#tr-i10', '#tr-i11', '#tr-i12', '#tr-i13', '#tr-i14', '#tr-i15']);
     whipIn(tl, '#tr-stage', 0);
     const fmt = v => '$' + v.toFixed(2);
-    count(tl, '#tr-num', 0, 1, 0.25, 1.145, fmt, 'power1.in');
-    count(tl, '#tr-num', 1, 1.29, 1.395, 0.947, fmt, 'power1.out');
-    bump(tl, '#tr-num', 2.362, 1.1);
-    pop(tl, '#tr-tri', 2.491, {to:{ease:'back.out(2.2)'}});
-    const order = [5, 10, 0, 15, 6, 3, 12, 9, 1, 14, 7, 4, 11, 2, 13, 8];
-    const a = 0.199, b = 3.686;
-    order.forEach((n, k) => tl.fromTo('#tr-i' + n, {opacity:0, scale:0.2, y:-60}, {opacity:1, scale:1, y:0, duration:0.3, ease:'back.out(2)', immediateRender:false}, a + k * (b - a) / 15));
+    count(tl, '#tr-num', 0, 1.29, 0.05, 2.041, fmt, 'power1.inOut');
+    bump(tl, '#tr-num', 2.111, 1.1);
+    bump(tl, '#tr-tri', 2.541, 1.12);
+    const order = [0, 1, 2, 3, 5, 10, 15, 6, 12, 9, 14, 7, 4, 11, 13, 8];
+    for (let k = 0; k < 4; k++) tl.fromTo('#tr-i' + k, {opacity:0, scale:0.2, y:-60}, {opacity:1, scale:1, y:0, duration:0.3, ease:'back.out(2)', immediateRender:false}, 0.1 + k * 0.06);
+    const a = 1.046, b = 3.686;
+    order.slice(4).forEach((n, k) => tl.fromTo('#tr-i' + n, {opacity:0, scale:0.2, y:-60}, {opacity:1, scale:1, y:0, duration:0.3, ease:'back.out(2)', immediateRender:false}, a + k * (b - a) / 11));
     tl.fromTo('#tr-stage', {y:0}, {y:0, duration:0.01}, 0);
     for (let i = 0; i < 16; i++) hop(tl, '#tr-i' + i, 4.036 + (i % 4) * 0.04 + Math.floor(i / 4) * 0.03, 18);
     whipOut(tl, '#tr-stage', 4.564);
