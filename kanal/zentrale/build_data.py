@@ -85,8 +85,8 @@ log = subprocess.run(['git', '-C', K, 'log', '--date=format:%d.%m. %H:%M', '--pr
 
 data = {
   'updated': subprocess.run(['date', '+%d.%m.%Y %H:%M'], capture_output=True, text=True, env={**os.environ, 'TZ': 'Europe/Berlin'}).stdout.strip(),
-  'now': {'episode': 1, 'state': 'wartet auf deine Freigabe',
-          'detail': 'Episode 1 im Kontoauszug-Look ist fertig und hat die unabhängige Prüfung nach Korrekturen bestanden. Schau sie dir im Studio an und gib frei, dann kommt die Upload-Anleitung. Kanal: Tiny Print, Kanalbild und Banner final.'},
+  'now': {'episode': 1, 'state': 'freigegeben, Upload am Mo 07.12.',
+          'detail': 'Episode 1 im Kontoauszug-Look ist fertig und hat die unabhängige Prüfung nach Korrekturen bestanden. Freigegeben am 05.12. Upload am Mo 07.12., in YouTube Studio für 19:00 ET planen. Kanal: Tiny Print, Kanalbild und Banner final.'},
   'pipeline': [
     ['Recherche', 'done', '/yt-viral: 403 Shorts, 14 Kanäle'],
     ['Bibel & Plan', 'done', 'bible.md, series-plan.md (10 Folgen)'],
@@ -98,8 +98,8 @@ data = {
     ['Packaging', 'done', '/yt-package 100/100, /yt-seo'],
     ['Look-Umbau', 'done', 'Kontoauszug, neu gerendert'],
     ['Unabh. Prüfung', 'done', '1 Blocker + 11 Polish behoben'],
-    ['Freigabe', 'wait', 'dein Ja fehlt'],
-    ['Upload', 'todo', 'YouTube Studio, nach Freigabe'],
+    ['Freigabe', 'done', 'freigegeben 05.12.'],
+    ['Upload', 'wait', 'Mo 07.12., 19:00 ET planen'],
   ],
   'video': {'file': 'files/1/ep01.mp4', 'poster': 'files/1/thumbnail.png', 'duration': round(dur, 2),
             'checks': [['Satz 1 endet', '%.2f s' % sentences[0]['end'], sentences[0]['end'] <= 2.0, '<= 2,0 s'],

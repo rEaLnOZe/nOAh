@@ -1,18 +1,72 @@
 {
   "_doc": "Quelle der Wahrheit für Termine und Status. Felder je Folge: built, approved, uploaded (Datum YYYY-MM-DD oder null), publish (geplanter Veröffentlichungstag). Wird von der Zentrale (Haken) und von Claude gepflegt.",
-  "cadence": ["Mon", "Wed", "Fri"],
+  "cadence": [
+    "Mon",
+    "Wed",
+    "Fri"
+  ],
   "publish_time": "19:00 ET (01:00 Berlin) – in YouTube Studio als geplante Veröffentlichung setzen",
   "episodes": {
-    "1": {"built": "2026-12-05", "approved": null, "uploaded": null, "publish": "2026-12-07"},
-    "2": {"built": null, "approved": null, "uploaded": null, "publish": "2026-12-09"},
-    "3": {"built": null, "approved": null, "uploaded": null, "publish": "2026-12-11"},
-    "4": {"built": null, "approved": null, "uploaded": null, "publish": "2026-12-14"},
-    "5": {"built": null, "approved": null, "uploaded": null, "publish": "2026-12-16"},
-    "6": {"built": null, "approved": null, "uploaded": null, "publish": "2026-12-18"},
-    "7": {"built": null, "approved": null, "uploaded": null, "publish": "2026-12-21"},
-    "8": {"built": null, "approved": null, "uploaded": null, "publish": "2026-12-23"},
-    "9": {"built": null, "approved": null, "uploaded": null, "publish": "2026-12-25"},
-    "10": {"built": null, "approved": null, "uploaded": null, "publish": "2026-12-28"}
+    "1": {
+      "built": "2026-12-05",
+      "approved": "2026-12-05",
+      "uploaded": null,
+      "publish": "2026-12-07"
+    },
+    "2": {
+      "built": null,
+      "approved": null,
+      "uploaded": null,
+      "publish": "2026-12-09"
+    },
+    "3": {
+      "built": null,
+      "approved": null,
+      "uploaded": null,
+      "publish": "2026-12-11"
+    },
+    "4": {
+      "built": null,
+      "approved": null,
+      "uploaded": null,
+      "publish": "2026-12-14"
+    },
+    "5": {
+      "built": null,
+      "approved": null,
+      "uploaded": null,
+      "publish": "2026-12-16"
+    },
+    "6": {
+      "built": null,
+      "approved": null,
+      "uploaded": null,
+      "publish": "2026-12-18"
+    },
+    "7": {
+      "built": null,
+      "approved": null,
+      "uploaded": null,
+      "publish": "2026-12-21"
+    },
+    "8": {
+      "built": null,
+      "approved": null,
+      "uploaded": null,
+      "publish": "2026-12-23"
+    },
+    "9": {
+      "built": null,
+      "approved": null,
+      "uploaded": null,
+      "publish": "2026-12-25"
+    },
+    "10": {
+      "built": null,
+      "approved": null,
+      "uploaded": null,
+      "publish": "2026-12-28"
+    }
   },
   "channel_setup": null
 }
