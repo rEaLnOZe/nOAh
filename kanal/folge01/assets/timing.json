@@ -1,0 +1,1063 @@
+{
+ "total": 64.452,
+ "sentences": [
+  {
+   "n": 1,
+   "text": "Dein Dispo macht dich arm.",
+   "start": 0.05,
+   "end": 1.385,
+   "words": [
+    {
+     "w": "Dein",
+     "start": 0.05,
+     "end": 0.308
+    },
+    {
+     "w": "Dispo",
+     "start": 0.308,
+     "end": 0.61
+    },
+    {
+     "w": "macht",
+     "start": 0.61,
+     "end": 0.911
+    },
+    {
+     "w": "dich",
+     "start": 0.911,
+     "end": 1.17
+    },
+    {
+     "w": "arm.",
+     "start": 1.17,
+     "end": 1.385
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "text": "So funktioniert die Falle.",
+   "start": 1.625,
+   "end": 2.819,
+   "words": [
+    {
+     "w": "So",
+     "start": 1.625,
+     "end": 1.784
+    },
+    {
+     "w": "funktioniert",
+     "start": 1.784,
+     "end": 2.342
+    },
+    {
+     "w": "die",
+     "start": 2.342,
+     "end": 2.541
+    },
+    {
+     "w": "Falle.",
+     "start": 2.541,
+     "end": 2.819
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "text": "Ende des Monats wird es knapp, und dein Konto rutscht ins Minus.",
+   "start": 3.059,
+   "end": 6.943,
+   "words": [
+    {
+     "w": "Ende",
+     "start": 3.059,
+     "end": 3.37
+    },
+    {
+     "w": "des",
+     "start": 3.37,
+     "end": 3.629
+    },
+    {
+     "w": "Monats",
+     "start": 3.629,
+     "end": 4.043
+    },
+    {
+     "w": "wird",
+     "start": 4.043,
+     "end": 4.354
+    },
+    {
+     "w": "es",
+     "start": 4.354,
+     "end": 4.561
+    },
+    {
+     "w": "knapp,",
+     "start": 4.561,
+     "end": 4.924
+    },
+    {
+     "w": "und",
+     "start": 4.924,
+     "end": 5.183
+    },
+    {
+     "w": "dein",
+     "start": 5.183,
+     "end": 5.493
+    },
+    {
+     "w": "Konto",
+     "start": 5.493,
+     "end": 5.856
+    },
+    {
+     "w": "rutscht",
+     "start": 5.856,
+     "end": 6.322
+    },
+    {
+     "w": "ins",
+     "start": 6.322,
+     "end": 6.581
+    },
+    {
+     "w": "Minus.",
+     "start": 6.581,
+     "end": 6.943
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "text": "Kein Antrag, keine Unterschrift.",
+   "start": 7.343,
+   "end": 9.153,
+   "words": [
+    {
+     "w": "Kein",
+     "start": 7.343,
+     "end": 7.653
+    },
+    {
+     "w": "Antrag,",
+     "start": 7.653,
+     "end": 8.067
+    },
+    {
+     "w": "keine",
+     "start": 8.067,
+     "end": 8.429
+    },
+    {
+     "w": "Unterschrift.",
+     "start": 8.429,
+     "end": 9.153
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "text": "Deine Bank leiht dir einfach Geld.",
+   "start": 9.393,
+   "end": 11.007,
+   "words": [
+    {
+     "w": "Deine",
+     "start": 9.393,
+     "end": 9.675
+    },
+    {
+     "w": "Bank",
+     "start": 9.675,
+     "end": 9.917
+    },
+    {
+     "w": "leiht",
+     "start": 9.917,
+     "end": 10.2
+    },
+    {
+     "w": "dir",
+     "start": 10.2,
+     "end": 10.401
+    },
+    {
+     "w": "einfach",
+     "start": 10.401,
+     "end": 10.765
+    },
+    {
+     "w": "Geld.",
+     "start": 10.765,
+     "end": 11.007
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "text": "Für rund elf Prozent Zinsen im Jahr.",
+   "start": 11.407,
+   "end": 13.511,
+   "words": [
+    {
+     "w": "Für",
+     "start": 11.407,
+     "end": 11.651
+    },
+    {
+     "w": "rund",
+     "start": 11.651,
+     "end": 11.945
+    },
+    {
+     "w": "elf",
+     "start": 11.945,
+     "end": 12.19
+    },
+    {
+     "w": "Prozent",
+     "start": 12.19,
+     "end": 12.63
+    },
+    {
+     "w": "Zinsen",
+     "start": 12.63,
+     "end": 13.021
+    },
+    {
+     "w": "im",
+     "start": 13.021,
+     "end": 13.217
+    },
+    {
+     "w": "Jahr.",
+     "start": 13.217,
+     "end": 13.511
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "text": "Dann kommt das Gehalt und gleicht das Minus aus.",
+   "start": 13.911,
+   "end": 16.464,
+   "words": [
+    {
+     "w": "Dann",
+     "start": 13.911,
+     "end": 14.179
+    },
+    {
+     "w": "kommt",
+     "start": 14.179,
+     "end": 14.493
+    },
+    {
+     "w": "das",
+     "start": 14.493,
+     "end": 14.717
+    },
+    {
+     "w": "Gehalt",
+     "start": 14.717,
+     "end": 15.075
+    },
+    {
+     "w": "und",
+     "start": 15.075,
+     "end": 15.299
+    },
+    {
+     "w": "gleicht",
+     "start": 15.299,
+     "end": 15.702
+    },
+    {
+     "w": "das",
+     "start": 15.702,
+     "end": 15.926
+    },
+    {
+     "w": "Minus",
+     "start": 15.926,
+     "end": 16.24
+    },
+    {
+     "w": "aus.",
+     "start": 16.24,
+     "end": 16.464
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "text": "Nur fehlen dir jetzt die Zinsen.",
+   "start": 16.864,
+   "end": 18.522,
+   "words": [
+    {
+     "w": "Nur",
+     "start": 16.864,
+     "end": 17.082
+    },
+    {
+     "w": "fehlen",
+     "start": 17.082,
+     "end": 17.431
+    },
+    {
+     "w": "dir",
+     "start": 17.431,
+     "end": 17.649
+    },
+    {
+     "w": "jetzt",
+     "start": 17.649,
+     "end": 17.955
+    },
+    {
+     "w": "die",
+     "start": 17.955,
+     "end": 18.173
+    },
+    {
+     "w": "Zinsen.",
+     "start": 18.173,
+     "end": 18.522
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "text": "Also bist du nächsten Monat ein paar Tage früher im Minus.",
+   "start": 18.922,
+   "end": 21.772,
+   "words": [
+    {
+     "w": "Also",
+     "start": 18.922,
+     "end": 19.17
+    },
+    {
+     "w": "bist",
+     "start": 19.17,
+     "end": 19.418
+    },
+    {
+     "w": "du",
+     "start": 19.418,
+     "end": 19.583
+    },
+    {
+     "w": "nächsten",
+     "start": 19.583,
+     "end": 19.996
+    },
+    {
+     "w": "Monat",
+     "start": 19.996,
+     "end": 20.285
+    },
+    {
+     "w": "ein",
+     "start": 20.285,
+     "end": 20.492
+    },
+    {
+     "w": "paar",
+     "start": 20.492,
+     "end": 20.74
+    },
+    {
+     "w": "Tage",
+     "start": 20.74,
+     "end": 20.988
+    },
+    {
+     "w": "früher",
+     "start": 20.988,
+     "end": 21.318
+    },
+    {
+     "w": "im",
+     "start": 21.318,
+     "end": 21.483
+    },
+    {
+     "w": "Minus.",
+     "start": 21.483,
+     "end": 21.772
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "text": "Und dann noch früher.",
+   "start": 22.172,
+   "end": 23.117,
+   "words": [
+    {
+     "w": "Und",
+     "start": 22.172,
+     "end": 22.361
+    },
+    {
+     "w": "dann",
+     "start": 22.361,
+     "end": 22.588
+    },
+    {
+     "w": "noch",
+     "start": 22.588,
+     "end": 22.815
+    },
+    {
+     "w": "früher.",
+     "start": 22.815,
+     "end": 23.117
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "text": "Das ist die Dispo-Spirale.",
+   "start": 23.357,
+   "end": 24.857,
+   "words": [
+    {
+     "w": "Das",
+     "start": 23.357,
+     "end": 23.616
+    },
+    {
+     "w": "ist",
+     "start": 23.616,
+     "end": 23.874
+    },
+    {
+     "w": "die",
+     "start": 23.874,
+     "end": 24.133
+    },
+    {
+     "w": "Dispo-Spirale.",
+     "start": 24.133,
+     "end": 24.857
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "text": "Aber richtig teuer wird es erst im Vergleich.",
+   "start": 25.097,
+   "end": 27.515,
+   "words": [
+    {
+     "w": "Aber",
+     "start": 25.097,
+     "end": 25.371
+    },
+    {
+     "w": "richtig",
+     "start": 25.371,
+     "end": 25.781
+    },
+    {
+     "w": "teuer",
+     "start": 25.781,
+     "end": 26.101
+    },
+    {
+     "w": "wird",
+     "start": 26.101,
+     "end": 26.374
+    },
+    {
+     "w": "es",
+     "start": 26.374,
+     "end": 26.557
+    },
+    {
+     "w": "erst",
+     "start": 26.557,
+     "end": 26.83
+    },
+    {
+     "w": "im",
+     "start": 26.83,
+     "end": 27.013
+    },
+    {
+     "w": "Vergleich.",
+     "start": 27.013,
+     "end": 27.515
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "text": "Deine Bank leiht sich selbst Geld bei der Zentralbank, für unter drei Prozent.",
+   "start": 27.915,
+   "end": 32.127,
+   "words": [
+    {
+     "w": "Deine",
+     "start": 27.915,
+     "end": 28.242
+    },
+    {
+     "w": "Bank",
+     "start": 28.242,
+     "end": 28.523
+    },
+    {
+     "w": "leiht",
+     "start": 28.523,
+     "end": 28.851
+    },
+    {
+     "w": "sich",
+     "start": 28.851,
+     "end": 29.132
+    },
+    {
+     "w": "selbst",
+     "start": 29.132,
+     "end": 29.506
+    },
+    {
+     "w": "Geld",
+     "start": 29.506,
+     "end": 29.787
+    },
+    {
+     "w": "bei",
+     "start": 29.787,
+     "end": 30.021
+    },
+    {
+     "w": "der",
+     "start": 30.021,
+     "end": 30.255
+    },
+    {
+     "w": "Zentralbank,",
+     "start": 30.255,
+     "end": 30.863
+    },
+    {
+     "w": "für",
+     "start": 30.863,
+     "end": 31.097
+    },
+    {
+     "w": "unter",
+     "start": 31.097,
+     "end": 31.425
+    },
+    {
+     "w": "drei",
+     "start": 31.425,
+     "end": 31.706
+    },
+    {
+     "w": "Prozent.",
+     "start": 31.706,
+     "end": 32.127
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "text": "Ein normaler Ratenkredit kostet im Schnitt unter neun Prozent.",
+   "start": 32.527,
+   "end": 36.302,
+   "words": [
+    {
+     "w": "Ein",
+     "start": 32.527,
+     "end": 32.793
+    },
+    {
+     "w": "normaler",
+     "start": 32.793,
+     "end": 33.324
+    },
+    {
+     "w": "Ratenkredit",
+     "start": 33.324,
+     "end": 34.016
+    },
+    {
+     "w": "kostet",
+     "start": 34.016,
+     "end": 34.441
+    },
+    {
+     "w": "im",
+     "start": 34.441,
+     "end": 34.654
+    },
+    {
+     "w": "Schnitt",
+     "start": 34.654,
+     "end": 35.133
+    },
+    {
+     "w": "unter",
+     "start": 35.133,
+     "end": 35.505
+    },
+    {
+     "w": "neun",
+     "start": 35.505,
+     "end": 35.824
+    },
+    {
+     "w": "Prozent.",
+     "start": 35.824,
+     "end": 36.302
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "text": "Und dein Dispo: elf.",
+   "start": 36.702,
+   "end": 38.051,
+   "words": [
+    {
+     "w": "Und",
+     "start": 36.702,
+     "end": 36.996
+    },
+    {
+     "w": "dein",
+     "start": 36.996,
+     "end": 37.347
+    },
+    {
+     "w": "Dispo:",
+     "start": 37.347,
+     "end": 37.758
+    },
+    {
+     "w": "elf.",
+     "start": 37.758,
+     "end": 38.051
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "text": "Bleibst du ein Jahr lang mit fünfzehnhundert Euro im Minus, zahlst du rund hundertsiebzig Euro Zinsen.",
+   "start": 38.291,
+   "end": 44.012,
+   "words": [
+    {
+     "w": "Bleibst",
+     "start": 38.291,
+     "end": 38.731
+    },
+    {
+     "w": "du",
+     "start": 38.731,
+     "end": 38.927
+    },
+    {
+     "w": "ein",
+     "start": 38.927,
+     "end": 39.171
+    },
+    {
+     "w": "Jahr",
+     "start": 39.171,
+     "end": 39.464
+    },
+    {
+     "w": "lang",
+     "start": 39.464,
+     "end": 39.758
+    },
+    {
+     "w": "mit",
+     "start": 39.758,
+     "end": 40.002
+    },
+    {
+     "w": "fünfzehnhundert",
+     "start": 40.002,
+     "end": 40.834
+    },
+    {
+     "w": "Euro",
+     "start": 40.834,
+     "end": 41.127
+    },
+    {
+     "w": "im",
+     "start": 41.127,
+     "end": 41.323
+    },
+    {
+     "w": "Minus,",
+     "start": 41.323,
+     "end": 41.665
+    },
+    {
+     "w": "zahlst",
+     "start": 41.665,
+     "end": 42.056
+    },
+    {
+     "w": "du",
+     "start": 42.056,
+     "end": 42.252
+    },
+    {
+     "w": "rund",
+     "start": 42.252,
+     "end": 42.545
+    },
+    {
+     "w": "hundertsiebzig",
+     "start": 42.545,
+     "end": 43.327
+    },
+    {
+     "w": "Euro",
+     "start": 43.327,
+     "end": 43.621
+    },
+    {
+     "w": "Zinsen.",
+     "start": 43.621,
+     "end": 44.012
+    }
+   ]
+  },
+  {
+   "n": 17,
+   "text": "Das sind vierzehn Euro im Monat, für Geld, das du längst ausgegeben hast.",
+   "start": 44.412,
+   "end": 48.989,
+   "words": [
+    {
+     "w": "Das",
+     "start": 44.412,
+     "end": 44.684
+    },
+    {
+     "w": "sind",
+     "start": 44.684,
+     "end": 45.011
+    },
+    {
+     "w": "vierzehn",
+     "start": 45.011,
+     "end": 45.556
+    },
+    {
+     "w": "Euro",
+     "start": 45.556,
+     "end": 45.883
+    },
+    {
+     "w": "im",
+     "start": 45.883,
+     "end": 46.101
+    },
+    {
+     "w": "Monat,",
+     "start": 46.101,
+     "end": 46.482
+    },
+    {
+     "w": "für",
+     "start": 46.482,
+     "end": 46.755
+    },
+    {
+     "w": "Geld,",
+     "start": 46.755,
+     "end": 47.082
+    },
+    {
+     "w": "das",
+     "start": 47.082,
+     "end": 47.354
+    },
+    {
+     "w": "du",
+     "start": 47.354,
+     "end": 47.572
+    },
+    {
+     "w": "längst",
+     "start": 47.572,
+     "end": 48.008
+    },
+    {
+     "w": "ausgegeben",
+     "start": 48.008,
+     "end": 48.662
+    },
+    {
+     "w": "hast.",
+     "start": 48.662,
+     "end": 48.989
+    }
+   ]
+  },
+  {
+   "n": 18,
+   "text": "Übrigens: Hängst du sechs Monate tief im Dispo, muss deine Bank dir eine Beratung anbieten.",
+   "start": 49.389,
+   "end": 54.905,
+   "words": [
+    {
+     "w": "Übrigens:",
+     "start": 49.389,
+     "end": 49.919
+    },
+    {
+     "w": "Hängst",
+     "start": 49.919,
+     "end": 50.344
+    },
+    {
+     "w": "du",
+     "start": 50.344,
+     "end": 50.556
+    },
+    {
+     "w": "sechs",
+     "start": 50.556,
+     "end": 50.927
+    },
+    {
+     "w": "Monate",
+     "start": 50.927,
+     "end": 51.351
+    },
+    {
+     "w": "tief",
+     "start": 51.351,
+     "end": 51.67
+    },
+    {
+     "w": "im",
+     "start": 51.67,
+     "end": 51.882
+    },
+    {
+     "w": "Dispo,",
+     "start": 51.882,
+     "end": 52.253
+    },
+    {
+     "w": "muss",
+     "start": 52.253,
+     "end": 52.571
+    },
+    {
+     "w": "deine",
+     "start": 52.571,
+     "end": 52.943
+    },
+    {
+     "w": "Bank",
+     "start": 52.943,
+     "end": 53.261
+    },
+    {
+     "w": "dir",
+     "start": 53.261,
+     "end": 53.526
+    },
+    {
+     "w": "eine",
+     "start": 53.526,
+     "end": 53.845
+    },
+    {
+     "w": "Beratung",
+     "start": 53.845,
+     "end": 54.375
+    },
+    {
+     "w": "anbieten.",
+     "start": 54.375,
+     "end": 54.905
+    }
+   ]
+  },
+  {
+   "n": 19,
+   "text": "Raus kommst du nur, wenn das Minus jeden Monat kleiner wird, nicht nur kurz verschwindet.",
+   "start": 55.305,
+   "end": 60.18,
+   "words": [
+    {
+     "w": "Raus",
+     "start": 55.305,
+     "end": 55.592
+    },
+    {
+     "w": "kommst",
+     "start": 55.592,
+     "end": 55.975
+    },
+    {
+     "w": "du",
+     "start": 55.975,
+     "end": 56.166
+    },
+    {
+     "w": "nur,",
+     "start": 56.166,
+     "end": 56.405
+    },
+    {
+     "w": "wenn",
+     "start": 56.405,
+     "end": 56.691
+    },
+    {
+     "w": "das",
+     "start": 56.691,
+     "end": 56.93
+    },
+    {
+     "w": "Minus",
+     "start": 56.93,
+     "end": 57.265
+    },
+    {
+     "w": "jeden",
+     "start": 57.265,
+     "end": 57.6
+    },
+    {
+     "w": "Monat",
+     "start": 57.6,
+     "end": 57.934
+    },
+    {
+     "w": "kleiner",
+     "start": 57.934,
+     "end": 58.364
+    },
+    {
+     "w": "wird,",
+     "start": 58.364,
+     "end": 58.651
+    },
+    {
+     "w": "nicht",
+     "start": 58.651,
+     "end": 58.986
+    },
+    {
+     "w": "nur",
+     "start": 58.986,
+     "end": 59.225
+    },
+    {
+     "w": "kurz",
+     "start": 59.225,
+     "end": 59.511
+    },
+    {
+     "w": "verschwindet.",
+     "start": 59.511,
+     "end": 60.18
+    }
+   ]
+  },
+  {
+   "n": 20,
+   "text": "Denn ein Dispo fühlt sich an wie dein Geld.",
+   "start": 60.58,
+   "end": 62.855,
+   "words": [
+    {
+     "w": "Denn",
+     "start": 60.58,
+     "end": 60.843
+    },
+    {
+     "w": "ein",
+     "start": 60.843,
+     "end": 61.062
+    },
+    {
+     "w": "Dispo",
+     "start": 61.062,
+     "end": 61.368
+    },
+    {
+     "w": "fühlt",
+     "start": 61.368,
+     "end": 61.674
+    },
+    {
+     "w": "sich",
+     "start": 61.674,
+     "end": 61.936
+    },
+    {
+     "w": "an",
+     "start": 61.936,
+     "end": 62.111
+    },
+    {
+     "w": "wie",
+     "start": 62.111,
+     "end": 62.33
+    },
+    {
+     "w": "dein",
+     "start": 62.33,
+     "end": 62.593
+    },
+    {
+     "w": "Geld.",
+     "start": 62.593,
+     "end": 62.855
+    }
+   ]
+  },
+  {
+   "n": 21,
+   "text": "Ist aber ein Kredit.",
+   "start": 63.255,
+   "end": 64.212,
+   "words": [
+    {
+     "w": "Ist",
+     "start": 63.255,
+     "end": 63.454
+    },
+    {
+     "w": "aber",
+     "start": 63.454,
+     "end": 63.694
+    },
+    {
+     "w": "ein",
+     "start": 63.694,
+     "end": 63.893
+    },
+    {
+     "w": "Kredit.",
+     "start": 63.893,
+     "end": 64.212
+    }
+   ]
+  }
+ ]
+}
