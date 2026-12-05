@@ -30,6 +30,46 @@ plan = open(os.path.join(K, 'series-plan.md')).read()
 episodes = [{'n': int(r[0]), 'title': r[1].strip('*'), 'mechanism': r[2], 'turn': r[3], 'hero': r[4], 'strength': r[5]}
             for r in table_rows(plan, r'^\d+$')]
 
+
+# Termine aus kanal/status.json
+import datetime as _dt
+ST = json.load(open(os.path.join(K, 'status.json')))
+def _d(x): return _dt.date.fromisoformat(x)
+def _iso(d): return d.isoformat()
+ep_dirs = {}
+for d in sorted(os.listdir(K)):
+    m = re.match(r'^ep(\d+)', d)
+    if m and os.path.isdir(os.path.join(K, d)): ep_dirs[int(m.group(1))] = d
+titles = {e['n']: e['title'] for e in episodes}
+agenda, files = [], {}
+for n_str, e in ST['episodes'].items():
+    n = int(n_str); pub = _d(e['publish']); t = titles.get(n, '')
+    d = ep_dirs.get(n)
+    if d:
+        out = os.path.join(K, d, 'out'); f = {}
+        if os.path.exists(os.path.join(out, 'ep%02d.mp4' % n)): f['video'] = 'files/%d/ep%02d.mp4' % (n, n)
+        if os.path.exists(os.path.join(out, 'thumbnail.png')): f['thumb'] = 'files/%d/thumbnail.png' % n
+        files[n] = f
+    agenda.append({'date': _iso(pub - _dt.timedelta(days=1)), 'type': 'Bau', 'ep': n, 'title': t, 'done': e['built'],
+                   'what': 'Folge bauen: Skill-Pipeline, Stimme, HyperFrames, Prüfung (automatisch)', 'mark': 'built', 'auto': True})
+    agenda.append({'date': _iso(pub - _dt.timedelta(days=1)), 'type': 'Freigabe', 'ep': n, 'title': t, 'done': e['approved'],
+                   'what': 'Video in der Zentrale ansehen und freigeben', 'mark': 'approved'})
+    agenda.append({'date': _iso(pub), 'type': 'Upload', 'ep': n, 'title': t, 'done': e['uploaded'],
+                   'what': 'In YouTube Studio hochladen, ' + ST['publish_time'], 'mark': 'uploaded'})
+    up = _d(e['uploaded']) if e['uploaded'] else pub
+    agenda.append({'date': _iso(up + _dt.timedelta(days=2)), 'type': 'Kommentare', 'ep': n, 'title': t, 'done': e.get('comments'),
+                   'what': '/yt-comment: Kommentare aus Studio einfügen, Antworten entwerfen', 'mark': 'comments'})
+    agenda.append({'date': _iso(up + _dt.timedelta(days=7)), 'type': 'Retention', 'ep': n, 'title': t, 'done': e.get('retention'),
+                   'what': '/yt-retention: Zuschauerbindung aus Studio exportieren und auswerten', 'mark': 'retention'})
+last = max(_d(e['publish']) for e in ST['episodes'].values())
+agenda.append({'date': _iso(last + _dt.timedelta(days=3)), 'type': 'Audit', 'ep': 0, 'title': 'Kanal', 'done': None,
+               'what': '/yt-audit nach 10 Uploads'})
+d0 = _d(min(e['publish'] for e in ST['episodes'].values()))
+for w in range(0, (last - d0).days // 7 + 2):
+    mon = d0 - _dt.timedelta(days=d0.weekday()) + _dt.timedelta(weeks=w)
+    agenda.append({'date': _iso(mon), 'type': 'Plan', 'ep': 0, 'title': 'Woche', 'done': None, 'what': '/yt-plan: Wochenplan prüfen'})
+agenda.sort(key=lambda a: (a['date'], ['Plan','Bau','Freigabe','Upload','Kommentare','Retention','Audit'].index(a['type'])))
+
 # Lautstaerke-Huellkurve des fertigen Videos
 raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', os.path.join(EP, 'out/ep01.mp4'), '-ac', '1', '-ar', '4000',
                       '-f', 's16le', '-'], capture_output=True).stdout
@@ -61,7 +101,7 @@ data = {
     ['Freigabe', 'wait', 'dein Ja fehlt'],
     ['Upload', 'todo', 'YouTube Studio, nach Freigabe'],
   ],
-  'video': {'file': 'ep01.mp4', 'poster': 'thumbnail.png', 'duration': round(dur, 2),
+  'video': {'file': 'files/1/ep01.mp4', 'poster': 'files/1/thumbnail.png', 'duration': round(dur, 2),
             'checks': [['Satz 1 endet', '%.2f s' % sentences[0]['end'], sentences[0]['end'] <= 2.0, '<= 2,0 s'],
                        ['Satz 2 beginnt', '%.2f s' % sentences[1]['start'], sentences[1]['start'] <= 2.6, '<= 2,6 s'],
                        ['Länge', '%.1f s' % dur, 55 <= dur <= 75, '55-75 s'],
@@ -104,7 +144,7 @@ data = {
     ['/yt-retention', 'later', '7 Tage nach Upload, Studio-Export'],
     ['/yt-audit', 'later', 'nach 10 Uploads'],
   ]},
-  'episodes': episodes, 'log': [l.split('\t', 1) for l in log],
+  'episodes': episodes, 'agenda': agenda, 'files': files, 'status': ST['episodes'], 'publish_time': ST['publish_time'], 'log': [l.split('\t', 1) for l in log],
 }
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data.json')
 json.dump(data, open(out, 'w'), ensure_ascii=False)

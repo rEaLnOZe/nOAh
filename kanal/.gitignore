@@ -1,4 +1,5 @@
 node_modules/
 .hyperframes/
 *.mp4
+!ep*/out/ep[0-9][0-9].mp4
 *.wav

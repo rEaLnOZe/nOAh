@@ -28,9 +28,13 @@ const RULES = [
 const TYPES = { '.html': 'text/html; charset=utf-8', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.mp4': 'video/mp4', '.srt': 'text/plain; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript' };
 let running = null;
 
+function epDir(n) { return fs.readdirSync(KANAL).find(d => new RegExp('^ep0*' + n + '(\\D|$)').test(d)); }
 function findFile(urlPath) {
   const rel = decodeURIComponent(urlPath.split('?')[0]).replace(/^\/+/, '') || 'index.html';
   if (rel.includes('..')) return null;
+  const fm = /^files\/(\d+)\/([\w.-]+)$/.exec(rel); // files/<Folge>/<Datei> aus kanal/epXX/out/
+  if (fm) { const d = epDir(fm[1]); const f = d && path.join(KANAL, d, 'out', fm[2]); return f && fs.existsSync(f) ? f : null; }
+  if (rel === 'status.json') return path.join(KANAL, 'status.json');
   const direct = path.join(ZENTRALE, rel);
   if (fs.existsSync(direct) && fs.statSync(direct).isFile()) return direct;
   // Video, Thumbnail usw. aus der aktuellen Folge (kanal/ep*/out/)
@@ -40,6 +44,10 @@ function findFile(urlPath) {
 }
 
 function serve(req, res) {
+  if (req.url.split('?')[0] === '/data.json') { // Daten mit aktuellem Status aus kanal/status.json
+    try { const d = JSON.parse(fs.readFileSync(path.join(ZENTRALE, 'data.json'), 'utf8')); d.status = JSON.parse(fs.readFileSync(path.join(KANAL, 'status.json'), 'utf8')).episodes;
+      res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }); return res.end(JSON.stringify(d)); } catch { }
+  }
   const f = findFile(req.url);
   if (!f) { res.writeHead(404); return res.end('nicht gefunden'); }
   const size = fs.statSync(f).size, type = TYPES[path.extname(f)] || 'application/octet-stream';
@@ -95,11 +103,36 @@ function ask(req, res) {
   });
 }
 
+function git(args) { return new Promise(r => { const g = spawn('git', args, { cwd: REPO, stdio: 'ignore', shell: process.platform === 'win32' }); g.on('close', c => r(c)); g.on('error', () => r(-1)); }); }
+let gitQueue = Promise.resolve();
+function syncUp(msg) { gitQueue = gitQueue.then(async () => { await git(['add', 'kanal/status.json']); await git(['commit', '-m', msg]); await git(['pull', '--rebase', '--autostash']); return git(['push']); }); return gitQueue; }
+function pull() { if (!running) gitQueue = gitQueue.then(() => git(['pull', '--ff-only'])); }
+
+function mark(req, res) {
+  if (req.headers['x-zentrale'] !== '1') { res.writeHead(403); return res.end(); }
+  let body = ''; req.on('data', c => body += c);
+  req.on('end', () => {
+    try {
+      const { ep, field } = JSON.parse(body);
+      if (!['built', 'approved', 'uploaded', 'comments', 'retention'].includes(field)) throw 0;
+      const file = path.join(KANAL, 'status.json'), st = JSON.parse(fs.readFileSync(file, 'utf8'));
+      const d = new Date(), date = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      if (!st.episodes[String(ep)]) throw 0;
+      st.episodes[String(ep)][field] = date;
+      fs.writeFileSync(file, JSON.stringify(st, null, 2) + '\n');
+      syncUp(`Zentrale: Folge ${ep} ${field} ${date}`);
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ date, episodes: st.episodes, git: 'Wird ins Repo übertragen, damit die automatische Aufgabe es sieht.' }));
+    } catch { res.writeHead(400); res.end(); }
+  });
+}
+
 http.createServer((req, res) => {
+  if (req.method === 'POST' && req.url === '/mark') return mark(req, res);
   if (req.method === 'POST' && req.url === '/ask') return ask(req, res);
   if (req.method === 'POST' && req.url === '/stop') { if (running) running.kill(); res.writeHead(204); return res.end(); }
   if (req.method === 'POST' && req.url === '/new') { fs.rmSync(SESSION_FILE, { force: true }); res.writeHead(204); return res.end(); }
   if (req.method === 'GET' && req.url === '/bridge') { res.writeHead(200, { 'Content-Type': 'application/json' }); return res.end(JSON.stringify({ ok: true, busy: !!running, session: fs.existsSync(SESSION_FILE) })); }
   if (req.method === 'GET' || req.method === 'HEAD') return serve(req, res);
   res.writeHead(405); res.end();
-}).listen(PORT, '127.0.0.1', () => console.log(`Tiny Print Zentrale: http://localhost:${PORT}  (Repo: ${REPO})  Beenden mit Strg+C`));
+}).listen(PORT, '127.0.0.1', () => { pull(); setInterval(pull, 15 * 60 * 1000); console.log(`Tiny Print Zentrale: http://localhost:${PORT}  (Repo: ${REPO})  Beenden mit Strg+C`); });

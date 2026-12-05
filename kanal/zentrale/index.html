@@ -91,6 +91,25 @@ pre{white-space:pre-wrap;background:#1D2130;color:#F3EDE2;border-radius:12px;pad
 .look.rec .fr{box-shadow:6px 6px 0 var(--gold)}
 .look p{margin:0;font-size:15px}.look button{margin-top:auto}.look .mo{color:var(--mute);font-size:14px}
 @media(max-width:900px){.looks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Übersicht */
+.ovhead{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.views{display:flex;gap:8px;flex-wrap:wrap}
+.due{display:grid;gap:8px;margin-bottom:14px}.due div{border:3px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--gold);color:#1D2130;font-weight:900}
+.due div.late{background:var(--red);color:#fff}
+.days{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x mandatory}
+.day{flex:none;scroll-snap-align:start;width:76px;min-height:84px;border:2px solid var(--line);border-radius:12px;background:var(--card);padding:6px 4px;text-align:center;cursor:pointer;box-shadow:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:700}
+.day b{font-family:'Archivo Black';font-weight:400;font-size:22px;line-height:1}.day small{font-size:13px;color:var(--mute)}
+.day[aria-pressed=true]{background:var(--ink);color:var(--bg)}.day[aria-pressed=true] small{color:var(--bg)}
+.day.today{box-shadow:4px 4px 0 var(--gold)}
+.dots{display:flex;gap:3px;min-height:9px}.dots i{width:8px;height:8px;border-radius:50%;background:var(--blue)}.dots i.o{background:var(--red)}.dots i.d{background:var(--green)}
+.agenda{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.agenda li{display:grid;grid-template-columns:7.5em 7.5em minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px 14px}
+.agenda li.done{opacity:.6}.agenda .dt{font-weight:900;white-space:nowrap;font-variant-numeric:tabular-nums}
+.agenda .ty{justify-self:start}.agenda .wh b{display:block}.agenda .wh span{color:var(--mute);font-size:15px}
+.agenda .act{display:flex;gap:6px;flex-wrap:wrap;justify-content:end}.agenda .act a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:3px solid var(--line);border-radius:12px;font-weight:900;color:inherit;text-decoration:none;background:var(--card)}
+.ty.Bau{background:var(--blue);color:#fff}.ty.Freigabe{background:var(--gold);color:#1D2130}.ty.Upload{background:var(--red);color:#fff}.ty.Kommentare,.ty.Retention{background:var(--surf)}.ty.Plan,.ty.Audit{background:transparent}
+.empty{color:var(--mute);padding:14px;border:2px dashed var(--line);border-radius:12px}
+@media(max-width:700px){.agenda li{grid-template-columns:minmax(0,1fr) auto}.agenda .wh{grid-column:1/-1}.agenda .act{grid-column:1/-1;justify-content:start}}
 /* Skills */
 .skl .part i{background:linear-gradient(90deg,var(--gold) 50%,transparent 50%)}.skl .na{opacity:.6}.skl .later i{border-style:dashed}
 /* Lokale Antwort */
@@ -131,6 +150,16 @@ td a{color:inherit;text-decoration-color:var(--blue);text-decoration-thickness:2
  </div>
 </div></header>
 
+<section class="band alt" id="overview"><div class="wrap">
+ <div class="ovhead"><h2>Übersicht</h2><div class="views" role="group" aria-label="Ansicht">
+  <button class="chip" data-v="day" aria-pressed="true">Tag</button><button class="chip" data-v="open" aria-pressed="false">Offen (7 Tage)</button><button class="chip" data-v="all" aria-pressed="false">Alle Termine</button></div></div>
+ <div class="due" id="due"></div>
+ <div class="days" id="days" aria-label="Tage"></div>
+ <div class="chips" id="types" role="group" aria-label="Art"></div>
+ <ul class="agenda" id="agenda"></ul>
+ <p class="note" id="markInfo" aria-live="polite"></p>
+</div></section>
+
 <section class="band" id="pipeline"><div class="wrap">
  <h2 id="skTitle">Skills</h2>
  <p class="sub">Jede Folge läuft durch alle Schritte des youtube-agent-skill (kanal/skill-pipeline.md), dort wo der Skill etwas zu tun hat.</p>
@@ -142,7 +171,7 @@ td a{color:inherit;text-decoration-color:var(--blue);text-decoration-thickness:2
  <p class="sub">Das fertige Short mit Schnitt-Timeline: jeder Block ist ein gesprochener Satz und damit ein Bild-Beat. Klick auf die Timeline oder einen Satz springt dorthin. Tasten: Leertaste spielt ab, Pfeil links/rechts wechselt den Satz.</p>
  <div class="studio">
   <div>
-   <div class="phone"><video id="vid" src="ep01.mp4" poster="thumbnail.png" controls playsinline preload="metadata"></video></div>
+   <div class="phone"><video id="vid" controls playsinline preload="metadata"></video></div>
    <div class="ctl">
     <button id="prev" aria-label="Vorheriger Satz">‹ Satz</button>
     <button id="play" class="pri">Abspielen</button>
@@ -204,7 +233,7 @@ td a{color:inherit;text-decoration-color:var(--blue);text-decoration-thickness:2
  <div class="up">
   <div id="fields"></div>
   <div>
-   <img class="thumb" src="thumbnail.png" alt="Thumbnail Episode 1: 19 YEARS?">
+   <img class="thumb" id="upThumb" alt="Thumbnail Episode 1: 19 YEARS?">
    <h3 style="margin:22px 0 10px">Einstellungen in YouTube Studio</h3>
    <table class="stack"><thead><tr><th>Feld</th><th>Eintrag</th></tr></thead><tbody id="settings"></tbody></table>
   </div>
@@ -214,7 +243,7 @@ td a{color:inherit;text-decoration-color:var(--blue);text-decoration-thickness:2
 <section class="band" id="plan"><div class="wrap">
  <h2>Serienplan</h2>
  <p class="sub">10 eigenständige Folgen, drei pro Woche (Mo/Mi/Fr). Zahlen in späteren Folgen sind Spuren, keine Fakten: Jede wird vor dem Skript per Websuche geprüft.</p>
- <div class="scroll"><table class="stack"><thead><tr><th>#</th><th>Titel</th><th>Mechanik</th><th>Wendung</th><th>Status</th></tr></thead><tbody id="eps"></tbody></table></div>
+ <div class="scroll"><table class="stack"><thead><tr><th>#</th><th>Titel</th><th>Mechanik</th><th>Veröffentlichung</th><th>Status</th><th>Dateien</th></tr></thead><tbody id="eps"></tbody></table></div>
 </div></section>
 
 <section class="band alt" id="quellen"><div class="wrap cols">
@@ -265,9 +294,10 @@ function render(){
  $('fields').innerHTML=[['Titel',U.title],['Beschreibung',U.description],['Tags',U.tags]].map(([k,val],i)=>`<div class="field"><div class="row"><h3>${k}</h3><button data-c="${i}">Kopieren</button></div><div class="val" id="f${i}">${esc(val)}</div></div>`).join('');
  $('fields').onclick=e=>{const b=e.target.closest('button[data-c]');if(b)copy($('f'+b.dataset.c).textContent,b)};
  $('settings').innerHTML=U.settings.map(([k,val])=>`<tr><td><b>${esc(k)}</b></td><td>${md(val.replace(/`/g,''))}</td></tr>`).join('');
- $('eps').innerHTML=D.episodes.map(e=>`<tr><td><b>${e.n}</b></td><td><b>${esc(e.title)}</b></td><td>${esc(e.mechanism)}</td><td>${esc(e.turn)}</td><td><span class="pill ${e.n===1?'wait':'todo'}">${e.n===1?'fertig, wartet':'geplant'}</span></td></tr>`).join('');
+ renderEps();
  $('src').innerHTML=D.sources.map(s=>`<tr><td>${esc(s.number)}</td><td>${md(s.value)}</td><td>${md(s.source)}</td></tr>`).join('');
- renderLooks();
+ renderLooks();renderOverview();
+ const V=D.files[D.skills.episode]||{};if(V.video&&v.getAttribute('src')!==V.video){v.src=V.video;v.poster=V.thumb||''}if(V.thumb)$('upThumb').src=V.thumb;
  $('skTitle').textContent='Skills für Folge '+D.skills.episode;
  $('skList').innerHTML=D.skills.rows.map(([n,st,t])=>`<li class="${esc(st)}"><b><i></i>${esc(n)}</b><span>${esc(t)}</span></li>`).join('');
  $('log').innerHTML=D.log.map(([d,m])=>`<li><b>${esc(d)}</b>${esc(m)}</li>`).join('');
@@ -284,6 +314,70 @@ function render(){
  build();
  const ro=new ResizeObserver(draw);ro.observe($('fig'));
  show(0);
+}
+// ---------- Übersicht, Status, Downloads ----------
+const TYPES=['Bau','Freigabe','Upload','Kommentare','Retention','Plan','Audit'];
+let view='day',selDay=null,typeOn=new Set(TYPES);
+const pad=n=>String(n).padStart(2,'0');
+const todayIso=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const fmt=iso=>{const [y,m,d]=iso.split('-').map(Number);const dt=new Date(y,m-1,d);return ['So','Mo','Di','Mi','Do','Fr','Sa'][dt.getDay()]+' '+pad(d)+'.'+pad(m)+'.'};
+const isDone=a=>a.mark&&D.status[a.ep]?!!D.status[a.ep][a.mark]:!!a.done;
+const doneDate=a=>a.mark&&D.status[a.ep]?D.status[a.ep][a.mark]:a.done;
+function stateOf(a){if(isDone(a))return 'done';const t=todayIso();return a.date<t?'late':a.date===t?'due':'future'}
+function renderOverview(){
+ const t=todayIso();if(!selDay)selDay=t;
+ const dates=[...new Set(D.agenda.map(a=>a.date))];if(!dates.includes(t))dates.push(t);dates.sort();
+ const first=dates[0]<t?dates[0]:t,last=dates[dates.length-1];const all=[];
+ for(let d=new Date(first+'T12:00:00');;d.setDate(d.getDate()+1)){const iso=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());all.push(iso);if(iso>=last)break}
+ $('days').innerHTML=all.map(iso=>{const its=D.agenda.filter(a=>a.date===iso&&typeOn.has(a.type));const [w,dm]=fmt(iso).split(' ');
+  return `<button class="day ${iso===t?'today':''}" data-d="${iso}" aria-pressed="${view==='day'&&iso===selDay}"><small>${w}${iso===t?' · heute':''}</small><b>${dm.slice(0,2)}</b><small>${dm.slice(3,5)}.</small><span class="dots">${its.slice(0,6).map(a=>`<i class="${stateOf(a)==='done'?'d':stateOf(a)==='late'?'o':''}"></i>`).join('')}</span></button>`}).join('');
+ $('types').innerHTML=TYPES.map(k=>`<button class="chip" data-t="${k}" aria-pressed="${typeOn.has(k)}">${k}</button>`).join('');
+ for(const b of document.querySelectorAll('.views .chip'))b.setAttribute('aria-pressed',b.dataset.v===view);
+ const late=D.agenda.filter(a=>!a.auto&&stateOf(a)==='late'),due=D.agenda.filter(a=>!a.auto&&stateOf(a)==='due');
+ $('due').innerHTML=[...late.map(a=>`<div class="late">Überfällig seit ${fmt(a.date)}: ${esc(a.type)} ${a.ep?'Folge '+a.ep:''}</div>`),...due.map(a=>`<div>Heute fällig: ${esc(a.type)} ${a.ep?'Folge '+a.ep:''} – ${esc(a.what)}</div>`)].join('');
+ let items=D.agenda.filter(a=>typeOn.has(a.type));
+ if(view==='day')items=items.filter(a=>a.date===selDay);else if(view==='open'){const lim=new Date();lim.setDate(lim.getDate()+7);const L=lim.getFullYear()+'-'+pad(lim.getMonth()+1)+'-'+pad(lim.getDate());items=items.filter(a=>!isDone(a)&&a.date<=L)}
+ const st={done:'erledigt',late:'überfällig',due:'heute fällig',future:'geplant'};
+ $('agenda').innerHTML=items.length?items.map((a,i)=>{const s=stateOf(a),f=D.files[a.ep]||{},idx=D.agenda.indexOf(a);
+  const act=[];
+  if(a.mark&&!isDone(a)&&!a.auto&&(!['Kommentare','Retention'].includes(a.type)||(D.status[a.ep]||{}).uploaded))act.push(`<button class="pri" data-mark="${idx}">${a.type==='Upload'?'Hochgeladen':a.type==='Freigabe'?'Freigeben':'Erledigt'}</button>`);
+  if((a.type==='Upload'||a.type==='Freigabe')&&f.video)act.push(dl(f.video,'tinyprint-ep'+pad(a.ep)+'.mp4','Video'));
+  if(a.type==='Upload'&&f.thumb)act.push(dl(f.thumb,'tinyprint-ep'+pad(a.ep)+'-thumbnail.png','Thumbnail'));
+  if(a.type==='Upload')act.push(`<button data-go="upload">Felder</button>`);
+  return `<li class="${s==='done'?'done':''}"><span class="dt">${fmt(a.date)}</span><span class="pill ty ${esc(a.type)}">${esc(a.type)}</span>
+   <span class="wh"><b>${a.ep?'Folge '+a.ep+': ':''}${esc(a.title)}</b><span>${esc(a.what)} · ${s==='done'?'erledigt '+esc(doneDate(a)||''):st[s]}${a.auto&&s!=='done'?' (läuft automatisch)':''}</span></span>
+   <span class="act">${act.join('')}</span></li>`}).join(''):`<li class="empty">${view==='day'?'An diesem Tag steht nichts an.':'Nichts offen.'}</li>`;
+}
+function dl(url,name,label){return `<a href="${esc(url)}" download="${esc(name)}" data-dl="${esc(url)}" data-name="${esc(name)}">${label} ↓</a>`}
+function renderEps(){
+ $('eps').innerHTML=D.episodes.map(e=>{const s=D.status[e.n]||{},f=D.files[e.n]||{};
+  const label=s.uploaded?['done','hochgeladen '+s.uploaded]:s.approved?['wait','freigegeben']:s.built?['wait','gebaut, wartet']:['todo','geplant'];
+  return `<tr><td><b>${e.n}</b></td><td><b>${esc(e.title)}</b></td><td>${esc(e.mechanism)}</td><td>${s.publish?fmt(s.publish):''}</td><td><span class="pill ${label[0]}">${esc(label[1])}</span></td><td>${f.video?dl(f.video,'tinyprint-ep'+pad(e.n)+'.mp4','Video'):''} ${f.thumb?dl(f.thumb,'tinyprint-ep'+pad(e.n)+'-thumbnail.png','Bild'):''}</td></tr>`}).join('');
+}
+document.addEventListener('click',async e=>{
+ const day=e.target.closest('.day');if(day){selDay=day.dataset.d;view='day';renderOverview();return}
+ const vb=e.target.closest('.views .chip');if(vb){view=vb.dataset.v;renderOverview();return}
+ const tb=e.target.closest('#types .chip');if(tb){const k=tb.dataset.t;typeOn.has(k)?typeOn.delete(k):typeOn.add(k);if(!typeOn.size)TYPES.forEach(x=>typeOn.add(x));renderOverview();return}
+ const go=e.target.closest('[data-go]');if(go){$(go.dataset.go).scrollIntoView({behavior:'smooth'});return}
+ const mk=e.target.closest('[data-mark]');if(mk){markItem(D.agenda[+mk.dataset.mark],mk);return}
+ const a=e.target.closest('a[data-dl]');if(a&&!LOCAL){e.preventDefault();saveOnline(a.dataset.dl,a.dataset.name,a)}
+});
+let DLS=null;(async()=>{try{DLS=window.claude&&window.claude.use?await window.claude.use('downloads'):null}catch(e){DLS=null}})();
+async function saveOnline(url,name,a){
+ if(!DLS){$('markInfo').textContent='Download ist hier nicht verfügbar. In der lokalen Zentrale oder per Rechtsklick auf das Video speichern.';return}
+ const o=a.textContent;a.textContent='lädt …';
+ try{const blob=await (await fetch(url)).blob();await DLS.save({filename:name,data:blob});a.textContent='gespeichert'}
+ catch(err){a.textContent=o;$('markInfo').textContent=err&&err.code==='declined'?'Download abgebrochen.':'Download nicht möglich ('+((err&&err.code)||'Fehler')+').'}
+ setTimeout(()=>a.textContent=o,2500);
+}
+async function markItem(a,btn){
+ const label=a.type+' Folge '+a.ep;btn.disabled=true;
+ if(LOCAL){try{const r=await fetch('/mark',{method:'POST',headers:{'Content-Type':'application/json','X-Zentrale':'1'},body:JSON.stringify({ep:a.ep,field:a.mark})});
+   if(!r.ok)throw 0;const j=await r.json();D.status=j.episodes;$('markInfo').textContent=label+' markiert ('+j.date+'). '+(j.git||'');renderOverview();renderEps()}
+  catch(e){btn.disabled=false;$('markInfo').textContent='Markieren fehlgeschlagen: läuft die Brücke?'}return}
+ if(CM){try{const anchor=await CM.anchorFor(btn);await CM.sendToClaude({anchor,text:`Bitte in kanal/status.json bei Folge ${a.ep} "${a.mark}" auf heute (${todayIso()}) setzen: ${label} ist erledigt.`});$('markInfo').textContent=label+' an Claude gemeldet, die Seite wird danach aktualisiert.'}
+  catch(e){btn.disabled=false;$('markInfo').textContent='Nicht gemeldet ('+((e&&e.code)||'Fehler')+').'}return}
+ btn.disabled=false;$('markInfo').textContent='Markieren geht in der lokalen Zentrale (Brücke) oder online auf claude.ai.';
 }
 function renderLooks(){
  const L=D.looks;$('lookSub').textContent=L.intro;
