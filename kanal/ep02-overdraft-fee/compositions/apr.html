@@ -24,7 +24,7 @@
   <div id="root" data-composition-id="apr" data-width="1080" data-height="1920">
 
 <div id="ap-stage" class="abs full">
-  <div id="ap-r" class="abs shadow" style="left:204px; top:300px; width:600px; height:330px; "><div class="abs pbg" style="left:0; top:0; width:600px; height:330px; clip-path:polygon(0px 0px, 600px 0px, 600px 308px, 576.9px 330px, 553.8px 308px, 530.8px 330px, 507.7px 308px, 484.6px 330px, 461.5px 308px, 438.5px 330px, 415.4px 308px, 392.3px 330px, 369.2px 308px, 346.2px 330px, 323.1px 308px, 300.0px 330px, 276.9px 308px, 253.8px 330px, 230.8px 308px, 207.7px 330px, 184.6px 308px, 161.5px 330px, 138.5px 308px, 115.4px 330px, 92.3px 308px, 69.2px 330px, 46.2px 308px, 23.1px 330px, 0.0px 308px);"></div><div id="ap-hd" class="abs rc" style="left:0; top:22px; width:600px; text-align:center; letter-spacing:6px;">AS A LOAN</div><div class="abs dash" style="left:30px; top:88px; width:540px;"></div><div id="ap-1" class="abs rc row" style="left:30px; top:110px; width:540px; "><span>BORROWED</span><span class="tab">$24</span></div><div id="ap-2" class="abs rc row" style="left:30px; top:172px; width:540px; "><span>FOR</span><span class="tab">3 DAYS</span></div><div id="ap-3" class="abs rc row" style="left:30px; top:234px; width:540px; color:#D7261E;"><span>FEE</span><span class="tab">$34</span></div></div>
+  <div id="ap-r" class="abs shadow" style="left:204px; top:300px; width:600px; height:330px; "><div class="abs pbg" style="left:0; top:0; width:600px; height:330px; clip-path:polygon(0px 0px, 600px 0px, 600px 308px, 576.9px 330px, 553.8px 308px, 530.8px 330px, 507.7px 308px, 484.6px 330px, 461.5px 308px, 438.5px 330px, 415.4px 308px, 392.3px 330px, 369.2px 308px, 346.2px 330px, 323.1px 308px, 300.0px 330px, 276.9px 308px, 253.8px 330px, 230.8px 308px, 207.7px 330px, 184.6px 308px, 161.5px 330px, 138.5px 308px, 115.4px 330px, 92.3px 308px, 69.2px 330px, 46.2px 308px, 23.1px 330px, 0.0px 308px);"></div><div id="ap-hd" class="abs rc" style="left:0; top:22px; width:600px; text-align:center; letter-spacing:6px;">AS A LOAN</div><div class="abs dash" style="left:30px; top:88px; width:540px;"></div><div id="ap-1" class="abs rc row" style="left:30px; top:110px; width:540px; "><span>BORROWED</span><span class="tab">$24</span></div><div id="ap-2" class="abs rc row" style="left:30px; top:172px; width:540px; "><span>FOR</span><span class="tab">3 DAYS</span></div><div id="ap-3" class="abs rc row" style="left:30px; top:234px; width:540px; color:#D7261E;"><span>MEDIAN FEE</span><span class="tab">$34</span></div></div>
   <div id="ap-v" class="abs hl red ctr tab" style="top:680px; font-size:200px;">0%</div>
   <div id="ap-l" class="abs rc ctr" style="top:910px;">A YEAR (CFPB, 2014)</div>
   <svg class="abs" style="left:0px; top:0px; overflow:visible" width="1080" height="1920" viewBox="0 0 1080 1920"><path id="ap-ul" d="M174 900 Q504 918 834 894" fill="none" stroke="#D7261E" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1.1"/></svg>
@@ -63,15 +63,16 @@ const cash = v => (v < -0.004 ? '-' : '') + '$' + Math.abs(v).toFixed(2);
     hide(tl, ['#ap-v', '#ap-l']);
     print(tl, '#ap-1', 0.15, 15, 0.015);
     print(tl, '#ap-2', 0.45, 10, 0.015);
-    print(tl, '#ap-3', 0.350, 7, 0.02);
-    show(tl, '#ap-v', 0.650);
-    count(tl, '#ap-v', 0, 17000, 0.650, 2.403, v => (Math.round(v / 100) * 100).toLocaleString('en-US') + '%', 'power2.in');
-    bump(tl, '#ap-v', 3.053, 1.12);
-    shake(tl, '#ap-v', 3.153, 8);
-    show(tl, '#ap-l', 1.251); print(tl, '#ap-l', 1.251, 19, 0.02);
-    draw(tl, '#ap-ul', 3.253, 0.3);
-    tl.fromTo('#ap-stage', {scale:1}, {scale:1.04, duration:3.603, ease:'sine.inOut', immediateRender:false, transformOrigin:'504px 760px'}, 0.3);
-    feedOut(tl, '#ap-stage', 3.683);
+    print(tl, '#ap-3', 0.369, 14, 0.02);
+    const a0 = 0.943, a1 = 2.693;
+    show(tl, '#ap-v', a0);
+    count(tl, '#ap-v', 0, 17000, a0, a1 - a0, v => (Math.round(v / 100) * 100).toLocaleString('en-US') + '%', 'power2.in');
+    bump(tl, '#ap-v', a1, 1.12);
+    shake(tl, '#ap-v', a1 + 0.1, 8);
+    show(tl, '#ap-l', 1.320); print(tl, '#ap-l', 1.320, 19, 0.02);
+    draw(tl, '#ap-ul', 3.803, 0.3);
+    tl.fromTo('#ap-stage', {scale:1}, {scale:1.04, duration:4.378, ease:'sine.inOut', immediateRender:false, transformOrigin:'504px 760px'}, 0.3);
+    feedOut(tl, '#ap-stage', 4.458);
 
     window.__timelines["apr"] = tl;
   })();

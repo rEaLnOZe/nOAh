@@ -65,11 +65,11 @@ const cash = v => (v < -0.004 ? '-' : '') + '$' + Math.abs(v).toFixed(2);
     feedIn(tl, '#dy-stage');
     hide(tl, ['#dy-cnt', '#dy-lab', '#dy-ex', '#dy-i1', '#dy-f1', '#dy-i2', '#dy-f2', '#dy-f0']);
     print(tl, '#dy-i0', 0.15, 14, 0.02);
-    show(tl, '#dy-f0', 0.640);
-    print(tl, '#dy-f0', 0.640, 20, 0.018);
-    show(tl, ['#dy-lab', '#dy-cnt'], 1.016);
-    print(tl, '#dy-lab', 1.016, 10, 0.02);
-    bump(tl, '#dy-cnt', 1.016, 1.15);
+    show(tl, '#dy-f0', 0.639);
+    print(tl, '#dy-f0', 0.639, 20, 0.018);
+    show(tl, ['#dy-lab', '#dy-cnt'], 1.015);
+    print(tl, '#dy-lab', 1.015, 10, 0.02);
+    bump(tl, '#dy-cnt', 1.015, 1.15);
     // S10 lunch, S11 bus: each swipe is its own item, each item its own fee
     show(tl, '#dy-i1', 1.504); print(tl, '#dy-i1', 1.504, 13, 0.02);
     show(tl, '#dy-f1', 2.307); print(tl, '#dy-f1', 2.307, 20, 0.015);
@@ -80,12 +80,12 @@ const cash = v => (v < -0.004 ? '-' : '') + '$' + Math.abs(v).toFixed(2);
     count(tl, '#dy-cnt', 70, 105, 3.749, 0.3, v => '$' + Math.round(v), 'power1.out');
     shake(tl, '#dy-r', 4.049, 7);
     // S12: three swipes, one day: $105
-    slam(tl, '#dy-st', 4.389, 8, '#dy-r');
-    show(tl, '#dy-ex', 5.233); print(tl, '#dy-ex', 5.233, 21, 0.02);
+    slam(tl, '#dy-st', 4.388, 8, '#dy-r');
+    show(tl, '#dy-ex', 5.232); print(tl, '#dy-ex', 5.232, 21, 0.02);
     tl.fromTo('#dy-cam', {scale:1}, {scale:1.05, duration:0.6, ease:'power3.out', immediateRender:false, transformOrigin:'504px 900px'}, 5.762);
     bump(tl, '#dy-cnt', 5.921, 1.18);
     bump(tl, '#dy-cnt', 6.662, 1.12);
-    feedOut(tl, '#dy-stage', 7.637);
+    feedOut(tl, '#dy-stage', 7.636);
 
     window.__timelines["day"] = tl;
   })();

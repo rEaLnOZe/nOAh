@@ -23,57 +23,57 @@ You tap your card for a six-dollar coffee.
 The bank pays it anyway, and you're four dollars below zero.
 
 7
-00:00:17,418 --> 00:00:20,344
-At big banks, that fee is about thirty-five dollars.
+00:00:17,418 --> 00:00:20,453
+At many big banks, that's about thirty-five dollars.
 
 8
-00:00:20,744 --> 00:00:23,907
-Not a percentage. Four short or four hundred: same fee.
+00:00:20,853 --> 00:00:23,947
+At those banks: four short or four hundred, same fee.
 
 9
-00:00:24,307 --> 00:00:25,511
+00:00:24,347 --> 00:00:25,551
 But it doesn't stop at one.
 
 10
-00:00:25,911 --> 00:00:27,317
+00:00:25,951 --> 00:00:27,356
 Lunch: another thirty-five.
 
 11
-00:00:27,557 --> 00:00:28,506
+00:00:27,596 --> 00:00:28,545
 The bus: another.
 
 12
-00:00:28,746 --> 00:00:31,764
+00:00:28,785 --> 00:00:31,803
 Three swipes, one day: a hundred and five dollars.
 
 13
-00:00:32,164 --> 00:00:36,371
-Some banks even posted your biggest purchase first, so more would bounce.
+00:00:32,203 --> 00:00:35,984
+Some banks posted your biggest purchase first, so more got fees.
 
 14
-00:00:36,771 --> 00:00:40,383
+00:00:36,384 --> 00:00:39,996
 Bank of America paid four hundred and ten million to settle over it.
 
 15
-00:00:40,783 --> 00:00:44,286
-As a loan, regulators put that at seventeen thousand percent.
+00:00:40,396 --> 00:00:44,674
+As a loan, regulators put a typical fee at seventeen thousand percent.
 
 16
-00:00:44,686 --> 00:00:48,323
+00:00:45,074 --> 00:00:48,711
 A five-dollar cap? Congress cancelled it in twenty twenty-five.
 
 17
-00:00:48,723 --> 00:00:53,887
+00:00:49,111 --> 00:00:54,275
 But by law, a one-time debit purchase can't cost you that fee unless you opted in.
 
 18
-00:00:54,287 --> 00:00:57,113
-Opt out, and the coffee is just declined. No fee.
+00:00:54,675 --> 00:00:58,139
+Opt out, and the coffee is usually just declined. No fee.
 
 19
-00:00:57,513 --> 00:00:59,392
-The fee never asks how short you are.
+00:00:58,539 --> 00:01:01,395
+At many banks, the fee never asks how short you are.
 
 20
-00:00:59,792 --> 00:01:01,796
+00:01:01,795 --> 00:01:03,799
 It only counts how many times you swipe.

@@ -20,7 +20,7 @@ os.makedirs(P + "/compositions", exist_ok=True)
 
 INK = "#151515"; PAPER = "#ECE9E2"; WHITE = "#FFFFFF"; RED = "#D7261E"
 GOLD = INK; GREEN = INK          # kept for kanal/tools/thumbnail.py compatibility: no other accent than red
-TOTAL = 62.2
+TOTAL = 64.2
 CX = 504                          # graphics axis (centre of the 120..888 safe column)
 RF = 48                           # receipt text size (never below 48 px)
 CW = 28.8                         # Courier Prime advance at 48 px (0.6 em)
@@ -264,6 +264,12 @@ def card(prefix, width, mouth="frown"):
     """Compatibility hook for kanal/tools/thumbnail.py."""
     return thumb_hero()
 
+def ex_stamp(sid, cx, cy, rot=8):
+    """Black "EXAMPLE" stamp, static (rotation in CSS), >= 48 px."""
+    return (f'<div class="abs" data-layout-allow-overlap data-layout-allow-occlusion style="left:0; top:0; width:0; height:0;">'
+            f'<div class="abs" style="left:{cx}px; top:{cy}px; transform:rotate({rot}deg);">'
+            f'<div class="abs" style="left:0; top:0; transform:translate(-50%,-50%);">{stamp(sid, "EXAMPLE", 0, 0, 48, INK)}</div></div></div>')
+
 # scene table: (id, start, overlap into next scene)
 scene_starts = [("hook", 0.0, 0.4), ("account", S[4]["start"], 0.4), ("flat", S[8]["start"], 0.4),
                 ("day", S[9]["start"], 0.4), ("order", S[13]["start"], 0.4), ("court", S[14]["start"], 0.4),
@@ -288,8 +294,8 @@ TITLE_FS = 132
 TITLE_TOP = 292
 TITLE_HTML = 'WHY WAS YOUR<br>COFFEE <span class="red">$41?</span>'
 assert tw("WHY WAS YOUR", "anton", TITLE_FS) <= 768, tw("WHY WAS YOUR", "anton", TITLE_FS)
-HW = 560; HX = CX - HW // 2; HY = 640; HH = 410
-STAMP0 = dict(text="$35 FEE", cx=700, cy=1078, fs=76, rot=-8)
+HW = 560; HX = CX - HW // 2; HY = 610; HH = 410
+STAMP0 = dict(text="$35 FEE", cx=700, cy=1035, fs=68, rot=-8)
 assert STAMP0["cx"] + stamp_w(STAMP0["text"], STAMP0["fs"]) / 2 < 888
 
 def hero_inner(pre, ext=""):
@@ -297,7 +303,7 @@ def hero_inner(pre, ext=""):
     return (ctext(f"{pre}-hd", 18, "CHECKING", HW, "letter-spacing:4px;")
             + face_svg(f"{pre}-f", HW, 100, "shock", r=10, dx=44, my=124, mw=78)
             + row(f"{pre}-bal", 166, "BALANCE", '<span class="hv red">-$4.00</span>', HW)
-            + m + ext)
+            + m + ex_stamp(f"{pre}-ex", HW - 24, 24) + ext)
 
 # ================================================================ 1 hook (S1-S3)
 c = "hook"
@@ -380,7 +386,7 @@ files[c] = scene(c, "", f"""
            + face_svg("ac-f", AW, 132, "smile", r=11, dx=46, my=156, mw=80)
            + f'<div id="ac-bl" class="abs rc" style="left:40px; top:214px;">BALANCE</div>'
            + f'<div id="ac-bv" class="abs hl tab" style="left:36px; top:270px; font-size:140px; transform-origin:0 50%;">$2.00</div>'
-           + am)}
+           + am + ex_stamp("ac-ex", AW - 70, 44))}
   </div>
   <div id="ac-cof" class="abs full">
     {paper("ac-cr", CRX, CRY, CRW, CRH,
@@ -425,23 +431,24 @@ files[c] = scene(c, "", f"""
     bump(tl, '#ac-bv', d1, 1.1);
     shake(tl, '#ac-s', d1, 9);
     // S7: coffee and card drop away, the fee receipt prints: about $35 at big banks
-    const f0 = {L(c, W(7,0)) - 0.15:.3f};
-    tl.to(['#ac-cof', '#ac-card', '#ac-pw'], {{y:700, duration:0.3, ease:'power3.in'}}, f0);
-    tl.set(['#ac-cof', '#ac-card', '#ac-pw'], {{autoAlpha:0}}, f0 + 0.31);
-    show(tl, '#ac-fee', f0 + 0.2);
-    tl.fromTo('#ac-fr', {{y:300}}, {{y:0, duration:0.4, ease:'steps(8)', immediateRender:false}}, f0 + 0.2);
+    // coffee + card fade out in place (cleared before 17.3 s), fee receipt fades in in place: nothing crosses the caption band
+    const f0 = {L(c, W(7,0)) - 0.42:.3f};
+    tl.to(['#ac-cof', '#ac-card', '#ac-pw'], {{opacity:0, scale:0.94, duration:0.2, ease:'power2.in'}}, f0);
+    tl.set(['#ac-cof', '#ac-card', '#ac-pw'], {{autoAlpha:0}}, f0 + 0.21);
+    show(tl, '#ac-fee', f0 + 0.22);
+    tl.fromTo('#ac-fr', {{opacity:0, y:-30}}, {{opacity:1, y:0, duration:0.25, ease:'power3.out', immediateRender:false}}, f0 + 0.22);
     print(tl, '#ac-frl', f0 + 0.3, 13, 0.02);
-    count(tl, '#ac-frv', 0, 35, {L(c, W(7,6)):.3f}, {L(c, W(7,8)) - L(c, W(7,6)) + 0.1:.3f}, v => '$' + v.toFixed(2), 'power2.out');
-    draw(tl, '#ac-ell', {L(c, W(7,8)) + 0.1:.3f}, 0.35);
-    bump(tl, '#ac-frv', {L(c, W(7,8)) + 0.15:.3f}, 1.1);
-    mouth(tl, 'ac-f', 'shock', 'frown', {L(c, W(7,7)):.3f});
+    count(tl, '#ac-frv', 0, 35, {L(c, W(7,6)) - 0.8:.3f}, 0.9, v => '$' + v.toFixed(2), 'power2.out');
+    draw(tl, '#ac-ell', {L(c, W(7,6)) + 0.15:.3f}, 0.35);
+    bump(tl, '#ac-frv', {L(c, W(7,6)) + 0.12:.3f}, 1.1);
+    mouth(tl, 'ac-f', 'shock', 'frown', {L(c, W(7,6)):.3f});
     feedOut(tl, '#ac-stage', {SC[c]['exit'] - 0.22:.3f});
 """)
 
 # ================================================================ 3 flat (S8): $4 short and $400 short pay the same fee
 c = "flat"
 PCT_FS = 104
-assert tw("% OF OVERDRAFT", "anton", PCT_FS) <= 760
+assert tw("AT THOSE BANKS", "anton", PCT_FS) <= 760
 FW_ = 330; F1X = 140; F2X = 888 - FW_; FY = 470; FH = 430
 def flat_paper(pid, x, val):
     return paper(pid, x, FY, FW_, FH,
@@ -452,18 +459,18 @@ def flat_paper(pid, x, val):
                  + f'<div id="{pid}-fv" class="abs hl red tab" style="left:0; top:304px; width:{FW_}px; text-align:center; font-size:100px;">$35</div>')
 files[c] = scene(c, "", f"""
 <div id="fl-stage" class="abs full">
-  <div id="fl-pct" class="abs hl ctr" style="top:318px; font-size:{PCT_FS}px;">% OF OVERDRAFT</div>
-  {pen_svg(pen("fl-strike", f"M{CX - 380} 390 Q{CX} 410 {CX + 380} 364", 12))}
+  <div id="fl-pct" class="abs hl ctr" style="top:318px; font-size:{PCT_FS}px;">AT THOSE BANKS</div>
+  <div id="fl-zero" class="abs rc ctr" style="top:1068px;">SOME BANKS CHARGE $0</div>
   {flat_paper("fl-a", F1X, "$4")}
   {flat_paper("fl-b", F2X, "$400")}
   <div id="fl-eq" class="abs hl red" style="left:{CX - 40}px; top:{FY + 290}px; width:80px; text-align:center; font-size:120px;">=</div>
-  {stamp("fl-st", "FLAT FEE PER ITEM", CX, 1010, 72)}
+  {stamp("fl-st", "FLAT FEE PER ITEM", CX, 958, 72)}
 </div>
 """, f"""
     feedIn(tl, '#fl-stage');
-    hide(tl, ['#fl-a', '#fl-b', '#fl-eq', '#fl-a-fv', '#fl-b-fv', '#fl-a-fl', '#fl-b-fl']);
+    hide(tl, ['#fl-zero', '#fl-a', '#fl-b', '#fl-eq', '#fl-a-fv', '#fl-b-fv', '#fl-a-fl', '#fl-b-fl']);
     print(tl, '#fl-pct', 0.1, 14, 0.02);
-    draw(tl, '#fl-strike', {L(c, W(8,2)):.3f}, 0.25);
+    show(tl, '#fl-zero', {L(c, W(8,2)):.3f}); print(tl, '#fl-zero', {L(c, W(8,2)):.3f}, 20, 0.02);
     show(tl, '#fl-a', {L(c, W(8,3)) - 0.1:.3f});
     tl.fromTo('#fl-a', {{y:500}}, {{y:0, duration:0.3, ease:'power3.out', immediateRender:false}}, {L(c, W(8,3)) - 0.1:.3f});
     show(tl, '#fl-b', {L(c, W(8,6)) - 0.1:.3f});
@@ -538,7 +545,7 @@ files[c] = scene(c, "", f"""
   <div id="or-pl" class="abs rc ctr" style="top:300px;">POSTED</div>
   <div id="or-m1" class="abs hl ctr" style="top:352px; font-size:112px;">BY TIME</div>
   <div id="or-m2" class="abs hl red ctr" style="top:352px; font-size:112px;">BIGGEST FIRST</div>
-  {paper("or-r", OX, OY, OW, OH, ctext("or-hd", 22, "START $83", OW) + dash(88, OW) + o_rows)}
+  {paper("or-r", OX, OY, OW, OH, ctext("or-hd", 22, "START $83", OW) + dash(88, OW) + o_rows + ex_stamp("or-ex", OW - 70, OH + 12))}
   {stick}
 </div>
 """, f"""
@@ -557,7 +564,7 @@ files[c] = scene(c, "", f"""
     tl.to(['#or-s0', '#or-s1', '#or-s2'], {{y:{RH_}, duration:0.01}}, r0);
     shake(tl, '#or-r', r0 + 0.45, 7);
     // "so more would bounce": every small item after the bill gets its own fee
-    [{L(c, W(13,8)):.3f}, {L(c, W(13,10)):.3f}, {L(c, W(13,11)):.3f}].forEach((t, k) => {{
+    [{L(c, W(13,8)):.3f}, {L(c, W(13,9)):.3f}, {L(c, W(13,10)):.3f}].forEach((t, k) => {{
       tl.fromTo('#or-s' + k, {{opacity:0, scale:1.4}}, {{opacity:1, scale:1, duration:0.16, ease:'power4.in', immediateRender:false}}, t);
       tl.to('#or-i' + k, {{color:'{RED}', duration:0.05}}, t);
     }});
@@ -607,7 +614,7 @@ files[c] = scene(c, "", f"""
          + dash(88, PW_)
          + row("ap-1", 110, "BORROWED", "$24", PW_)
          + row("ap-2", 172, "FOR", "3 DAYS", PW_)
-         + row("ap-3", 234, "FEE", "$34", PW_, style=f"color:{RED};"))}
+         + row("ap-3", 234, "MEDIAN FEE", "$34", PW_, style=f"color:{RED};"))}
   <div id="ap-v" class="abs hl red ctr tab" style="top:680px; font-size:{APR_FS}px;">0%</div>
   <div id="ap-l" class="abs rc ctr" style="top:910px;">A YEAR (CFPB, 2014)</div>
   {pen_svg(pen("ap-ul", f"M{CX - 330} 900 Q{CX} 918 {CX + 330} 894", 10))}
@@ -617,13 +624,14 @@ files[c] = scene(c, "", f"""
     hide(tl, ['#ap-v', '#ap-l']);
     print(tl, '#ap-1', 0.15, 15, 0.015);
     print(tl, '#ap-2', 0.45, 10, 0.015);
-    print(tl, '#ap-3', {L(c, W(15,2)):.3f}, 7, 0.02);
-    show(tl, '#ap-v', {L(c, W(15,3)):.3f});
-    count(tl, '#ap-v', 0, 17000, {L(c, W(15,3)):.3f}, {L(c, W(15,9)) - L(c, W(15,3)):.3f}, v => (Math.round(v / 100) * 100).toLocaleString('en-US') + '%', 'power2.in');
-    bump(tl, '#ap-v', {L(c, W(15,9)):.3f}, 1.12);
-    shake(tl, '#ap-v', {L(c, W(15,9)) + 0.1:.3f}, 8);
+    print(tl, '#ap-3', {L(c, W(15,2)):.3f}, 14, 0.02);
+    const a0 = {max(0.3, L(c, W(15,6)) - 0.8):.3f}, a1 = {L(c, W(15,9)):.3f};
+    show(tl, '#ap-v', a0);
+    count(tl, '#ap-v', 0, 17000, a0, a1 - a0, v => (Math.round(v / 100) * 100).toLocaleString('en-US') + '%', 'power2.in');
+    bump(tl, '#ap-v', a1, 1.12);
+    shake(tl, '#ap-v', a1 + 0.1, 8);
     show(tl, '#ap-l', {L(c, W(15,4)):.3f}); print(tl, '#ap-l', {L(c, W(15,4)):.3f}, 19, 0.02);
-    draw(tl, '#ap-ul', {L(c, W(15,9)) + 0.2:.3f}, 0.3);
+    draw(tl, '#ap-ul', {L(c, W(15,11)):.3f}, 0.3);
     tl.fromTo('#ap-stage', {{scale:1}}, {{scale:1.04, duration:{SC[c]['exit'] - 0.3:.3f}, ease:'sine.inOut', immediateRender:false, transformOrigin:'504px 760px'}}, 0.3);
     feedOut(tl, '#ap-stage', {SC[c]['exit'] - 0.22:.3f});
 """)
@@ -640,8 +648,8 @@ files[c] = scene(c, "", f"""
          + f'<div id="cp-t" class="abs hl" style="left:0; top:120px; width:{KW}px; text-align:center; font-size:130px;">FEE CAP</div>'
          + f'<div id="cp-v" class="abs hl tab" style="left:0; top:270px; width:{KW}px; text-align:center; font-size:180px;">$5</div>'
          + pen_svg(pen("cp-x1", f"M40 120 L{KW - 40} {KH - 50}", 14) + pen("cp-x2", f"M{KW - 40} 120 L40 {KH - 50}", 14), 0, 0, KW, KH))}
-  {stamp("cp-st", "CANCELLED 2025", CX, 900, 84)}
-  <div id="cp-by" class="abs rc ctr" style="top:990px;">BY CONGRESS</div>
+  {stamp("cp-st", "CANCELLED 2025", CX, 890, 84)}
+  <div id="cp-by" class="abs rc ctr" style="top:1026px;">BY CONGRESS</div>
 </div>
 """, f"""
     feedIn(tl, '#cp-stage');
@@ -711,9 +719,9 @@ files[c] = scene(c, "", f"""
     tl.fromTo('#wo-q', {{y:-400}}, {{y:0, duration:0.35, ease:'power3.out', immediateRender:false}}, {L(c, W(18,3)):.3f});
     print(tl, '#wo-q1', {L(c, W(18,3)) + 0.1:.3f}, 15, 0.015);
     print(tl, '#wo-q2', {L(c, W(18,4)) + 0.1:.3f}, 18, 0.015);
-    slam(tl, '#wo-dst', {L(c, W(18,7)):.3f}, -7, '#wo-q');
-    bump(tl, '#wo-q2', {L(c, W(18,8)):.3f}, 1.1);
-    tl.fromTo('#wo-stage', {{scale:1}}, {{scale:1.04, duration:0.5, ease:'power3.out', immediateRender:false, transformOrigin:'504px 500px'}}, {L(c, W(18,8)):.3f});
+    slam(tl, '#wo-dst', {L(c, W(18,8)):.3f}, -7, '#wo-q');
+    bump(tl, '#wo-q2', {L(c, W(18,9)):.3f}, 1.1);
+    tl.fromTo('#wo-stage', {{scale:1}}, {{scale:1.04, duration:0.5, ease:'power3.out', immediateRender:false, transformOrigin:'504px 500px'}}, {L(c, W(18,9)):.3f});
     feedOut(tl, '#wo-stage', {SC[c]['exit'] - 0.22:.3f});
 """)
 
@@ -738,7 +746,7 @@ files[c] = scene(c, f"""
   <div id="e-float" class="abs full">
     {paper("e-rc", HX, HY, HW, HH, hero_inner("e"))}
   </div>
-  {stamp("e-fe", "PER SWIPE", STAMP0['cx'] - 30, STAMP0['cy'], 76)}
+  {stamp("e-fe", "PER SWIPE", STAMP0['cx'] - 40, STAMP0['cy'], 68)}
   {stamp("e-st0", STAMP0["text"], STAMP0["cx"], STAMP0["cy"], STAMP0["fs"])}
 </div>
 """, f"""
@@ -746,8 +754,8 @@ files[c] = scene(c, f"""
     tl.set('#e-st0', {{rotation:{STAMP0['rot']}}}, 0);
     feedIn(tl, '#e-float');
     tl.fromTo('#e-t1', {{opacity:0, y:-40}}, {{opacity:1, y:0, duration:0.3, ease:'power3.out', immediateRender:false}}, {L(c, W(19,0)) + 0.1:.3f});
-    hop(tl, '#e-rc', {L(c, W(19,2)):.3f}, 20);
-    draw(tl, '#e-strike', {L(c, W(19,4)) - 0.05:.3f}, 0.3);
+    hop(tl, '#e-rc', {L(c, W(19,4)):.3f}, 20);
+    draw(tl, '#e-strike', {L(c, W(19,8)) - 0.05:.3f}, 0.3);
     tl.fromTo('#e-float', {{rotation:0}}, {{rotation:1, duration:0.6, ease:'sine.inOut', repeat:3, yoyo:true, immediateRender:false}}, 0.45);
     // S20: "how many times you swipe" + PER SWIPE stamp
     const ia = {L(c, W(20,0)) - 0.1:.3f};
@@ -766,8 +774,8 @@ files[c] = scene(c, f"""
 
 # ================================================================ captions (Anton 64, white on red; numbers + name on black)
 MERGE = {(2, 2, 4): "$6,", (2, 11, 13): "$35", (3, 3, 5): "overdraft trap", (4, 3, 5): "$2", (5, 6, 7): "$6",
-         (6, 7, 9): "$4", (7, 7, 9): "$35.", (8, 3, 4): "$4", (8, 6, 8): "$400:", (10, 2, 3): "$35.",
-         (12, 0, 1): "3", (12, 4, 9): "$105.", (14, 4, 9): "$410 million", (15, 7, 10): "17,000%.",
+         (6, 7, 9): "$4", (7, 6, 8): "$35.", (8, 3, 4): "$4", (8, 6, 8): "$400,", (10, 2, 3): "$35.",
+         (12, 0, 1): "3", (12, 4, 9): "$105.", (14, 4, 9): "$410 million", (15, 9, 12): "17,000%.",
          (16, 1, 2): "$5", (16, 7, 9): "2025.", (1, 4, 5): "$41?"}
 KEY_T = set(MERGE.values())
 def tokens(n):
@@ -848,6 +856,9 @@ files["captions"] = f"""<template>
 </template>
 """
 # ================================================================ index
+TAG_TEXT = "EXAMPLE · NO-CUSHION BANK"
+TAG_W = round(tw(TAG_TEXT, "courier", 48)) + 40
+assert TAG_W <= 780, TAG_W
 hosts = ""
 for i, (cid, st, ov) in enumerate(scene_starts):
     sc = SC[cid]
@@ -859,6 +870,7 @@ index = f"""<!doctype html>
     <meta name="viewport" content="width=1080, height=1920" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <style>
+      @font-face {{ font-family:'Courier Prime'; src:url('assets/fonts/CourierPrime-Bold.ttf') format('truetype'); font-weight:700; }}
       :root {{ --ground: {PAPER}; --ink: {INK}; --red: {RED}; }}
       * {{ margin: 0; padding: 0; box-sizing: border-box; }}
       html, body {{ margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }}
@@ -870,7 +882,8 @@ index = f"""<!doctype html>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="{TOTAL}" data-fps="30" data-width="1080" data-height="1920">
       <div id="ground">{GRAIN}</div>
-{hosts}      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="{TOTAL}" data-track-index="3" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index:100"></div>
+{hosts}      <div id="extag" class="clip" data-start="0" data-duration="{S[13]['start']:.3f}" data-track-index="6" data-layout-allow-safe-zone style="position:absolute; left:{CX - TAG_W // 2}px; top:214px; width:{TAG_W}px; height:68px; z-index:90; background:{WHITE}; filter:drop-shadow(0 6px 0 rgba(0,0,0,.12)); clip-path:{zig(TAG_W, 68, 10, 24)}; font-family:'Courier Prime', monospace; font-weight:700; font-size:48px; line-height:56px; text-align:center; color:{INK}; white-space:nowrap;">{TAG_TEXT}</div>
+      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="{TOTAL}" data-track-index="3" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index:100"></div>
       <audio id="voice" class="clip" src="assets/voice.wav" data-start="0" data-track-index="4" data-volume="1"></audio>
       <audio id="music" class="clip" src="assets/music.wav" data-start="0" data-duration="{TOTAL}" data-track-index="5" data-volume="0.12" data-fade-in="0.3" data-fade-out="2.5"></audio>
     </div>

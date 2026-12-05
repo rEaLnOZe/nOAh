@@ -12,9 +12,9 @@ Text: **$4 SHORT?** (2 words; "$4" in warning red). Brief: shocked CHECKING rece
 
 ## Description
 ```
-An overdraft fee doesn't care how short you are: at big banks it's a flat fee of about $35 per item, so a $6 coffee with $4 missing can cost you $41 – and three swipes in one day can cost $105. Here's how the overdraft trap works, and the opt-in rule that lets your debit card simply decline instead.
+An overdraft fee often doesn't care how short you are: at many banks it's a flat fee of about $35 per item, so a $6 coffee with $4 missing can cost you $41 – and three swipes in one day can cost $105. Here's how the overdraft trap works, and the opt-in rule that lets your debit card simply decline instead.
 
-Example assumptions: $2 balance, $6 coffee, $35 fee per item, up to 3 fees a day (typical big-bank terms; some banks charge less, have a cushion, or charge no overdraft fees). Your bank's terms may differ.
+Example assumptions: $2 balance, $6 coffee, and a bank that charges $35 per item, up to 3 a day, with no small-overdraft cushion. Many big banks waive small overdrafts ($10–$50 cushions), charge $10, or charge nothing; terms change.
 
 Sources:
 CFPB – overdraft and NSF fees at large banks (median overdraft fee $35): https://files.consumerfinance.gov/f/documents/cfpb_overdraft-nsf-report_2023-12.pdf
@@ -42,7 +42,7 @@ overdraft fee, overdraft fees, overdraft trap, bank fees, checking account, debi
 Title does not carry "overdraft"; acceptable because Shorts are mostly found in the feed, not search. If search matters more, use the runner-up "Why Overdraft Fees Cost You $105 a Day".
 
 ## Chapters / Shorts check
-`/yt-chapters`: not applicable for Shorts (Shorts do not show chapters; `chapters.py` found 4 valid boundaries, kept only as a note). `/yt-shorts`: not applicable for Shorts (it cuts Shorts out of long videos; this is already a 62 s Short).
+`/yt-chapters`: not applicable for Shorts (Shorts do not show chapters; `chapters.py` found 4 valid boundaries, kept only as a note). `/yt-shorts`: not applicable for Shorts (it cuts Shorts out of long videos; this is already a 64 s Short).
 
 ## YouTube Studio settings
 | Field | Entry |

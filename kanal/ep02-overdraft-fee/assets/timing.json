@@ -1,5 +1,5 @@
 {
- "total": 62.196,
+ "total": 64.199,
  "sentences": [
   {
    "n": 1,
@@ -301,743 +301,763 @@
   },
   {
    "n": 7,
-   "text": "At big banks, that fee is about thirty-five dollars.",
+   "text": "At many big banks, that's about thirty-five dollars.",
    "start": 17.418,
-   "end": 20.344,
+   "end": 20.453,
    "words": [
     {
      "w": "At",
      "start": 17.418,
-     "end": 17.617
+     "end": 17.631
+    },
+    {
+     "w": "many",
+     "start": 17.631,
+     "end": 17.951
     },
     {
      "w": "big",
-     "start": 17.617,
-     "end": 17.865
+     "start": 17.951,
+     "end": 18.217
     },
     {
      "w": "banks,",
-     "start": 17.865,
-     "end": 18.212
+     "start": 18.217,
+     "end": 18.59
     },
     {
-     "w": "that",
-     "start": 18.212,
-     "end": 18.509
-    },
-    {
-     "w": "fee",
-     "start": 18.509,
-     "end": 18.757
-    },
-    {
-     "w": "is",
-     "start": 18.757,
-     "end": 18.955
+     "w": "that's",
+     "start": 18.59,
+     "end": 18.962
     },
     {
      "w": "about",
-     "start": 18.955,
-     "end": 19.302
+     "start": 18.962,
+     "end": 19.335
     },
     {
      "w": "thirty-five",
-     "start": 19.302,
-     "end": 19.897
+     "start": 19.335,
+     "end": 19.974
     },
     {
      "w": "dollars.",
-     "start": 19.897,
-     "end": 20.344
+     "start": 19.974,
+     "end": 20.453
     }
    ]
   },
   {
    "n": 8,
-   "text": "Not a percentage. Four short or four hundred: same fee.",
-   "start": 20.744,
-   "end": 23.907,
+   "text": "At those banks: four short or four hundred, same fee.",
+   "start": 20.853,
+   "end": 23.947,
    "words": [
     {
-     "w": "Not",
-     "start": 20.744,
-     "end": 20.995
+     "w": "At",
+     "start": 20.853,
+     "end": 21.056
     },
     {
-     "w": "a",
-     "start": 20.995,
-     "end": 21.145
+     "w": "those",
+     "start": 21.056,
+     "end": 21.411
     },
     {
-     "w": "percentage.",
-     "start": 21.145,
-     "end": 21.748
-    },
-    {
-     "w": "Four",
-     "start": 21.748,
-     "end": 22.049
-    },
-    {
-     "w": "short",
-     "start": 22.049,
-     "end": 22.401
-    },
-    {
-     "w": "or",
-     "start": 22.401,
-     "end": 22.602
+     "w": "banks:",
+     "start": 21.411,
+     "end": 21.766
     },
     {
      "w": "four",
-     "start": 22.602,
-     "end": 22.903
+     "start": 21.766,
+     "end": 22.07
     },
     {
-     "w": "hundred:",
-     "start": 22.903,
-     "end": 23.355
+     "w": "short",
+     "start": 22.07,
+     "end": 22.425
+    },
+    {
+     "w": "or",
+     "start": 22.425,
+     "end": 22.628
+    },
+    {
+     "w": "four",
+     "start": 22.628,
+     "end": 22.932
+    },
+    {
+     "w": "hundred,",
+     "start": 22.932,
+     "end": 23.389
     },
     {
      "w": "same",
-     "start": 23.355,
-     "end": 23.656
+     "start": 23.389,
+     "end": 23.693
     },
     {
      "w": "fee.",
-     "start": 23.656,
-     "end": 23.907
+     "start": 23.693,
+     "end": 23.947
     }
    ]
   },
   {
    "n": 9,
    "text": "But it doesn't stop at one.",
-   "start": 24.307,
-   "end": 25.511,
+   "start": 24.347,
+   "end": 25.551,
    "words": [
     {
      "w": "But",
-     "start": 24.307,
-     "end": 24.495
+     "start": 24.347,
+     "end": 24.535
     },
     {
      "w": "it",
-     "start": 24.495,
-     "end": 24.646
+     "start": 24.535,
+     "end": 24.685
     },
     {
      "w": "doesn't",
-     "start": 24.646,
-     "end": 24.947
+     "start": 24.685,
+     "end": 24.986
     },
     {
      "w": "stop",
-     "start": 24.947,
-     "end": 25.172
+     "start": 24.986,
+     "end": 25.212
     },
     {
      "w": "at",
-     "start": 25.172,
-     "end": 25.323
+     "start": 25.212,
+     "end": 25.362
     },
     {
      "w": "one.",
-     "start": 25.323,
-     "end": 25.511
+     "start": 25.362,
+     "end": 25.551
     }
    ]
   },
   {
    "n": 10,
    "text": "Lunch: another thirty-five.",
-   "start": 25.911,
-   "end": 27.317,
+   "start": 25.951,
+   "end": 27.356,
    "words": [
     {
      "w": "Lunch:",
-     "start": 25.911,
-     "end": 26.262
+     "start": 25.951,
+     "end": 26.302
     },
     {
      "w": "another",
-     "start": 26.262,
-     "end": 26.714
+     "start": 26.302,
+     "end": 26.754
     },
     {
      "w": "thirty-five.",
-     "start": 26.714,
-     "end": 27.317
+     "start": 26.754,
+     "end": 27.356
     }
    ]
   },
   {
    "n": 11,
    "text": "The bus: another.",
-   "start": 27.557,
-   "end": 28.506,
+   "start": 27.596,
+   "end": 28.545,
    "words": [
     {
      "w": "The",
-     "start": 27.557,
-     "end": 27.806
+     "start": 27.596,
+     "end": 27.846
     },
     {
      "w": "bus:",
-     "start": 27.806,
-     "end": 28.056
+     "start": 27.846,
+     "end": 28.096
     },
     {
      "w": "another.",
-     "start": 28.056,
-     "end": 28.506
+     "start": 28.096,
+     "end": 28.545
     }
    ]
   },
   {
    "n": 12,
    "text": "Three swipes, one day: a hundred and five dollars.",
-   "start": 28.746,
-   "end": 31.764,
+   "start": 28.785,
+   "end": 31.803,
    "words": [
     {
      "w": "Three",
-     "start": 28.746,
-     "end": 29.116
+     "start": 28.785,
+     "end": 29.156
     },
     {
      "w": "swipes,",
-     "start": 29.116,
-     "end": 29.54
+     "start": 29.156,
+     "end": 29.579
     },
     {
      "w": "one",
-     "start": 29.54,
-     "end": 29.805
+     "start": 29.579,
+     "end": 29.844
     },
     {
      "w": "day:",
-     "start": 29.805,
-     "end": 30.069
+     "start": 29.844,
+     "end": 30.109
     },
     {
      "w": "a",
-     "start": 30.069,
-     "end": 30.228
+     "start": 30.109,
+     "end": 30.268
     },
     {
      "w": "hundred",
-     "start": 30.228,
-     "end": 30.705
+     "start": 30.268,
+     "end": 30.744
     },
     {
      "w": "and",
-     "start": 30.705,
-     "end": 30.969
+     "start": 30.744,
+     "end": 31.009
     },
     {
      "w": "five",
-     "start": 30.969,
-     "end": 31.287
+     "start": 31.009,
+     "end": 31.327
     },
     {
      "w": "dollars.",
-     "start": 31.287,
-     "end": 31.764
+     "start": 31.327,
+     "end": 31.803
     }
    ]
   },
   {
    "n": 13,
-   "text": "Some banks even posted your biggest purchase first, so more would bounce.",
-   "start": 32.164,
-   "end": 36.371,
+   "text": "Some banks posted your biggest purchase first, so more got fees.",
+   "start": 32.203,
+   "end": 35.984,
    "words": [
     {
      "w": "Some",
-     "start": 32.164,
-     "end": 32.464
+     "start": 32.203,
+     "end": 32.51
     },
     {
      "w": "banks",
-     "start": 32.464,
-     "end": 32.815
-    },
-    {
-     "w": "even",
-     "start": 32.815,
-     "end": 33.115
+     "start": 32.51,
+     "end": 32.867
     },
     {
      "w": "posted",
-     "start": 33.115,
-     "end": 33.516
+     "start": 32.867,
+     "end": 33.276
     },
     {
      "w": "your",
-     "start": 33.516,
-     "end": 33.816
+     "start": 33.276,
+     "end": 33.583
     },
     {
      "w": "biggest",
-     "start": 33.816,
-     "end": 34.267
+     "start": 33.583,
+     "end": 34.042
     },
     {
      "w": "purchase",
-     "start": 34.267,
-     "end": 34.768
+     "start": 34.042,
+     "end": 34.553
     },
     {
      "w": "first,",
-     "start": 34.768,
-     "end": 35.119
+     "start": 34.553,
+     "end": 34.911
     },
     {
      "w": "so",
-     "start": 35.119,
-     "end": 35.319
+     "start": 34.911,
+     "end": 35.115
     },
     {
      "w": "more",
-     "start": 35.319,
-     "end": 35.62
+     "start": 35.115,
+     "end": 35.422
     },
     {
-     "w": "would",
-     "start": 35.62,
-     "end": 35.97
+     "w": "got",
+     "start": 35.422,
+     "end": 35.677
     },
     {
-     "w": "bounce.",
-     "start": 35.97,
-     "end": 36.371
+     "w": "fees.",
+     "start": 35.677,
+     "end": 35.984
     }
    ]
   },
   {
    "n": 14,
    "text": "Bank of America paid four hundred and ten million to settle over it.",
-   "start": 36.771,
-   "end": 40.383,
+   "start": 36.384,
+   "end": 39.996,
    "words": [
     {
      "w": "Bank",
-     "start": 36.771,
-     "end": 37.038
+     "start": 36.384,
+     "end": 36.651
     },
     {
      "w": "of",
-     "start": 37.038,
-     "end": 37.217
+     "start": 36.651,
+     "end": 36.83
     },
     {
      "w": "America",
-     "start": 37.217,
-     "end": 37.618
+     "start": 36.83,
+     "end": 37.231
     },
     {
      "w": "paid",
-     "start": 37.618,
-     "end": 37.886
+     "start": 37.231,
+     "end": 37.499
     },
     {
      "w": "four",
-     "start": 37.886,
-     "end": 38.153
+     "start": 37.499,
+     "end": 37.766
     },
     {
      "w": "hundred",
-     "start": 38.153,
-     "end": 38.554
+     "start": 37.766,
+     "end": 38.167
     },
     {
      "w": "and",
-     "start": 38.554,
-     "end": 38.777
+     "start": 38.167,
+     "end": 38.39
     },
     {
      "w": "ten",
-     "start": 38.777,
-     "end": 39.0
+     "start": 38.39,
+     "end": 38.613
     },
     {
      "w": "million",
-     "start": 39.0,
-     "end": 39.402
+     "start": 38.613,
+     "end": 39.015
     },
     {
      "w": "to",
-     "start": 39.402,
-     "end": 39.58
+     "start": 39.015,
+     "end": 39.193
     },
     {
      "w": "settle",
-     "start": 39.58,
-     "end": 39.937
+     "start": 39.193,
+     "end": 39.55
     },
     {
      "w": "over",
-     "start": 39.937,
-     "end": 40.204
+     "start": 39.55,
+     "end": 39.817
     },
     {
      "w": "it.",
-     "start": 40.204,
-     "end": 40.383
+     "start": 39.817,
+     "end": 39.996
     }
    ]
   },
   {
    "n": 15,
-   "text": "As a loan, regulators put that at seventeen thousand percent.",
-   "start": 40.783,
-   "end": 44.286,
+   "text": "As a loan, regulators put a typical fee at seventeen thousand percent.",
+   "start": 40.396,
+   "end": 44.674,
    "words": [
     {
      "w": "As",
-     "start": 40.783,
-     "end": 40.983
+     "start": 40.396,
+     "end": 40.607
     },
     {
      "w": "a",
-     "start": 40.983,
-     "end": 41.133
+     "start": 40.607,
+     "end": 40.765
     },
     {
      "w": "loan,",
-     "start": 41.133,
-     "end": 41.433
+     "start": 40.765,
+     "end": 41.082
     },
     {
      "w": "regulators",
-     "start": 41.433,
-     "end": 42.034
+     "start": 41.082,
+     "end": 41.716
     },
     {
      "w": "put",
-     "start": 42.034,
-     "end": 42.284
+     "start": 41.716,
+     "end": 41.98
     },
     {
-     "w": "that",
-     "start": 42.284,
-     "end": 42.584
+     "w": "a",
+     "start": 41.98,
+     "end": 42.139
+    },
+    {
+     "w": "typical",
+     "start": 42.139,
+     "end": 42.614
+    },
+    {
+     "w": "fee",
+     "start": 42.614,
+     "end": 42.878
     },
     {
      "w": "at",
-     "start": 42.584,
-     "end": 42.785
+     "start": 42.878,
+     "end": 43.089
     },
     {
      "w": "seventeen",
-     "start": 42.785,
-     "end": 43.335
+     "start": 43.089,
+     "end": 43.67
     },
     {
      "w": "thousand",
-     "start": 43.335,
-     "end": 43.836
+     "start": 43.67,
+     "end": 44.199
     },
     {
      "w": "percent.",
-     "start": 43.836,
-     "end": 44.286
+     "start": 44.199,
+     "end": 44.674
     }
    ]
   },
   {
    "n": 16,
    "text": "A five-dollar cap? Congress cancelled it in twenty twenty-five.",
-   "start": 44.686,
-   "end": 48.323,
+   "start": 45.074,
+   "end": 48.711,
    "words": [
     {
      "w": "A",
-     "start": 44.686,
-     "end": 44.844
+     "start": 45.074,
+     "end": 45.232
     },
     {
      "w": "five-dollar",
-     "start": 44.844,
-     "end": 45.477
+     "start": 45.232,
+     "end": 45.865
     },
     {
      "w": "cap?",
-     "start": 45.477,
-     "end": 45.74
+     "start": 45.865,
+     "end": 46.128
     },
     {
      "w": "Congress",
-     "start": 45.74,
-     "end": 46.267
+     "start": 46.128,
+     "end": 46.655
     },
     {
      "w": "cancelled",
-     "start": 46.267,
-     "end": 46.847
+     "start": 46.655,
+     "end": 47.235
     },
     {
      "w": "it",
-     "start": 46.847,
-     "end": 47.058
+     "start": 47.235,
+     "end": 47.446
     },
     {
      "w": "in",
-     "start": 47.058,
-     "end": 47.269
+     "start": 47.446,
+     "end": 47.657
     },
     {
      "w": "twenty",
-     "start": 47.269,
-     "end": 47.69
+     "start": 47.657,
+     "end": 48.078
     },
     {
      "w": "twenty-five.",
-     "start": 47.69,
-     "end": 48.323
+     "start": 48.078,
+     "end": 48.711
     }
    ]
   },
   {
    "n": 17,
    "text": "But by law, a one-time debit purchase can't cost you that fee unless you opted in.",
-   "start": 48.723,
-   "end": 53.887,
+   "start": 49.111,
+   "end": 54.275,
    "words": [
     {
      "w": "But",
-     "start": 48.723,
-     "end": 48.995
+     "start": 49.111,
+     "end": 49.383
     },
     {
      "w": "by",
-     "start": 48.995,
-     "end": 49.212
+     "start": 49.383,
+     "end": 49.6
     },
     {
      "w": "law,",
-     "start": 49.212,
-     "end": 49.484
+     "start": 49.6,
+     "end": 49.872
     },
     {
      "w": "a",
-     "start": 49.484,
-     "end": 49.647
+     "start": 49.872,
+     "end": 50.035
     },
     {
      "w": "one-time",
-     "start": 49.647,
-     "end": 50.136
+     "start": 50.035,
+     "end": 50.524
     },
     {
      "w": "debit",
-     "start": 50.136,
-     "end": 50.517
+     "start": 50.524,
+     "end": 50.905
     },
     {
      "w": "purchase",
-     "start": 50.517,
-     "end": 51.061
+     "start": 50.905,
+     "end": 51.448
     },
     {
      "w": "can't",
-     "start": 51.061,
-     "end": 51.387
+     "start": 51.448,
+     "end": 51.775
     },
     {
      "w": "cost",
-     "start": 51.387,
-     "end": 51.713
+     "start": 51.775,
+     "end": 52.101
     },
     {
      "w": "you",
-     "start": 51.713,
-     "end": 51.985
+     "start": 52.101,
+     "end": 52.373
     },
     {
      "w": "that",
-     "start": 51.985,
-     "end": 52.311
+     "start": 52.373,
+     "end": 52.699
     },
     {
      "w": "fee",
-     "start": 52.311,
-     "end": 52.583
+     "start": 52.699,
+     "end": 52.971
     },
     {
      "w": "unless",
-     "start": 52.583,
-     "end": 53.018
+     "start": 52.971,
+     "end": 53.406
     },
     {
      "w": "you",
-     "start": 53.018,
-     "end": 53.289
+     "start": 53.406,
+     "end": 53.677
     },
     {
      "w": "opted",
-     "start": 53.289,
-     "end": 53.67
+     "start": 53.677,
+     "end": 54.058
     },
     {
      "w": "in.",
-     "start": 53.67,
-     "end": 53.887
+     "start": 54.058,
+     "end": 54.275
     }
    ]
   },
   {
    "n": 18,
-   "text": "Opt out, and the coffee is just declined. No fee.",
-   "start": 54.287,
-   "end": 57.113,
+   "text": "Opt out, and the coffee is usually just declined. No fee.",
+   "start": 54.675,
+   "end": 58.139,
    "words": [
     {
      "w": "Opt",
-     "start": 54.287,
-     "end": 54.535
+     "start": 54.675,
+     "end": 54.938
     },
     {
      "w": "out,",
-     "start": 54.535,
-     "end": 54.783
+     "start": 54.938,
+     "end": 55.2
     },
     {
      "w": "and",
-     "start": 54.783,
-     "end": 55.031
+     "start": 55.2,
+     "end": 55.463
     },
     {
      "w": "the",
-     "start": 55.031,
-     "end": 55.279
+     "start": 55.463,
+     "end": 55.725
     },
     {
      "w": "coffee",
-     "start": 55.279,
-     "end": 55.676
+     "start": 55.725,
+     "end": 56.145
     },
     {
      "w": "is",
-     "start": 55.676,
-     "end": 55.874
+     "start": 56.145,
+     "end": 56.355
+    },
+    {
+     "w": "usually",
+     "start": 56.355,
+     "end": 56.827
     },
     {
      "w": "just",
-     "start": 55.874,
-     "end": 56.171
+     "start": 56.827,
+     "end": 57.142
     },
     {
      "w": "declined.",
-     "start": 56.171,
-     "end": 56.667
+     "start": 57.142,
+     "end": 57.667
     },
     {
      "w": "No",
-     "start": 56.667,
-     "end": 56.865
+     "start": 57.667,
+     "end": 57.877
     },
     {
      "w": "fee.",
-     "start": 56.865,
-     "end": 57.113
+     "start": 57.877,
+     "end": 58.139
     }
    ]
   },
   {
    "n": 19,
-   "text": "The fee never asks how short you are.",
-   "start": 57.513,
-   "end": 59.392,
+   "text": "At many banks, the fee never asks how short you are.",
+   "start": 58.539,
+   "end": 61.395,
    "words": [
     {
-     "w": "The",
-     "start": 57.513,
-     "end": 57.722
+     "w": "At",
+     "start": 58.539,
+     "end": 58.723
+    },
+    {
+     "w": "many",
+     "start": 58.723,
+     "end": 59.0
+    },
+    {
+     "w": "banks,",
+     "start": 59.0,
+     "end": 59.322
+    },
+    {
+     "w": "the",
+     "start": 59.322,
+     "end": 59.552
     },
     {
      "w": "fee",
-     "start": 57.722,
-     "end": 57.931
+     "start": 59.552,
+     "end": 59.783
     },
     {
      "w": "never",
-     "start": 57.931,
-     "end": 58.223
+     "start": 59.783,
+     "end": 60.105
     },
     {
      "w": "asks",
-     "start": 58.223,
-     "end": 58.473
+     "start": 60.105,
+     "end": 60.382
     },
     {
      "w": "how",
-     "start": 58.473,
-     "end": 58.682
+     "start": 60.382,
+     "end": 60.612
     },
     {
      "w": "short",
-     "start": 58.682,
-     "end": 58.974
+     "start": 60.612,
+     "end": 60.934
     },
     {
      "w": "you",
-     "start": 58.974,
-     "end": 59.183
+     "start": 60.934,
+     "end": 61.165
     },
     {
      "w": "are.",
-     "start": 59.183,
-     "end": 59.392
+     "start": 61.165,
+     "end": 61.395
     }
    ]
   },
   {
    "n": 20,
    "text": "It only counts how many times you swipe.",
-   "start": 59.792,
-   "end": 61.796,
+   "start": 61.795,
+   "end": 63.799,
    "words": [
     {
      "w": "It",
-     "start": 59.792,
-     "end": 59.959
+     "start": 61.795,
+     "end": 61.962
     },
     {
      "w": "only",
-     "start": 59.959,
-     "end": 60.209
+     "start": 61.962,
+     "end": 62.213
     },
     {
      "w": "counts",
-     "start": 60.209,
-     "end": 60.543
+     "start": 62.213,
+     "end": 62.547
     },
     {
      "w": "how",
-     "start": 60.543,
-     "end": 60.752
+     "start": 62.547,
+     "end": 62.755
     },
     {
      "w": "many",
-     "start": 60.752,
-     "end": 61.002
+     "start": 62.755,
+     "end": 63.006
     },
     {
      "w": "times",
-     "start": 61.002,
-     "end": 61.295
+     "start": 63.006,
+     "end": 63.298
     },
     {
      "w": "you",
-     "start": 61.295,
-     "end": 61.503
+     "start": 63.298,
+     "end": 63.507
     },
     {
      "w": "swipe.",
-     "start": 61.503,
-     "end": 61.796
+     "start": 63.507,
+     "end": 63.799
     }
    ]
   }

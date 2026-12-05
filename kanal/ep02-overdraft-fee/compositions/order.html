@@ -27,7 +27,7 @@
   <div id="or-pl" class="abs rc ctr" style="top:300px;">POSTED</div>
   <div id="or-m1" class="abs hl ctr" style="top:352px; font-size:112px;">BY TIME</div>
   <div id="or-m2" class="abs hl red ctr" style="top:352px; font-size:112px;">BIGGEST FIRST</div>
-  <div id="or-r" class="abs shadow" style="left:140px; top:492px; width:500px; height:406px; "><div class="abs pbg" style="left:0; top:0; width:500px; height:406px; clip-path:polygon(0px 0px, 500px 0px, 500px 384px, 477.3px 406px, 454.5px 384px, 431.8px 406px, 409.1px 384px, 386.4px 406px, 363.6px 384px, 340.9px 406px, 318.2px 384px, 295.5px 406px, 272.7px 384px, 250.0px 406px, 227.3px 384px, 204.5px 406px, 181.8px 384px, 159.1px 406px, 136.4px 384px, 113.6px 406px, 90.9px 384px, 68.2px 406px, 45.5px 384px, 22.7px 406px, 0.0px 384px);"></div><div id="or-hd" class="abs rc" style="left:0; top:22px; width:500px; text-align:center; ">START $83</div><div class="abs dash" style="left:30px; top:88px; width:440px;"></div><div id="or-i0" class="abs rc row" style="left:30px; top:112px; width:440px; "><span>COFFEE</span><span class="tab">$6</span></div><div id="or-i1" class="abs rc row" style="left:30px; top:178px; width:440px; "><span>LUNCH</span><span class="tab">$12</span></div><div id="or-i2" class="abs rc row" style="left:30px; top:244px; width:440px; "><span>BUS</span><span class="tab">$3</span></div><div id="or-i3" class="abs rc row" style="left:30px; top:310px; width:440px; "><span>BILL</span><span class="tab">$80</span></div></div>
+  <div id="or-r" class="abs shadow" style="left:140px; top:492px; width:500px; height:406px; "><div class="abs pbg" style="left:0; top:0; width:500px; height:406px; clip-path:polygon(0px 0px, 500px 0px, 500px 384px, 477.3px 406px, 454.5px 384px, 431.8px 406px, 409.1px 384px, 386.4px 406px, 363.6px 384px, 340.9px 406px, 318.2px 384px, 295.5px 406px, 272.7px 384px, 250.0px 406px, 227.3px 384px, 204.5px 406px, 181.8px 384px, 159.1px 406px, 136.4px 384px, 113.6px 406px, 90.9px 384px, 68.2px 406px, 45.5px 384px, 22.7px 406px, 0.0px 384px);"></div><div id="or-hd" class="abs rc" style="left:0; top:22px; width:500px; text-align:center; ">START $83</div><div class="abs dash" style="left:30px; top:88px; width:440px;"></div><div id="or-i0" class="abs rc row" style="left:30px; top:112px; width:440px; "><span>COFFEE</span><span class="tab">$6</span></div><div id="or-i1" class="abs rc row" style="left:30px; top:178px; width:440px; "><span>LUNCH</span><span class="tab">$12</span></div><div id="or-i2" class="abs rc row" style="left:30px; top:244px; width:440px; "><span>BUS</span><span class="tab">$3</span></div><div id="or-i3" class="abs rc row" style="left:30px; top:310px; width:440px; "><span>BILL</span><span class="tab">$80</span></div><div class="abs" data-layout-allow-overlap data-layout-allow-occlusion style="left:0; top:0; width:0; height:0;"><div class="abs" style="left:430px; top:418px; transform:rotate(8deg);"><div class="abs" style="left:0; top:0; transform:translate(-50%,-50%);"><div id="or-ex" class="abs stamp" data-layout-allow-overlap data-layout-allow-occlusion style="left:-110px; top:-39px; width:220px; height:78px; font-size:48px; line-height:62px; color:#151515; border-color:#151515;">EXAMPLE</div></div></div></div></div>
   <div id="or-s0" class="abs hl red" style="left:662px; top:594px; font-size:64px;">+$35</div><div id="or-s1" class="abs hl red" style="left:662px; top:660px; font-size:64px;">+$35</div><div id="or-s2" class="abs hl red" style="left:662px; top:726px; font-size:64px;">+$35</div><div id="or-s3" class="abs hl red" style="left:662px; top:792px; font-size:64px;">+$35</div>
 </div>
 
@@ -65,7 +65,7 @@ const cash = v => (v < -0.004 ? '-' : '') + '$' + Math.abs(v).toFixed(2);
     [0, 1, 2, 3].forEach(k => print(tl, '#or-i' + k, 0.15 + k * 0.12, 10, 0.012));
     tl.fromTo('#or-s3', {opacity:0, scale:1.4}, {opacity:1, scale:1, duration:0.18, ease:'power4.in', immediateRender:false}, 0.75);
     // "posted your biggest purchase first": the $80 bill jumps to the top
-    const r0 = 1.352;
+    const r0 = 1.380;
     tl.to('#or-m1', {y:-60, opacity:0, duration:0.15, ease:'power2.in'}, r0);
     tl.fromTo('#or-m2', {opacity:0, y:60}, {opacity:1, y:0, duration:0.2, ease:'power3.out', immediateRender:false}, r0 + 0.1);
     tl.to('#or-s3', {opacity:0, duration:0.15}, r0);
@@ -75,11 +75,11 @@ const cash = v => (v < -0.004 ? '-' : '') + '$' + Math.abs(v).toFixed(2);
     tl.to(['#or-s0', '#or-s1', '#or-s2'], {y:66, duration:0.01}, r0);
     shake(tl, '#or-r', r0 + 0.45, 7);
     // "so more would bounce": every small item after the bill gets its own fee
-    [2.955, 3.456, 3.806].forEach((t, k) => {
+    [2.912, 3.219, 3.474].forEach((t, k) => {
       tl.fromTo('#or-s' + k, {opacity:0, scale:1.4}, {opacity:1, scale:1, duration:0.16, ease:'power4.in', immediateRender:false}, t);
       tl.to('#or-i' + k, {color:'#D7261E', duration:0.05}, t);
     });
-    feedOut(tl, '#or-stage', 4.387);
+    feedOut(tl, '#or-stage', 3.961);
 
     window.__timelines["order"] = tl;
   })();

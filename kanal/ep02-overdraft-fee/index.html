@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=1080, height=1920" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <style>
+      @font-face { font-family:'Courier Prime'; src:url('assets/fonts/CourierPrime-Bold.ttf') format('truetype'); font-weight:700; }
       :root { --ground: #ECE9E2; --ink: #151515; --red: #D7261E; }
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
@@ -14,21 +15,22 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="62.2" data-fps="30" data-width="1080" data-height="1920">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="64.2" data-fps="30" data-width="1080" data-height="1920">
       <div id="ground"><svg class="abs" width="1080" height="1920" style="left:0;top:0;opacity:.35" viewBox="0 0 1080 1920"><filter id="grainf"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .25 0"/></filter><rect width="1080" height="1920" filter="url(#grainf)"/></svg></div>
       <div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0.0" data-duration="9.432" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:10"></div>
-      <div id="account" data-composition-id="account" data-composition-src="compositions/account.html" data-start="9.032" data-duration="12.112" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:11"></div>
-      <div id="flat" data-composition-id="flat" data-composition-src="compositions/flat.html" data-start="20.744" data-duration="3.963" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:12"></div>
-      <div id="day" data-composition-id="day" data-composition-src="compositions/day.html" data-start="24.307" data-duration="8.257" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:13"></div>
-      <div id="order" data-composition-id="order" data-composition-src="compositions/order.html" data-start="32.164" data-duration="5.007" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:14"></div>
-      <div id="court" data-composition-id="court" data-composition-src="compositions/court.html" data-start="36.771" data-duration="4.412" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:15"></div>
-      <div id="apr" data-composition-id="apr" data-composition-src="compositions/apr.html" data-start="40.783" data-duration="4.303" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:16"></div>
-      <div id="cap" data-composition-id="cap" data-composition-src="compositions/cap.html" data-start="44.686" data-duration="4.437" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:17"></div>
-      <div id="wayout" data-composition-id="wayout" data-composition-src="compositions/wayout.html" data-start="48.723" data-duration="9.19" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:18"></div>
-      <div id="close" data-composition-id="close" data-composition-src="compositions/close.html" data-start="57.513" data-duration="4.687" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:19"></div>
-      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="62.2" data-track-index="3" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index:100"></div>
+      <div id="account" data-composition-id="account" data-composition-src="compositions/account.html" data-start="9.032" data-duration="12.221" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:11"></div>
+      <div id="flat" data-composition-id="flat" data-composition-src="compositions/flat.html" data-start="20.853" data-duration="3.894" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:12"></div>
+      <div id="day" data-composition-id="day" data-composition-src="compositions/day.html" data-start="24.347" data-duration="8.256" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:13"></div>
+      <div id="order" data-composition-id="order" data-composition-src="compositions/order.html" data-start="32.203" data-duration="4.581" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:14"></div>
+      <div id="court" data-composition-id="court" data-composition-src="compositions/court.html" data-start="36.384" data-duration="4.412" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:15"></div>
+      <div id="apr" data-composition-id="apr" data-composition-src="compositions/apr.html" data-start="40.396" data-duration="5.078" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:16"></div>
+      <div id="cap" data-composition-id="cap" data-composition-src="compositions/cap.html" data-start="45.074" data-duration="4.437" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:17"></div>
+      <div id="wayout" data-composition-id="wayout" data-composition-src="compositions/wayout.html" data-start="49.111" data-duration="9.828" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:18"></div>
+      <div id="close" data-composition-id="close" data-composition-src="compositions/close.html" data-start="58.539" data-duration="5.661" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:19"></div>
+      <div id="extag" class="clip" data-start="0" data-duration="32.203" data-track-index="6" data-layout-allow-safe-zone style="position:absolute; left:124px; top:214px; width:760px; height:68px; z-index:90; background:#FFFFFF; filter:drop-shadow(0 6px 0 rgba(0,0,0,.12)); clip-path:polygon(0px 0px, 760px 0px, 760px 58px, 748.1px 68px, 736.2px 58px, 724.4px 68px, 712.5px 58px, 700.6px 68px, 688.8px 58px, 676.9px 68px, 665.0px 58px, 653.1px 68px, 641.2px 58px, 629.4px 68px, 617.5px 58px, 605.6px 68px, 593.8px 58px, 581.9px 68px, 570.0px 58px, 558.1px 68px, 546.2px 58px, 534.4px 68px, 522.5px 58px, 510.6px 68px, 498.8px 58px, 486.9px 68px, 475.0px 58px, 463.1px 68px, 451.2px 58px, 439.4px 68px, 427.5px 58px, 415.6px 68px, 403.8px 58px, 391.9px 68px, 380.0px 58px, 368.1px 68px, 356.2px 58px, 344.4px 68px, 332.5px 58px, 320.6px 68px, 308.8px 58px, 296.9px 68px, 285.0px 58px, 273.1px 68px, 261.2px 58px, 249.4px 68px, 237.5px 58px, 225.6px 68px, 213.8px 58px, 201.9px 68px, 190.0px 58px, 178.1px 68px, 166.2px 58px, 154.4px 68px, 142.5px 58px, 130.6px 68px, 118.8px 58px, 106.9px 68px, 95.0px 58px, 83.1px 68px, 71.2px 58px, 59.4px 68px, 47.5px 58px, 35.6px 68px, 23.8px 58px, 11.9px 68px, 0.0px 58px); font-family:'Courier Prime', monospace; font-weight:700; font-size:48px; line-height:56px; text-align:center; color:#151515; white-space:nowrap;">EXAMPLE · NO-CUSHION BANK</div>
+      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="64.2" data-track-index="3" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index:100"></div>
       <audio id="voice" class="clip" src="assets/voice.wav" data-start="0" data-track-index="4" data-volume="1"></audio>
-      <audio id="music" class="clip" src="assets/music.wav" data-start="0" data-duration="62.2" data-track-index="5" data-volume="0.12" data-fade-in="0.3" data-fade-out="2.5"></audio>
+      <audio id="music" class="clip" src="assets/music.wav" data-start="0" data-duration="64.2" data-track-index="5" data-volume="0.12" data-fade-in="0.3" data-fade-out="2.5"></audio>
     </div>
     <script>
       window.__timelines = window.__timelines || {};
