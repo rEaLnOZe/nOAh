@@ -1,0 +1,88 @@
+<template>
+  <style>
+
+@font-face { font-family:'Anton'; src:url('assets/fonts/Anton-Regular.ttf') format('truetype'); font-weight:400; }
+@font-face { font-family:'Courier Prime'; src:url('assets/fonts/CourierPrime-Bold.ttf') format('truetype'); font-weight:700; }
+#root { position:absolute; inset:0; overflow:hidden; }
+.abs { position:absolute; }
+.full { left:0; top:0; width:1080px; height:1920px; }
+.hl { font-family:'Anton', sans-serif; font-weight:400; color:#151515; line-height:1; text-transform:uppercase; white-space:nowrap; }
+.rc { font-family:'Courier Prime', monospace; font-weight:700; font-size:48px; line-height:1; color:#151515; white-space:pre; }
+.row { display:flex; justify-content:space-between; }
+.ctr { left:120px; width:768px; text-align:center; }
+.red { color:#D7261E; }
+.pbg { background:#FFFFFF; }
+.shadow { filter:drop-shadow(0 6px 0 rgba(0,0,0,.12)); }
+.dash { border-top:4px dashed #151515; height:0; }
+.fine { height:12px; background:#151515; opacity:.16; }
+.stamp { font-family:'Anton', sans-serif; font-weight:400; text-align:center; white-space:nowrap; border:8px solid #D7261E; background:transparent; opacity:.94; text-transform:uppercase; }
+.tab { font-variant-numeric:tabular-nums; }
+.slot { position:absolute; height:14px; background:#151515; border-radius:7px; }
+
+
+  </style>
+  <div id="root" data-composition-id="statement" data-width="1080" data-height="1920">
+
+<div id="st-stage" class="abs full">
+  <div id="st-float" class="abs full">
+    <div id="st-s" class="abs shadow" style="left:174px; top:310px; width:660px; height:720px; "><div class="abs pbg" style="left:0; top:0; width:660px; height:720px; clip-path:polygon(0px 0px, 660px 0px, 660px 698px, 636.4px 720px, 612.9px 698px, 589.3px 720px, 565.7px 698px, 542.1px 720px, 518.6px 698px, 495.0px 720px, 471.4px 698px, 447.9px 720px, 424.3px 698px, 400.7px 720px, 377.1px 698px, 353.6px 720px, 330.0px 698px, 306.4px 720px, 282.9px 698px, 259.3px 720px, 235.7px 698px, 212.1px 720px, 188.6px 698px, 165.0px 720px, 141.4px 698px, 117.9px 720px, 94.3px 698px, 70.7px 720px, 47.1px 698px, 23.6px 720px, 0.0px 698px);"></div><div id="st-hd" class="abs rc" style="left:0; top:22px; width:660px; text-align:center; letter-spacing:6px;">STATEMENT</div><div class="abs dash" style="left:40px; top:88px; width:580px;"></div><svg class="abs" style="left:0; top:0; overflow:visible" width="660" height="208" viewBox="0 0 660 208"><circle cx="284.0" cy="128" r="11" fill="#151515"/><circle cx="376.0" cy="128" r="11" fill="#151515"/><path id="st-f-smile" d="M290.0 146 Q330.0 172 370.0 146" fill="none" stroke="#151515" stroke-width="6" stroke-linecap="round" opacity="0"/><path id="st-f-neutral" d="M290.0 154 L370.0 154" fill="none" stroke="#151515" stroke-width="6" stroke-linecap="round" opacity="1"/><path id="st-f-frown" d="M290.0 164 Q330.0 140 370.0 164" fill="none" stroke="#151515" stroke-width="6" stroke-linecap="round" opacity="0"/><path id="st-f-shock" d="M298.0 156 q16.0 -12 32.0 0 q16.0 12 32.0 0" fill="none" stroke="#151515" stroke-width="6" stroke-linecap="round" opacity="0"/></svg><div id="st-bl" class="abs rc" style="left:40px; top:206px;">BALANCE</div><div id="st-bv" class="abs hl tab" style="left:36px; top:262px; font-size:140px; transform-origin:0 50%;">$5,000</div><div class="abs dash" style="left:40px; top:432px; width:580px;"></div><div id="st-min" class="abs rc row" style="left:40px; top:456px; width:580px; "><span>MINIMUM DUE</span><span class="tab"><span id="st-mv" style="display:inline-block">$143</span></span></div><div id="st-cb" class="abs" style="left:40px; top:538px; width:420px; height:60px;"><div class="abs" style="left:0; top:0; width:56px; height:56px; border:6px solid #151515;"></div><div class="abs rc" style="left:84px; top:6px;">PAY MINIMUM</div></div><svg id="st-tks" class="abs" style="left:0px; top:0px; overflow:visible" width="660" height="720" viewBox="0 0 660 720"><path id="st-tick" d="M52 562 L72 588 L112 524" fill="none" stroke="#151515" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1.1"/></svg><svg class="abs" style="left:0px; top:0px; overflow:visible" width="660" height="720" viewBox="0 0 660 720"><path id="st-strike" d="M30 570 L470 566" fill="none" stroke="#D7261E" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1.1"/></svg><div id="st-fine" class="abs" style="left:40px; top:626px; width:580px; height:72px;"><div class="abs fine" style="left:0; top:0px; width:580px;"></div><div class="abs fine" style="left:0; top:24px; width:476px;"></div><div class="abs fine" style="left:0; top:48px; width:336px;"></div></div></div>
+  </div>
+</div>
+
+  </div>
+  <script>
+  (function() {
+
+const $ = s => document.querySelector(s);
+const usd = v => '$' + Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+const hide = (tl, sel) => tl.set(sel, {opacity:0}, 0);
+const show = (tl, sel, t) => tl.set(sel, {opacity:1}, t);
+const mouth = (tl, p, from, to, t) => { tl.set('#'+p+'-'+from, {opacity:0}, t); tl.set('#'+p+'-'+to, {opacity:1}, t); };
+const count = (tl, sel, a, b, t, d, fmt, ease) => { const o = {v:a}; tl.fromTo(o, {v:a}, {v:b, duration:d, ease:ease||'power1.inOut', immediateRender:false, onUpdate:() => { $(sel).textContent = fmt(o.v); }}, t); };
+const bump = (tl, sel, t, s) => { tl.fromTo(sel, {scale:1}, {scale:s||1.08, duration:0.1, ease:'power2.out', immediateRender:false}, t); tl.to(sel, {scale:1, duration:0.22, ease:'back.out(2.5)'}, t + 0.1); };
+const hop = (tl, sel, t, h) => { tl.fromTo(sel, {y:0}, {y:-(h||30), duration:0.14, ease:'power2.out', immediateRender:false}, t); tl.to(sel, {y:0, duration:0.3, ease:'bounce.out'}, t + 0.14); };
+const shake = (tl, sel, t, a) => { a = a||10; tl.fromTo(sel, {x:0}, {keyframes:[{x:-a,duration:1/30},{x:a*0.8,duration:1/30},{x:-a*0.4,duration:1/30},{x:0,duration:1/30}], immediateRender:false}, t); };
+// receipt printer: a row types out left to right in character steps
+const print = (tl, sel, t, n, cps) => { const d = Math.max(0.1, n * (cps||0.028)); tl.set(sel, {clipPath:'inset(0% 100% 0% 0%)'}, 0); tl.fromTo(sel, {clipPath:'inset(0% 100% 0% 0%)'}, {clipPath:'inset(0% 0% 0% 0%)', duration:d, ease:'steps(' + n + ')', immediateRender:false}, t); tl.set(sel, {clipPath:'none'}, t + d + 0.01); };
+// rubber stamp: scale 1.4 -> 1 in 0.18 s, slight rotate, 2-frame shake of what it lands on
+const slam = (tl, sel, t, rot, target) => { tl.set(sel, {opacity:0, rotation:rot}, 0); tl.fromTo(sel, {opacity:0, scale:1.4, rotation:rot - 5}, {opacity:0.94, scale:1, rotation:rot, duration:0.18, ease:'power4.in', immediateRender:false}, t); if (target) shake(tl, target, t + 0.18, 7); };
+// red pen: draw a path on
+const draw = (tl, sel, t, d) => tl.fromTo(sel, {attr:{'stroke-dashoffset':1.1}}, {attr:{'stroke-dashoffset':0}, duration:d||0.35, ease:'power1.inOut', immediateRender:false}, t);
+// idle paper drift so no shot is ever frozen
+const idle = (tl, sel, dur, amp, rot) => { const n = Math.max(1, Math.floor(dur / 0.9)); tl.fromTo(sel, {y:0, rotation:0}, {y:-(amp||9), rotation:(rot===undefined?0.6:rot), duration:0.9, ease:'sine.inOut', repeat:n - 1, yoyo:true, immediateRender:false}, 0); };
+// paper feed transitions
+const feedIn = (tl, sel) => tl.fromTo(sel, {y:1500}, {y:0, duration:0.42, ease:'power3.out'}, 0);
+const feedOut = (tl, sel, t) => { tl.fromTo(sel, {y:0}, {y:-1500, duration:0.3, ease:'power3.in', immediateRender:false}, t); tl.set(sel, {autoAlpha:0}, t + 0.31); };
+
+    const tl = gsap.timeline({ paused: true });
+
+    feedIn(tl, '#st-stage');
+    idle(tl, '#st-float', 10.062, 8, 0.5);
+    hide(tl, ['#st-f-neutral']); show(tl, '#st-f-smile', 0);
+    hop(tl, '#st-s', 0.284, 26);
+    print(tl, '#st-bl', 0.12, 7, 0.02);
+    print(tl, '#st-bv', 0.3, 6, 0.04);
+    bump(tl, '#st-bv', 2.322, 1.08);
+    print(tl, '#st-min', 1.374, 16, 0.02);
+    bump(tl, '#st-mv', 3.222, 1.2);
+    // S5: the box is printed, a black pen ticks it: "responsible"
+    print(tl, '#st-cb', 4.185, 13);
+    print(tl, '#st-fine', 4.963, 10, 0.03);
+    draw(tl, '#st-tick', 5.833, 0.25);
+    mouth(tl, 'st-f', 'smile', 'smile', 5.833);
+    hop(tl, '#st-s', 6.462, 18);
+    // S6: red pen strikes the choice, circles the $143
+    draw(tl, '#st-strike', 7.249, 0.22);
+    mouth(tl, 'st-f', 'smile', 'neutral', 7.249);
+    shake(tl, '#st-s', 7.449, 8);
+    bump(tl, '#st-mv', 8.185, 1.35);
+    tl.to('#st-mv', {color:'#D7261E', duration:0.1}, 8.185);
+    tl.fromTo('#st-s', {scale:1}, {scale:1.03, duration:0.5, ease:'power3.out', immediateRender:false, transformOrigin:'50% 70%'}, 8.235);
+    mouth(tl, 'st-f', 'neutral', 'shock', 9.015);
+    shake(tl, '#st-min', 9.015, 10);
+    feedOut(tl, '#st-stage', 9.442);
+
+    window.__timelines["statement"] = tl;
+  })();
+  </script>
+</template>

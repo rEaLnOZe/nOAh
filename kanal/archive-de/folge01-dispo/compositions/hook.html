@@ -1,0 +1,75 @@
+<template>
+  <style>
+
+#root { position:absolute; inset:0; overflow:hidden; }
+.abs { position:absolute; }
+.hl { font-family:'Archivo Black', sans-serif; color:#1D2130; line-height:1.04; }
+.lbl { font-family:'Nunito', sans-serif; font-weight:900; color:#1D2130; font-size:52px; line-height:1.15; }
+.ctr { left:120px; width:768px; text-align:center; }
+.sh { filter: drop-shadow(8px 8px 0 #1D2130); }
+.pill { display:inline-block; padding:4px 28px 8px; border:6px solid #1D2130; border-radius:999px; background:#F2B33D; box-shadow:8px 8px 0 #1D2130; }
+.tab { font-variant-numeric: tabular-nums; }
+.full { left:0; top:0; width:1080px; height:1920px; }
+
+
+#h-title { top:304px; font-size:104px; }
+#h-arm { display:inline-block; color:#E5533C; transform-origin:50% 60%; }
+#h-cam { transform-origin:504px 880px; }
+#h-balloon { left:680px; top:520px; transform-origin:50% 100%; }
+#h-card { left:194px; top:680px; transform-origin:50% 100%; }
+
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+
+<div id="h-stage" class="abs full">
+  <div id="h-cam" class="abs full">
+    <div id="h-title" class="abs hl ctr">Dein Dispo<br>macht dich<br><span id="h-arm">arm.</span></div>
+    <svg id="h-balloon" class="abs sh" viewBox="0 0 200 230" width="180" height="207" style="overflow:visible">
+      <path d="M100 166 C 92 190, 70 196, 64 230" fill="none" stroke="#1D2130" stroke-width="5" stroke-linecap="round"/>
+      <path d="M89 178 L111 178 L100 160 Z" fill="#E5533C" stroke="#1D2130" stroke-width="5" stroke-linejoin="round"/>
+      <circle cx="100" cy="88" r="78" fill="#E5533C" stroke="#1D2130" stroke-width="6.5"/>
+      <rect x="54" y="77" width="92" height="22" rx="11" fill="#F3EDE2" stroke="#1D2130" stroke-width="5.5"/>
+    </svg>
+    <div id="h-card" class="abs"><svg class="sh" viewBox="-8 -8 436 286" width="620" height="407" style="overflow:visible">
+<rect x="0" y="0" width="420" height="270" rx="34" fill="#5A9BD8" stroke="#1D2130" stroke-width="4.06"/>
+<rect x="40" y="70" width="84" height="64" rx="12" fill="#F2B33D" stroke="#1D2130" stroke-width="4.06"/>
+<path d="M40 102 H124 M82 70 V134" stroke="#1D2130" stroke-width="2.85"/>
+<path d="M40 214 H170" stroke="#1D2130" stroke-width="8" stroke-linecap="round" opacity=".35"/>
+<circle cx="258" cy="118" r="13" fill="#1D2130"/><circle cx="336" cy="118" r="13" fill="#1D2130"/><path id="h-c-neutral" d="M266.0 176 L328.0 176" fill="none" stroke="#1D2130" stroke-width="4.064516129032258" stroke-linecap="round" opacity="0"/><path id="h-c-frown" d="M266.0 184 Q297 162 328.0 184" fill="none" stroke="#1D2130" stroke-width="4.064516129032258" stroke-linecap="round" opacity="1"/><path id="h-c-smile" d="M266.0 170 Q297 198 328.0 170" fill="none" stroke="#1D2130" stroke-width="4.064516129032258" stroke-linecap="round" opacity="0"/><path id="h-c-shock" d="M266.0 180 q15.5 -14 31.0 0 q15.5 14 31.0 0" fill="none" stroke="#1D2130" stroke-width="4.064516129032258" stroke-linecap="round" opacity="0"/>
+</svg></div>
+  </div>
+</div>
+
+  </div>
+  <script>
+  (function() {
+
+const pop = (tl, sel, t, extra) => tl.fromTo(sel, Object.assign({scale:0.4, opacity:0}, (extra||{}).from||{}), Object.assign({scale:1, opacity:1, duration:0.35, ease:'back.out(1.6)'}, (extra||{}).to||{}), t);
+const mouth = (tl, p, from, to, t) => { tl.set('#'+p+'-'+from, {opacity:0}, t); tl.set('#'+p+'-'+to, {opacity:1}, t); };
+const euro = v => { const r = Math.round(v); const a = Math.abs(r).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.'); return (r < 0 ? '\u2212' : '') + a + ' \u20ac'; };
+const $ = s => document.querySelector(s);
+const bump = (tl, sel, t, s) => { tl.fromTo(sel, {scale:1}, {scale:s||1.08, duration:0.1, ease:'power2.out', immediateRender:false}, t); tl.to(sel, {scale:1, duration:0.2, ease:'back.out(2.5)'}, t + 0.1); };
+const hop = (tl, sel, t, h) => { tl.fromTo(sel, {y:0}, {y:-(h||40), duration:0.15, ease:'power2.out', immediateRender:false}, t); tl.to(sel, {y:0, duration:0.3, ease:'bounce.out'}, t + 0.15); };
+const shake = (tl, sel, t, a) => { a = a||14; tl.fromTo(sel, {x:0}, {keyframes:[{x:-a,duration:0.05},{x:a*0.8,duration:0.05},{x:-a*0.4,duration:0.05},{x:0,duration:0.06}], immediateRender:false}, t); };
+const whipIn = (tl, sel, t) => tl.fromTo(sel, {x:1100, filter:'blur(10px)'}, {x:0, filter:'blur(0px)', duration:0.42, ease:'power3.out'}, t);
+const whipOut = (tl, sel, t) => tl.fromTo(sel, {x:0, filter:'blur(0px)'}, {x:-1100, filter:'blur(10px)', duration:0.3, ease:'power3.in', immediateRender:false}, t);
+
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo('#h-cam', {scale:1}, {scale:1.08, duration:1.4, ease:'power2.out'}, 1/30);
+    // Ballon schwingt ab t=0 (+-6 Grad, 0,8 s Zyklus)
+    tl.fromTo('#h-balloon', {rotation:0}, {rotation:6, duration:0.2, ease:'sine.out'}, 0);
+    for (let i=0;i<4;i++) {
+      tl.to('#h-balloon', {rotation:-6, duration:0.4, ease:'sine.inOut'}, 0.2 + i*0.8);
+      tl.to('#h-balloon', {rotation:6, duration:0.4, ease:'sine.inOut'}, 0.6 + i*0.8);
+    }
+    tl.to('#h-arm', {scale:1.15, duration:0.1, ease:'power2.out'}, 1.170);
+    tl.to('#h-arm', {scale:1, duration:0.3, ease:'back.out(2.2)'}, 1.270);
+    mouth(tl, 'h-c', 'frown', 'shock', 1.625);
+    hop(tl, '#h-card', 2.541, 36);
+    whipOut(tl, '#h-stage', 2.839);
+
+    window.__timelines["hook"] = tl;
+  })();
+  </script>
+</template>

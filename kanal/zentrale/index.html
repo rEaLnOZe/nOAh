@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tiny Print Zentrale</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Nunito:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ruhiger Regieraum, sachlich, Stand auf einen Blick
+   IDEA: der Schneidetisch des Kanals - Papier, Tinte, harte Schatten wie im Video selbst
+   PICTURE: das fertige Short im Telefonrahmen plus Timeline mit Wellenform und Satzblöcken
+   COLOUR and TYPE: Papier #F3EDE2, Tinte #1D2130, Gold/Grün/Rot aus der Bibel; Archivo Black + Nunito
+   LAYOUT: Status oben, Studio als Hauptbild, darunter Arbeiten mit Claude, Upload, Plan, Quellen */
+:root{color-scheme:light dark;
+--bg:light-dark(#F3EDE2,#171A26);--surf:light-dark(#E6DCCB,#22263A);--card:light-dark(#FFFDF8,#262B40);
+--ink:light-dark(#1D2130,#F3EDE2);--mute:light-dark(#5b5f6e,#b4b0a6);--line:light-dark(#1D2130,#F3EDE2);
+--green:#1E9E6A;--gold:#F2B33D;--red:#E5533C;--blue:#5A9BD8;--sh:light-dark(#1D2130,#05060b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Archivo Black",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(28px,4vw,44px)}h2{font-size:clamp(24px,3vw,32px);margin-bottom:6px}h3{font-size:18px}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.band.alt{background:var(--surf)}
+.sub{color:var(--mute);margin:0 0 20px;max-width:70ch}
+.box{background:var(--card);border:3px solid var(--line);border-radius:16px;box-shadow:6px 6px 0 var(--sh);padding:18px}
+button,select,textarea,input{font:inherit;color:inherit}
+button{min-height:44px;padding:8px 16px;border:3px solid var(--line);border-radius:12px;background:var(--card);font-weight:900;cursor:pointer;box-shadow:3px 3px 0 var(--sh)}
+button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--sh)}
+button.pri{background:var(--gold);color:#1D2130}
+button:focus-visible,select:focus-visible,textarea:focus-visible,.seg:focus-visible,.chip:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.pill{display:inline-block;padding:2px 12px;border-radius:99px;border:2px solid var(--line);font-weight:900;font-size:14px;white-space:nowrap}
+.pill.wait{background:var(--gold);color:#1D2130}.pill.done{background:var(--green);color:#fff}.pill.todo{background:transparent}
+/* Kopf */
+.top{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:end;justify-content:space-between}
+.top p{margin:6px 0 0;color:var(--mute)}
+.now{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px;margin-top:24px}
+.now .box strong{font-family:"Archivo Black";font-size:22px;font-weight:400;display:block;margin:8px 0}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;list-style:none;margin:0;padding:0}
+.steps li{border:2px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--card);font-size:14px}
+.steps b{display:flex;gap:6px;align-items:center;font-weight:900}
+.steps i{width:12px;height:12px;border-radius:50%;border:2px solid var(--line);flex:none}
+.steps .done i{background:var(--green)}.steps .wait i{background:var(--gold)}.steps .wait{box-shadow:4px 4px 0 var(--gold)}
+.steps span{color:var(--mute);display:block;line-height:1.3;margin-top:2px}
+/* Studio */
+.studio{display:grid;grid-template-columns:minmax(240px,340px) minmax(0,1fr);gap:28px;align-items:start}
+.phone{border:6px solid #1D2130;border-radius:28px;overflow:hidden;box-shadow:8px 8px 0 var(--sh);background:#1D2130;aspect-ratio:9/16}
+.phone video{width:100%;height:100%;display:block;object-fit:cover}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.tc{font-variant-numeric:tabular-nums;font-weight:900;white-space:nowrap}
+.cur .k{font-weight:900;font-size:13px;color:var(--mute)}
+.cur .say{font-family:"Archivo Black";font-size:clamp(22px,2.6vw,30px);line-height:1.15;margin:4px 0 14px}
+.say span{transition:color .1s}.say span.on{color:var(--red)}
+.cur .scr{background:var(--surf);border-radius:12px;padding:10px 14px;margin:4px 0 14px}
+.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:6px}
+.checks div{border:2px solid var(--line);border-radius:10px;padding:6px 10px;font-size:14px}
+.checks b{display:block;font-size:18px}.ok b{color:var(--green)}.bad b{color:var(--red)}
+.tl{margin-top:22px}
+.fig{position:relative;height:150px;border:3px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden;cursor:pointer;touch-action:none}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%}
+.segs{position:absolute;left:0;right:0;bottom:0;height:46px}
+.seg{position:absolute;top:0;bottom:0;border-left:2px solid var(--line);background:color-mix(in srgb,var(--blue) 22%,transparent);font-weight:900;font-size:13px;padding:4px;overflow:hidden;white-space:nowrap}
+.seg.on{background:var(--gold);color:#1D2130}
+.head{position:absolute;top:0;bottom:0;width:3px;background:var(--red);pointer-events:none}
+.ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:4px}
+.list{margin-top:18px;max-height:360px;overflow:auto;border:3px solid var(--line);border-radius:14px;background:var(--card)}
+.list button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:4.2em minmax(0,1fr) minmax(0,1fr);gap:12px;width:100%;padding:10px 14px;border-bottom:1px solid color-mix(in srgb,var(--line) 20%,transparent);cursor:pointer}
+.list button:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+.list button.on{background:color-mix(in srgb,var(--gold) 35%,transparent)}
+.list .t{font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}.list .s{color:var(--mute);font-size:14px}
+/* Claude */
+.work{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
+.chip{min-height:40px;padding:6px 12px;border:2px solid var(--line);border-radius:99px;background:var(--card);font-weight:900;cursor:pointer;box-shadow:none}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+label{font-weight:900;display:block;margin-top:10px}
+select,textarea{width:100%;font-size:16px;padding:10px 12px;border:3px solid var(--line);border-radius:12px;background:var(--card)}
+textarea{min-height:96px;resize:vertical}
+pre{white-space:pre-wrap;background:#1D2130;color:#F3EDE2;border-radius:12px;padding:14px;font:500 15px/1.5 ui-monospace,Menlo,monospace;margin:8px 0 12px;min-height:120px}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.note{font-size:14px;color:var(--mute)}
+.ok-msg{color:var(--green);font-weight:900;margin-left:8px}
+/* Looks */
+.looks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.look{display:flex;flex-direction:column;gap:10px}
+.look img{width:100%;border:3px solid var(--line);border-radius:14px;display:block;background:var(--card)}
+.look .fr{aspect-ratio:9/16;object-fit:cover}
+.look .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:8px;align-items:center}
+.look .av{border-radius:50%;aspect-ratio:1}
+.look.rec .fr{box-shadow:6px 6px 0 var(--gold)}
+.look p{margin:0;font-size:15px}.look button{margin-top:auto}.look .mo{color:var(--mute);font-size:14px}
+@media(max-width:900px){.looks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Skills */
+.skl .part i{background:linear-gradient(90deg,var(--gold) 50%,transparent 50%)}.skl .na{opacity:.6}.skl .later i{border-style:dashed}
+/* Lokale Antwort */
+.answer{margin-top:16px;border:3px solid var(--line);border-radius:14px;background:var(--card);padding:12px 14px}
+.answer .row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+#ansLog{max-height:420px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:8px}
+#ansLog .tool{color:var(--mute);font-size:14px}#ansLog .err{color:var(--red);font-size:14px}#ansLog .you{font-weight:900;margin-top:10px}
+/* Upload, Plan, Quellen */
+.up{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.field{margin-bottom:16px}.field .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.field .val{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px 14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.thumb{width:100%;max-width:240px;border:3px solid var(--line);border-radius:14px;box-shadow:6px 6px 0 var(--sh);display:block}
+table{width:100%;border-collapse:collapse;background:var(--card);border:3px solid var(--line);border-radius:14px;overflow:hidden}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid color-mix(in srgb,var(--line) 20%,transparent);vertical-align:top}
+th{font-weight:900;background:var(--surf)}
+td a{color:inherit;text-decoration-color:var(--blue);text-decoration-thickness:2px}
+.cols{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px}
+.log{list-style:none;padding:0;margin:0}.log li{padding:8px 0;border-bottom:1px solid color-mix(in srgb,var(--line) 20%,transparent)}
+.log b{font-variant-numeric:tabular-nums;white-space:nowrap;margin-right:8px}
+.scroll{overflow-x:auto}
+@media(max-width:900px){.now,.work,.up,.cols{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.studio{grid-template-columns:minmax(0,1fr)}.phone{max-width:300px;margin:0 auto}
+ .list button{grid-template-columns:3.6em minmax(0,1fr)}.list .s{grid-column:2}
+ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:900}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band"><div class="wrap">
+ <div class="top">
+  <div><h1>Tiny Print · Zentrale</h1><p id="upd">Lade Projektstand …</p></div>
+  <span class="pill wait" id="statePill">…</span>
+ </div>
+ <div class="now">
+  <div class="box"><span class="pill" id="epPill">Episode</span><strong id="nowState"></strong><div id="nowDetail"></div></div>
+  <ol class="steps" id="steps" aria-label="Pipeline"></ol>
+ </div>
+</div></header>
+
+<section class="band" id="pipeline"><div class="wrap">
+ <h2 id="skTitle">Skills</h2>
+ <p class="sub">Jede Folge läuft durch alle Schritte des youtube-agent-skill (kanal/skill-pipeline.md), dort wo der Skill etwas zu tun hat.</p>
+ <ul class="steps skl" id="skList"></ul>
+</div></section>
+
+<section class="band alt" id="studio"><div class="wrap">
+ <h2>Studio</h2>
+ <p class="sub">Das fertige Short mit Schnitt-Timeline: jeder Block ist ein gesprochener Satz und damit ein Bild-Beat. Klick auf die Timeline oder einen Satz springt dorthin. Tasten: Leertaste spielt ab, Pfeil links/rechts wechselt den Satz.</p>
+ <div class="studio">
+  <div>
+   <div class="phone"><video id="vid" src="ep01.mp4" poster="thumbnail.png" controls playsinline preload="metadata"></video></div>
+   <div class="ctl">
+    <button id="prev" aria-label="Vorheriger Satz">‹ Satz</button>
+    <button id="play" class="pri">Abspielen</button>
+    <button id="next" aria-label="Nächster Satz">Satz ›</button>
+    <span class="tc" id="tc">0,0 s</span>
+   </div>
+  </div>
+  <div class="cur">
+   <div class="k" id="curK">Satz 1</div>
+   <div class="say" id="curSay"></div>
+   <div class="k">Im Bild</div>
+   <div class="scr" id="curScr"></div>
+   <button id="editThis">Diesen Satz ändern lassen</button>
+   <div class="k" style="margin-top:18px">Hook- und Formatprüfung</div>
+   <div class="checks" id="checks"></div>
+  </div>
+ </div>
+ <div class="tl">
+  <div class="fig" id="fig" role="slider" aria-label="Timeline" tabindex="0"><canvas id="wave"></canvas><div class="segs" id="segs"></div><div class="head" id="head"></div></div>
+  <div class="ticks" id="ticks"></div>
+  <div class="list" id="list"></div>
+ </div>
+</div></section>
+
+<section class="band" id="look"><div class="wrap">
+ <h2>Look und Branding</h2>
+ <p class="sub" id="lookSub"></p>
+ <div class="looks" id="looks"></div>
+ <h3 style="margin:28px 0 10px">Kanalname</h3>
+ <div class="scroll"><table class="stack"><thead><tr><th>Name</th><th>Handle</th><th>Strategie</th><th>Status</th></tr></thead><tbody id="names"></tbody></table></div>
+</div></section>
+
+<section class="band" id="claude"><div class="wrap">
+ <h2>Mit Claude arbeiten</h2>
+ <p class="sub">Hier stellst du Aufträge für den youtube-agent-skill zusammen. „An Claude senden“ geht lokal (über die Brücke auf deinem Rechner) direkt an Claude Code, die Antwort erscheint live darunter. Online auf claude.ai geht er als Kommentar an die Cloud-Sitzung. Ohne Verbindung: kopieren und im Chat einfügen.</p>
+ <div class="work">
+  <div class="box">
+   <div class="quick" id="quick"></div>
+   <label>Skill</label>
+   <div class="chips" id="skills" role="group" aria-label="Skill"></div>
+   <label for="epSel">Folge</label>
+   <select id="epSel"></select>
+   <label for="note">Was genau?</label>
+   <textarea id="note" placeholder="z. B. Hook kürzer, Satz 15 mit anderer Zahl, Thumbnail mit grünem Akzent"></textarea>
+  </div>
+  <div>
+   <h3>Auftrag</h3>
+   <pre id="out"></pre>
+   <button class="pri" id="send" disabled>An Claude senden</button> <button id="copy">Kopieren</button><span class="ok-msg" id="copied" aria-live="polite"></span>
+   <div class="answer" id="answer" hidden><div class="row"><h3>Antwort von Claude</h3><span><button id="stop" hidden>Stopp</button> <button id="newSess" title="Neue Claude-Sitzung beginnen">Neue Sitzung</button></span></div><div id="ansLog" aria-live="polite"></div></div>
+   <p class="note" id="sendInfo">Verbindung zur Sitzung wird geprüft …</p><p class="note" id="skillInfo"></p>
+  </div>
+ </div>
+</div></section>
+
+<section class="band alt" id="upload"><div class="wrap">
+ <h2>Upload-Paket Episode 1</h2>
+ <p class="sub">Erst nach deinem Ja. Danach trägst du diese Felder in YouTube Studio ein, ich sage dir Schritt für Schritt, wo.</p>
+ <div class="up">
+  <div id="fields"></div>
+  <div>
+   <img class="thumb" src="thumbnail.png" alt="Thumbnail Episode 1: 19 YEARS?">
+   <h3 style="margin:22px 0 10px">Einstellungen in YouTube Studio</h3>
+   <table class="stack"><thead><tr><th>Feld</th><th>Eintrag</th></tr></thead><tbody id="settings"></tbody></table>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="plan"><div class="wrap">
+ <h2>Serienplan</h2>
+ <p class="sub">10 eigenständige Folgen, drei pro Woche (Mo/Mi/Fr). Zahlen in späteren Folgen sind Spuren, keine Fakten: Jede wird vor dem Skript per Websuche geprüft.</p>
+ <div class="scroll"><table class="stack"><thead><tr><th>#</th><th>Titel</th><th>Mechanik</th><th>Wendung</th><th>Status</th></tr></thead><tbody id="eps"></tbody></table></div>
+</div></section>
+
+<section class="band alt" id="quellen"><div class="wrap cols">
+ <div><h2>Quellen Episode 1</h2><p class="sub">Jede Zahl im Video, geprüft am 05.12.2026.</p>
+  <table class="stack"><thead><tr><th>Zahl</th><th>Wert</th><th>Quelle</th></tr></thead><tbody id="src"></tbody></table></div>
+ <div><h2>Verlauf</h2><p class="sub">Was zuletzt gemacht wurde (Git).</p><ul class="log" id="log"></ul></div>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const md=s=>esc(s).replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,(m,t,u)=>`<a href="${u}">${t}</a>`).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
+const sec=t=>t.toFixed(1).replace('.',',')+' s';
+const SKILLS={
+ 'yt-script':'Skript schreiben: 5 Hooks, bewertet, ganzes Skript mit Beats',
+ 'yt-package':'Titel und Thumbnail als Paar, mit Lint',
+ 'yt-seo':'Beschreibung, Tags, Suchbegriffe',
+ 'yt-viral':'Was gerade in der Nische funktioniert',
+ 'yt-plan':'Wochen- oder Monatsplan',
+ 'yt-retention':'Retention-Export aus Studio auswerten',
+ 'yt-comment':'Kommentare beantworten',
+ 'yt-audit':'Kanal-Audit',
+ 'yt-chapters':'Kapitel aus dem Transkript (bei Shorts: nur Check)',
+ 'yt-edit':'Pausen, Füllwörter, Wiederholungen in der Stimme finden',
+ 'yt-shorts':'Shorts aus Langvideos schneiden (aktuell nur Check)',
+ 'Video bauen':'HyperFrames-Bau mit Prüfung gegen die Bibel'};
+let D,skill='yt-script',cur=0;
+const v=$('vid');
+
+const inl=document.getElementById('inline-data');(inl?Promise.resolve(JSON.parse(inl.textContent)):fetch('data.json').then(r=>r.json())).then(d=>{D=d;render()}).catch(()=>{$('upd').textContent='Projektdaten konnten nicht geladen werden. Lokal bitte index.html aus dem ZIP öffnen (Daten sind dort eingebettet).'});
+
+function render(){
+ $('upd').textContent='Stand '+D.updated;
+ $('statePill').textContent='Folge '+D.now.episode+': '+D.now.state;
+ $('epPill').textContent='Episode '+D.now.episode;
+ $('nowState').textContent=D.now.state;
+ $('nowDetail').textContent=D.now.detail;
+ $('steps').innerHTML=D.pipeline.map(([n,s,t])=>`<li class="${esc(s)}"><b><i></i>${esc(n)}</b><span>${esc(t)}</span></li>`).join('');
+ $('checks').innerHTML=D.video.checks.map(([k,val,ok,rule])=>`<div class="${ok?'ok':'bad'}">${esc(k)}<b>${esc(val)}</b>Regel ${esc(rule)}</div>`).join('');
+ const T=D.video.duration;
+ $('segs').innerHTML=D.sentences.map((s,i)=>`<div class="seg" data-i="${i}" style="left:${s.start/T*100}%;width:${(s.end-s.start)/T*100}%">${s.n}</div>`).join('');
+ $('ticks').innerHTML=[0,10,20,30,40,50,60].map(t=>`<span>${t} s</span>`).join('');
+ $('list').innerHTML=D.sentences.map((s,i)=>`<button data-i="${i}"><span class="t">${sec(s.start)}</span><span>${esc(s.text)}</span><span class="s">${md(s.screen)}</span></button>`).join('');
+ $('list').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};
+ // Upload
+ const U=D.upload;
+ $('fields').innerHTML=[['Titel',U.title],['Beschreibung',U.description],['Tags',U.tags]].map(([k,val],i)=>`<div class="field"><div class="row"><h3>${k}</h3><button data-c="${i}">Kopieren</button></div><div class="val" id="f${i}">${esc(val)}</div></div>`).join('');
+ $('fields').onclick=e=>{const b=e.target.closest('button[data-c]');if(b)copy($('f'+b.dataset.c).textContent,b)};
+ $('settings').innerHTML=U.settings.map(([k,val])=>`<tr><td><b>${esc(k)}</b></td><td>${md(val.replace(/`/g,''))}</td></tr>`).join('');
+ $('eps').innerHTML=D.episodes.map(e=>`<tr><td><b>${e.n}</b></td><td><b>${esc(e.title)}</b></td><td>${esc(e.mechanism)}</td><td>${esc(e.turn)}</td><td><span class="pill ${e.n===1?'wait':'todo'}">${e.n===1?'fertig, wartet':'geplant'}</span></td></tr>`).join('');
+ $('src').innerHTML=D.sources.map(s=>`<tr><td>${esc(s.number)}</td><td>${md(s.value)}</td><td>${md(s.source)}</td></tr>`).join('');
+ renderLooks();
+ $('skTitle').textContent='Skills für Folge '+D.skills.episode;
+ $('skList').innerHTML=D.skills.rows.map(([n,st,t])=>`<li class="${esc(st)}"><b><i></i>${esc(n)}</b><span>${esc(t)}</span></li>`).join('');
+ $('log').innerHTML=D.log.map(([d,m])=>`<li><b>${esc(d)}</b>${esc(m)}</li>`).join('');
+ $('epSel').innerHTML=D.episodes.map(e=>`<option value="${e.n}">${e.n} · ${esc(e.title)}</option>`).join('');
+ $('skills').innerHTML=Object.keys(SKILLS).map(k=>`<button class="chip" aria-pressed="${k===skill}" data-k="${esc(k)}">${k.startsWith('yt')?'/'+k:k}</button>`).join('');
+ $('skills').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;skill=b.dataset.k;for(const c of $('skills').children)c.setAttribute('aria-pressed',c===b);build()};
+ const Q=[['Episode 1 freigeben',()=>({s:'Upload',ep:1,t:'Ja, Episode 1 ist freigegeben. Sag mir Schritt für Schritt, was ich in YouTube Studio wo eintrage.'})],
+  ['Nächste Folge bauen',()=>({s:'Video bauen',ep:2,t:'Baue die nächste Folge aus series-plan.md komplett: Skript, Zahlen prüfen, Stimme, HyperFrames-Bau, strenge Prüfung, Upload-Paket. Nicht hochladen.'})],
+  ['Andere Titel',()=>({s:'yt-package',ep:+$('epSel').value,t:'Gib mir 5 Titel-Varianten mit unterschiedlicher Strategie und passendem Thumbnail-Text.'})],
+  ['Planung täglich anlegen',()=>({s:'yt-plan',ep:2,t:'Lege die geplante Aufgabe an: Mo/Mi/Fr 19:40 deutscher Zeit die nächste Folge bauen und mir zur Freigabe vorlegen, nie hochladen.'})]];
+ $('quick').innerHTML=Q.map((q,i)=>`<button data-q="${i}">${q[0]}</button>`).join('');
+ $('quick').onclick=e=>{const b=e.target.closest('button[data-q]');if(!b)return;const r=Q[+b.dataset.q][1]();setTask(r.s,r.ep,r.t)};
+ $('epSel').onchange=build;$('note').oninput=build;
+ build();
+ const ro=new ResizeObserver(draw);ro.observe($('fig'));
+ show(0);
+}
+function renderLooks(){
+ const L=D.looks;$('lookSub').textContent=L.intro;
+ $('looks').innerHTML=L.styles.map(x=>`<div class="look ${x.rec?'rec':''}"><img class="fr" src="${esc(x.frame)}" alt="Styleframe ${esc(x.name)}" loading="lazy">
+  <h3>${esc(x.name)} ${x.rec?'<span class="pill done">gewählt</span>':x.current?'<span class="pill todo">bisher</span>':''}</h3>
+  <p>${esc(x.idea)}</p><p class="mo"><b>Motion:</b> ${esc(x.motion)}</p>
+  <div class="row2"><img class="av" src="${esc(x.avatar)}" alt="Kanalbild ${esc(x.name)}" loading="lazy"><img src="${esc(x.banner)}" alt="Banner ${esc(x.name)}" loading="lazy"></div>
+  <button data-look="${esc(x.name)}">Diesen Look nehmen</button></div>`).join('');
+ $('looks').onclick=e=>{const b=e.target.closest('button[data-look]');if(b)setTask('Video bauen',1,`Stelle den Kanal auf den Look "${b.dataset.look}" um: Bibel anpassen, Episode 1 in diesem Look neu bauen, Kanalbild und Banner final rendern, Prüfung gegen die Bibel.`)};
+ $('names').innerHTML=L.names.map(n=>`<tr><td><b>${esc(n[0])}</b></td><td>${esc(n[1])}</td><td>${esc(n[2])}</td><td>${esc(n[3])}</td></tr>`).join('');
+}
+function setTask(s,ep,t){skill=s;for(const c of $('skills').children)c.setAttribute('aria-pressed',c.dataset.k===s);$('epSel').value=ep;$('note').value=t;build();$('claude').scrollIntoView({behavior:'smooth'})}
+function build(){
+ const ep=D.episodes.find(e=>e.n==$('epSel').value)||D.episodes[0];
+ const head=skill.startsWith('yt')?'/'+skill:skill==='Upload'?'Upload':'Video bauen (HyperFrames)';
+ $('out').textContent=`${head} · Folge ${ep.n}: ${ep.title}\n\n${$('note').value.trim()||'(Was soll ich tun? Feld links ausfüllen.)'}\n\nKontext: kanal/bible.md, kanal/voice.md, kanal/series-plan.md, kanal/skill-pipeline.md. Alles auf Englisch. Nichts hochladen ohne mein Ja.`;
+ $('skillInfo').textContent=SKILLS[skill]||'Upload-Anleitung für YouTube Studio';
+}
+function copy(text,btn){
+ const done=ok=>{$('copied').textContent='';if(btn){const o=btn.textContent;btn.textContent=ok?'Kopiert':'Markieren und kopieren';setTimeout(()=>btn.textContent=o,1600)}};
+ navigator.clipboard.writeText(text).then(()=>done(true),()=>done(false));
+}
+$('copy').onclick=()=>navigator.clipboard.writeText($('out').textContent).then(()=>$('copied').textContent='Kopiert',()=>$('copied').textContent='Kopieren blockiert: Text markieren und kopieren');
+let CM=null;
+let LOCAL=false,busy=false;
+fetch('/bridge',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.ok){LOCAL=true;$('answer').hidden=false;updSend()}}).catch(()=>{});
+function line(cls,txt){const d=document.createElement('div');d.className=cls;d.textContent=txt;$('ansLog').appendChild(d);$('ansLog').scrollTop=1e9}
+async function askLocal(text){
+ busy=true;$('send').disabled=true;$('stop').hidden=false;line('you','Du: '+text.split('\n')[0]);$('copied').textContent='Claude arbeitet …';
+ try{
+  const r=await fetch('/ask',{method:'POST',headers:{'Content-Type':'application/json','X-Zentrale':'1'},body:JSON.stringify({text})});
+  if(!r.ok){const j=await r.json().catch(()=>({}));line('err',j.error||('Fehler '+r.status));return}
+  const rd=r.body.getReader(),dec=new TextDecoder();let buf='';
+  for(;;){const {value,done}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});let i;
+   while((i=buf.indexOf('\n\n'))>=0){const ev=buf.slice(0,i);buf=buf.slice(i+2);if(!ev.startsWith('data: '))continue;
+    let m;try{m=JSON.parse(ev.slice(6))}catch(e){continue}
+    if(m.t==='text')line('txt',m.v);else if(m.t==='tool')line('tool','› '+m.v);else if(m.t==='err')line('err',m.v);else if(m.t==='start')line('tool',m.v);else if(m.t==='result')line('tool',m.v)}}
+ }catch(e){line('err','Verbindung zur Brücke verloren: läuft node kanal/zentrale/bridge.mjs noch?')}
+ finally{busy=false;$('stop').hidden=true;$('copied').textContent='';updSend();
+  fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{D=d;render()}).catch(()=>{})}
+}
+$('stop').onclick=()=>fetch('/stop',{method:'POST',headers:{'X-Zentrale':'1'}});
+$('newSess').onclick=()=>fetch('/new',{method:'POST',headers:{'X-Zentrale':'1'}}).then(()=>line('tool','Neue Sitzung: der nächste Auftrag startet ohne Vorgeschichte.'));
+async function updSend(){
+ const info=$('sendInfo'),b=$('send');
+ if(LOCAL){b.disabled=busy;info.textContent='Verbunden mit Claude Code auf deinem Rechner. Antworten erscheinen hier live.';return}
+ if(!CM){b.disabled=true;info.textContent='Nicht verbunden. Lokal: im Repo-Ordner node kanal/zentrale/bridge.mjs starten und http://localhost:4747 öffnen. Sonst kopieren und im Chat einfügen.';return}
+ const st=await CM.canSendToClaude().catch(()=>'off');b.disabled=st!=='available';
+ info.textContent={available:'Verbunden: geht direkt an die Claude-Sitzung, Antwort als Kommentar an diesem Auftrag.',no_session:'Gerade keine Claude-Sitzung erreichbar. Kopieren und im Chat einfügen.',writers_only:'Nur Bearbeiter der Seite können senden.'}[st]||'Senden hier nicht verfügbar, bitte kopieren.';
+}
+(async()=>{try{CM=window.claude&&window.claude.use?await window.claude.use('comments'):null}catch(e){CM=null}updSend()})();
+$('send').onclick=async()=>{
+ if(LOCAL){if(!busy)askLocal($('out').textContent);return}
+ if(!CM)return;let t=$('out').textContent;const enc=new TextEncoder();while(enc.encode(t).length>4000)t=t.slice(0,-50);
+ $('send').disabled=true;$('copied').textContent='Sende …';
+ try{const anchor=await CM.anchorFor($('out'));await CM.sendToClaude({anchor,text:t});$('copied').textContent='Gesendet. Meine Antwort kommt als Kommentar an diesem Auftrag.'}
+ catch(e){$('copied').textContent=e&&e.code==='consent_required'?'Bitte erlauben, dass die Seite in deinem Namen kommentiert, dann nochmal senden.':e&&e.code==='claude_unavailable'?'Claude gerade nicht erreichbar, nichts gesendet. Bitte kopieren.':'Nicht gesendet ('+((e&&e.code)||'Fehler')+'). Bitte kopieren und im Chat einfügen.'}
+ updSend();
+};
+$('editThis').onclick=()=>{const s=D.sentences[cur];setTask('yt-script',1,`Ändere Satz ${s.n} ("${s.text}"): `);$('note').focus()};
+
+function draw(){
+ if(!D)return;const c=$('wave'),W=c.clientWidth,H=c.clientHeight,dpr=devicePixelRatio||1;
+ c.width=W*dpr;c.height=H*dpr;const g=c.getContext('2d');g.scale(dpr,dpr);
+ const P=D.peaks,mid=(H-46)/2,bw=W/P.length;
+ g.fillStyle=getComputedStyle(document.body).color;g.globalAlpha=.75;
+ P.forEach((p,i)=>{const h=Math.max(1,p*(mid-6));g.fillRect(i*bw,mid-h,Math.max(1,bw-.6),h*2)});
+}
+function idxAt(t){let i=0;D.sentences.forEach((s,k)=>{if(t>=s.start-0.2)i=k});return i}
+function show(i){
+ cur=i;const s=D.sentences[i];
+ $('curK').textContent=`Satz ${s.n} von ${D.sentences.length} · ${sec(s.start)} bis ${sec(s.end)}`;
+ $('curSay').innerHTML=s.words.map(w=>`<span data-t="${w[1]}">${esc(w[0])}</span>`).join(' ');
+ $('curScr').innerHTML=md(s.screen);
+ for(const e of $('segs').children)e.classList.toggle('on',+e.dataset.i===i);
+ for(const e of $('list').children){const on=+e.dataset.i===i;e.classList.toggle('on',on);if(on&&!v.paused)e.scrollIntoView({block:'nearest'})}
+}
+function go(i){i=Math.max(0,Math.min(D.sentences.length-1,i));v.currentTime=D.sentences[i].start+0.01;show(i)}
+function tick(){
+ if(!D)return;const t=v.currentTime,T=D.video.duration;
+ $('head').style.left=(t/T*100)+'%';$('tc').textContent=sec(t)+' / '+sec(T);
+ if(!v.paused){const i=idxAt(t);if(i!==cur)show(i)}
+ for(const w of $('curSay').children)w.classList.toggle('on',t>=+w.dataset.t);
+}
+v.addEventListener('timeupdate',tick);v.addEventListener('seeked',tick);
+v.addEventListener('play',()=>{$('play').textContent='Pause';(function loop(){tick();if(!v.paused)requestAnimationFrame(loop)})()});
+v.addEventListener('pause',()=>$('play').textContent='Abspielen');
+$('play').onclick=()=>{v.paused?v.play().catch(()=>{}):v.pause()};
+$('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
+const seekAt=e=>{const r=$('fig').getBoundingClientRect(),t=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*D.video.duration;v.currentTime=t;show(idxAt(t));$('head').style.left=(t/D.video.duration*100)+'%'};
+$('fig').addEventListener('pointerdown',e=>{seekAt(e);$('fig').setPointerCapture(e.pointerId)});
+$('fig').addEventListener('pointermove',e=>{if(e.buttons)seekAt(e)});
+document.addEventListener('keydown',e=>{if(!D||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+ if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();$('play').click()}
+ if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
+}
+</script>
+</body>
+</html>

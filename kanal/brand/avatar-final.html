@@ -1,0 +1,20 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+<style>html,body{margin:0}body{width:800px;height:800px;background:#ECE9E2;position:relative;overflow:hidden}</style></head><body>
+<!-- Tiny Print Kanalbild: Beleg mit Gesicht, roter Stempel mittig (rund zugeschnitten sicher) -->
+<svg width="800" height="800" style="position:absolute;inset:0">
+ <filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .22 0"/></filter>
+ <rect width="800" height="800" filter="url(#n)"/>
+ <g transform="translate(190 110)">
+  <path d="M0 8H420V520L385 550 350 520 315 550 280 520 245 550 210 520 175 550 140 520 105 550 70 520 35 550 0 520Z" fill="#000" opacity=".12" transform="translate(0 10)"/>
+  <path d="M0 0H420V512L385 542 350 512 315 542 280 512 245 542 210 512 175 542 140 512 105 542 70 512 35 542 0 512Z" fill="#fff"/>
+  <circle cx="150" cy="150" r="26" fill="#151515"/><circle cx="270" cy="150" r="26" fill="#151515"/>
+  <path d="M140 225 Q210 280 280 225" fill="none" stroke="#151515" stroke-width="18" stroke-linecap="round"/>
+  <rect x="50" y="330" width="320" height="18" rx="9" fill="#151515" opacity=".85"/>
+  <rect x="50" y="378" width="230" height="18" rx="9" fill="#151515" opacity=".85"/>
+  <rect x="50" y="426" width="280" height="18" rx="9" fill="#151515" opacity=".85"/>
+ </g>
+</svg>
+<div style="position:absolute;left:50%;top:520px;transform:translate(-50%,-50%) rotate(-8deg);border:12px solid #D7261E;color:#D7261E;background:rgba(236,233,226,.92);font:400 118px/1 Anton;padding:14px 34px 10px;white-space:nowrap;letter-spacing:2px">TINY PRINT</div>
+<script>document.fonts.ready.then(()=>document.body.dataset.ready=1)</script>
+</body></html>

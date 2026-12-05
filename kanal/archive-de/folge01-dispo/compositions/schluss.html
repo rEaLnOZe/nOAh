@@ -1,0 +1,103 @@
+<template>
+  <style>
+
+#root { position:absolute; inset:0; overflow:hidden; }
+.abs { position:absolute; }
+.hl { font-family:'Archivo Black', sans-serif; color:#1D2130; line-height:1.04; }
+.lbl { font-family:'Nunito', sans-serif; font-weight:900; color:#1D2130; font-size:52px; line-height:1.15; }
+.ctr { left:120px; width:768px; text-align:center; }
+.sh { filter: drop-shadow(8px 8px 0 #1D2130); }
+.pill { display:inline-block; padding:4px 28px 8px; border:6px solid #1D2130; border-radius:999px; background:#F2B33D; box-shadow:8px 8px 0 #1D2130; }
+.tab { font-variant-numeric: tabular-nums; }
+.full { left:0; top:0; width:1080px; height:1920px; }
+
+
+#e-t1 { top:310px; font-size:110px; }
+#e-t1 .u { display:inline-block; background:#1E9E6A; border:6px solid #1D2130; border-radius:24px; padding:0 26px 10px; box-shadow:8px 8px 0 #1D2130; }
+#e-t2 { top:300px; font-size:96px; transform-origin:50% 50%; }
+#e-t2 .r { color:#E5533C; font-size:130px; -webkit-text-stroke:6px #1D2130; paint-order:stroke fill; }
+#e-t0 { top:304px; font-size:104px; }
+#e-t0 .r { color:#E5533C; }
+#e-cam { transform-origin:504px 880px; }
+#e-cardw { left:194px; top:680px; transform-origin:50% 100%; }
+#e-bal { left:680px; top:520px; transform-origin:50% 100%; }
+
+  </style>
+  <div id="root" data-composition-id="schluss" data-width="1080" data-height="1920">
+
+<div id="e-cam" class="abs full">
+  <div id="e-t1" class="abs hl ctr"><span class="u">Dein Geld?</span></div>
+  <div id="e-t2" class="abs hl ctr"><span id="e-t2a" style="display:inline-block">Ist aber ein</span><br><span class="r" id="e-t2b" style="display:inline-block">Kredit.</span></div>
+  <div id="e-t0" class="abs hl ctr">Dein Dispo<br>macht dich<br><span class="r">arm.</span></div>
+  <svg id="e-bal" class="abs sh" viewBox="0 0 200 230" width="180" height="207" style="overflow:visible">
+      <path d="M100 166 C 92 190, 70 196, 64 230" fill="none" stroke="#1D2130" stroke-width="5" stroke-linecap="round"/>
+      <path d="M89 178 L111 178 L100 160 Z" fill="#E5533C" stroke="#1D2130" stroke-width="5" stroke-linejoin="round"/>
+      <circle cx="100" cy="88" r="78" fill="#E5533C" stroke="#1D2130" stroke-width="6.5"/>
+      <rect x="54" y="77" width="92" height="22" rx="11" fill="#F3EDE2" stroke="#1D2130" stroke-width="5.5"/>
+    </svg>
+  <div id="e-cardw" class="abs"><svg class="sh" viewBox="-8 -8 436 286" width="620" height="407" style="overflow:visible">
+<rect x="0" y="0" width="420" height="270" rx="34" fill="#5A9BD8" stroke="#1D2130" stroke-width="4.06"/>
+<rect x="40" y="70" width="84" height="64" rx="12" fill="#F2B33D" stroke="#1D2130" stroke-width="4.06"/>
+<path d="M40 102 H124 M82 70 V134" stroke="#1D2130" stroke-width="2.85"/>
+<path d="M40 214 H170" stroke="#1D2130" stroke-width="8" stroke-linecap="round" opacity=".35"/>
+<circle cx="258" cy="118" r="13" fill="#1D2130"/><circle cx="336" cy="118" r="13" fill="#1D2130"/><path id="e-c-neutral" d="M266.0 176 L328.0 176" fill="none" stroke="#1D2130" stroke-width="4.064516129032258" stroke-linecap="round" opacity="0"/><path id="e-c-frown" d="M266.0 184 Q297 162 328.0 184" fill="none" stroke="#1D2130" stroke-width="4.064516129032258" stroke-linecap="round" opacity="0"/><path id="e-c-smile" d="M266.0 170 Q297 198 328.0 170" fill="none" stroke="#1D2130" stroke-width="4.064516129032258" stroke-linecap="round" opacity="1"/><path id="e-c-shock" d="M266.0 180 q15.5 -14 31.0 0 q15.5 14 31.0 0" fill="none" stroke="#1D2130" stroke-width="4.064516129032258" stroke-linecap="round" opacity="0"/>
+</svg></div>
+  <div id="e-k0" class="abs" style="left:279px;top:530px;width:150px;height:150px"><div id="e-f0" class="abs" style="inset:0"><svg viewBox="-4 -4 108 108" width="150" height="150" style="overflow:visible"><circle cx="50" cy="50" r="46" fill="#F2B33D" stroke="#1D2130" stroke-width="4.00"/><circle cx="50" cy="50" r="34" fill="none" stroke="#1D2130" stroke-width="3" opacity=".4"/><path d="M62 34 A22 22 0 1 0 62 66" fill="none" stroke="#1D2130" stroke-width="7" stroke-linecap="round"/><path d="M28 45 H56 M28 56 H56" stroke="#1D2130" stroke-width="6" stroke-linecap="round"/></svg></div><div id="e-b0" class="abs" style="inset:0"><svg viewBox="-4 -4 108 108" width="150" height="150" style="overflow:visible"><circle cx="50" cy="50" r="46" fill="#E5533C" stroke="#1D2130" stroke-width="4.00"/><circle cx="50" cy="50" r="34" fill="none" stroke="#1D2130" stroke-width="3" opacity=".4"/><circle cx="36" cy="36" r="8" fill="none" stroke="#1D2130" stroke-width="6"/><circle cx="64" cy="64" r="8" fill="none" stroke="#1D2130" stroke-width="6"/><path d="M66 30 L34 70" stroke="#1D2130" stroke-width="7" stroke-linecap="round"/></svg></div></div><div id="e-k1" class="abs" style="left:429px;top:530px;width:150px;height:150px"><div id="e-f1" class="abs" style="inset:0"><svg viewBox="-4 -4 108 108" width="150" height="150" style="overflow:visible"><circle cx="50" cy="50" r="46" fill="#F2B33D" stroke="#1D2130" stroke-width="4.00"/><circle cx="50" cy="50" r="34" fill="none" stroke="#1D2130" stroke-width="3" opacity=".4"/><path d="M62 34 A22 22 0 1 0 62 66" fill="none" stroke="#1D2130" stroke-width="7" stroke-linecap="round"/><path d="M28 45 H56 M28 56 H56" stroke="#1D2130" stroke-width="6" stroke-linecap="round"/></svg></div><div id="e-b1" class="abs" style="inset:0"><svg viewBox="-4 -4 108 108" width="150" height="150" style="overflow:visible"><circle cx="50" cy="50" r="46" fill="#E5533C" stroke="#1D2130" stroke-width="4.00"/><circle cx="50" cy="50" r="34" fill="none" stroke="#1D2130" stroke-width="3" opacity=".4"/><circle cx="36" cy="36" r="8" fill="none" stroke="#1D2130" stroke-width="6"/><circle cx="64" cy="64" r="8" fill="none" stroke="#1D2130" stroke-width="6"/><path d="M66 30 L34 70" stroke="#1D2130" stroke-width="7" stroke-linecap="round"/></svg></div></div><div id="e-k2" class="abs" style="left:579px;top:530px;width:150px;height:150px"><div id="e-f2" class="abs" style="inset:0"><svg viewBox="-4 -4 108 108" width="150" height="150" style="overflow:visible"><circle cx="50" cy="50" r="46" fill="#F2B33D" stroke="#1D2130" stroke-width="4.00"/><circle cx="50" cy="50" r="34" fill="none" stroke="#1D2130" stroke-width="3" opacity=".4"/><path d="M62 34 A22 22 0 1 0 62 66" fill="none" stroke="#1D2130" stroke-width="7" stroke-linecap="round"/><path d="M28 45 H56 M28 56 H56" stroke="#1D2130" stroke-width="6" stroke-linecap="round"/></svg></div><div id="e-b2" class="abs" style="inset:0"><svg viewBox="-4 -4 108 108" width="150" height="150" style="overflow:visible"><circle cx="50" cy="50" r="46" fill="#E5533C" stroke="#1D2130" stroke-width="4.00"/><circle cx="50" cy="50" r="34" fill="none" stroke="#1D2130" stroke-width="3" opacity=".4"/><circle cx="36" cy="36" r="8" fill="none" stroke="#1D2130" stroke-width="6"/><circle cx="64" cy="64" r="8" fill="none" stroke="#1D2130" stroke-width="6"/><path d="M66 30 L34 70" stroke="#1D2130" stroke-width="7" stroke-linecap="round"/></svg></div></div>
+</div>
+
+  </div>
+  <script>
+  (function() {
+
+const pop = (tl, sel, t, extra) => tl.fromTo(sel, Object.assign({scale:0.4, opacity:0}, (extra||{}).from||{}), Object.assign({scale:1, opacity:1, duration:0.35, ease:'back.out(1.6)'}, (extra||{}).to||{}), t);
+const mouth = (tl, p, from, to, t) => { tl.set('#'+p+'-'+from, {opacity:0}, t); tl.set('#'+p+'-'+to, {opacity:1}, t); };
+const euro = v => { const r = Math.round(v); const a = Math.abs(r).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.'); return (r < 0 ? '\u2212' : '') + a + ' \u20ac'; };
+const $ = s => document.querySelector(s);
+const bump = (tl, sel, t, s) => { tl.fromTo(sel, {scale:1}, {scale:s||1.08, duration:0.1, ease:'power2.out', immediateRender:false}, t); tl.to(sel, {scale:1, duration:0.2, ease:'back.out(2.5)'}, t + 0.1); };
+const hop = (tl, sel, t, h) => { tl.fromTo(sel, {y:0}, {y:-(h||40), duration:0.15, ease:'power2.out', immediateRender:false}, t); tl.to(sel, {y:0, duration:0.3, ease:'bounce.out'}, t + 0.15); };
+const shake = (tl, sel, t, a) => { a = a||14; tl.fromTo(sel, {x:0}, {keyframes:[{x:-a,duration:0.05},{x:a*0.8,duration:0.05},{x:-a*0.4,duration:0.05},{x:0,duration:0.06}], immediateRender:false}, t); };
+const whipIn = (tl, sel, t) => tl.fromTo(sel, {x:1100, filter:'blur(10px)'}, {x:0, filter:'blur(0px)', duration:0.42, ease:'power3.out'}, t);
+const whipOut = (tl, sel, t) => tl.fromTo(sel, {x:0, filter:'blur(0px)'}, {x:-1100, filter:'blur(10px)', duration:0.3, ease:'power3.in', immediateRender:false}, t);
+
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo('#e-cardw', {y:600}, {y:0, duration:0.42, ease:'back.out(1.3)'}, 0.02);
+    ['#e-t1','#e-t2','#e-t0','#e-bal'].forEach(s => tl.fromTo(s, {opacity:0}, {opacity:0, duration:0.01}, 0));
+    for (let i=0;i<3;i++) {
+      tl.fromTo('#e-b'+i, {opacity:0}, {opacity:0, duration:0.01}, 0);
+      // Münzen poppen aus der Karte nach oben
+      tl.fromTo('#e-k'+i, {y:260, scale:0.2, opacity:0}, {y:0, scale:1, opacity:1, duration:0.4, ease:'back.out(1.8)'}, 0.45 + i*0.12);
+    }
+    hop(tl, '#e-k1', 1.094, 30);
+    hop(tl, '#e-cardw', 1.356, 24);
+    tl.fromTo('#e-t1', {scale:0.4, opacity:0}, {scale:1, opacity:1, duration:0.35, ease:'back.out(1.6)', immediateRender:false}, 1.650);
+    hop(tl, '#e-k0', 2.013, 26); hop(tl, '#e-k2', 2.093, 26);
+    const ia = 2.555, k = 3.163;
+    tl.to('#e-t1', {opacity:0, scale:0.8, duration:0.15, ease:'power2.in'}, ia - 0.1);
+    tl.fromTo('#e-t2', {opacity:0}, {opacity:1, duration:0.01, immediateRender:false}, ia);
+    tl.fromTo('#e-t2a', {opacity:0, y:40}, {opacity:1, y:0, duration:0.3, ease:'back.out(1.6)'}, ia);
+    tl.fromTo('#e-t2b', {scale:2.2, opacity:0}, {scale:1, opacity:1, duration:0.22, ease:'power4.in'}, k);
+    for (let i=0;i<3;i++) {
+      const t = k + i*0.07;
+      tl.to('#e-k'+i, {scaleX:0, duration:0.12, ease:'power2.in'}, t);
+      tl.set('#e-f'+i, {opacity:0}, t + 0.12);
+      tl.set('#e-b'+i, {opacity:1}, t + 0.12);
+      tl.to('#e-k'+i, {scaleX:1, duration:0.14, ease:'power2.out'}, t + 0.12);
+    }
+    mouth(tl, 'e-c', 'smile', 'shock', k + 0.15);
+    tl.fromTo('#e-cam', {scale:1}, {scale:1.08, duration:0.4, ease:'power3.out'}, k + 0.2);
+    // Loop: Morph zurück ins Frame-0-Layout
+    const m0 = 3.770;
+    tl.to('#e-cam', {scale:1, duration:0.4, ease:'power2.inOut'}, m0);
+    tl.to('#e-t2', {opacity:0, filter:'blur(8px)', duration:0.15, ease:'power2.in'}, m0);
+    tl.fromTo('#e-t0', {opacity:0, filter:'blur(8px)'}, {opacity:1, filter:'blur(0px)', duration:0.18, ease:'power2.out', immediateRender:false}, m0 + 0.14);
+    mouth(tl, 'e-c', 'shock', 'frown', m0 + 0.1);
+    tl.to(['#e-k0','#e-k2'], {x:(i)=> i===0 ? 150 : -150, scale:0.4, opacity:0, duration:0.25, ease:'power2.in'}, m0);
+    tl.to('#e-k1', {x:266, y:-6, scale:1.1, duration:0.3, ease:'power2.inOut'}, m0);
+    tl.to('#e-k1', {opacity:0, duration:0.1}, m0 + 0.28);
+    tl.fromTo('#e-bal', {opacity:0}, {opacity:1, duration:0.1, immediateRender:false}, m0 + 0.26);
+
+    window.__timelines["schluss"] = tl;
+  })();
+  </script>
+</template>

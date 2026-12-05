@@ -1,0 +1,134 @@
+<template>
+  <style>
+
+@font-face { font-family:'Anton'; src:url('assets/fonts/Anton-Regular.ttf') format('truetype'); font-weight:400; }
+@font-face { font-family:'Courier Prime'; src:url('assets/fonts/CourierPrime-Bold.ttf') format('truetype'); font-weight:700; }
+#root { position:absolute; inset:0; overflow:hidden; }
+.abs { position:absolute; }
+.full { left:0; top:0; width:1080px; height:1920px; }
+.hl { font-family:'Anton', sans-serif; font-weight:400; color:#151515; line-height:1; text-transform:uppercase; white-space:nowrap; }
+.rc { font-family:'Courier Prime', monospace; font-weight:700; font-size:48px; line-height:1; color:#151515; white-space:pre; }
+.row { display:flex; justify-content:space-between; }
+.ctr { left:120px; width:768px; text-align:center; }
+.red { color:#D7261E; }
+.pbg { background:#FFFFFF; }
+.shadow { filter:drop-shadow(0 6px 0 rgba(0,0,0,.12)); }
+.dash { border-top:4px dashed #151515; height:0; }
+.fine { height:12px; background:#151515; opacity:.16; }
+.stamp { font-family:'Anton', sans-serif; font-weight:400; text-align:center; white-space:nowrap; border:8px solid #D7261E; background:transparent; opacity:.94; text-transform:uppercase; }
+.tab { font-variant-numeric:tabular-nums; }
+.slot { position:absolute; height:14px; background:#151515; border-radius:7px; }
+
+
+#sp-cal { left:140px; top:660px; width:300px; height:330px; }
+#sp-calhd { left:0; top:0; width:300px; height:70px; background:#151515; z-index:30; }
+.ring { position:absolute; top:-20px; width:22px; height:52px; border-radius:11px; background:#151515; border:5px solid #ECE9E2; z-index:31; }
+#sp-bar { left:204px; top:840px; width:600px; height:56px; border:6px solid #151515; background:#FFFFFF; }
+#sp-barf { left:0; top:0; width:100%; height:100%; background:#151515; transform-origin:0 50%; }
+#sp-sliver { left:790px; top:840px; width:14px; height:56px; background:#151515; }
+
+  </style>
+  <div id="root" data-composition-id="split" data-width="1080" data-height="1920">
+
+<div id="sp-stage" class="abs full">
+  <div id="sp-pay" class="abs full">
+    <div id="sp-r" class="abs shadow" style="left:204px; top:300px; width:600px; height:290px; "><div class="abs pbg" style="left:0; top:0; width:600px; height:290px; clip-path:polygon(0px 0px, 600px 0px, 600px 268px, 576.9px 290px, 553.8px 268px, 530.8px 290px, 507.7px 268px, 484.6px 290px, 461.5px 268px, 438.5px 290px, 415.4px 268px, 392.3px 290px, 369.2px 268px, 346.2px 290px, 323.1px 268px, 300.0px 290px, 276.9px 268px, 253.8px 290px, 230.8px 268px, 207.7px 290px, 184.6px 268px, 161.5px 290px, 138.5px 268px, 115.4px 290px, 92.3px 268px, 69.2px 290px, 46.2px 268px, 23.1px 290px, 0.0px 268px);"></div><div id="sp-hd" class="abs rc" style="left:0; top:22px; width:600px; text-align:center; ">PAYMENT  $143.17</div><div class="abs dash" style="left:30px; top:92px; width:540px;"></div><div id="sp-int" class="abs rc row" style="left:30px; top:116px; width:540px; color:#D7261E;"><span>INTEREST</span><span class="tab"><span id="sp-iv">$93.17</span></span></div><div id="sp-pri" class="abs rc row" style="left:30px; top:190px; width:540px; "><span>PRINCIPAL</span><span class="tab">$50.00</span></div><svg class="abs" style="left:0px; top:0px; overflow:visible" width="600" height="290" viewBox="0 0 600 290"><path id="sp-ell" d="M9.7 133.5 L22.0 128.4 L37.3 123.4 L55.5 118.5 L76.4 113.9 L99.9 109.6 L125.6 105.6 L153.3 101.9 L182.7 98.7 L213.4 95.9 L245.1 93.6 L277.5 91.8 L310.2 90.6 L342.8 89.9 L375.1 89.7 L406.6 90.1 L436.9 91.0 L465.8 92.5 L493.0 94.5 L518.0 97.0 L540.7 100.0 L560.8 103.4 L578.1 107.3 L592.3 111.5 L603.3 116.0 L611.0 120.8 L615.3 125.9 L616.1 131.1 L613.4 136.4 L607.3 141.7 L597.8 147.1 L585.0 152.3 L569.0 157.5 L550.0 162.5 L528.2 167.2 L503.9 171.6 L477.2 175.7 L448.6 179.4 L418.3 182.7 L386.6 185.5 L353.9 187.9 L320.5 189.6 L286.9 190.9 L253.3 191.6 L220.2 191.7 L187.9 191.3 L156.8 190.3 L127.2 188.7 L99.5 186.6 L73.9 184.0 L50.8 180.9 L30.3 177.3 L12.8 173.3 L-1.5 169.0 L-12.6 164.3 L-20.3 159.3 L-24.4 154.1 L-24.9 148.8 L-21.9 143.3 L-15.3 137.8 L-5.3 132.3 L8.2 126.9 L24.9 121.6 L44.7 116.5 L67.3 111.7" fill="none" stroke="#D7261E" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1.1"/></svg></div>
+  </div>
+  <div id="sp-debt" class="abs full">
+    <div id="sp-dl" class="abs rc" style="left:204px; top:640px;">YOUR DEBT</div>
+    <div id="sp-dv" class="abs hl tab" style="left:200px; top:696px; font-size:120px; transform-origin:0 50%;">$5,000</div>
+    <div id="sp-bar" class="abs"><div id="sp-barf" class="abs"></div></div>
+    <div id="sp-sliver" class="abs"></div>
+  </div>
+  <div id="sp-cal" class="abs" data-layout-allow-overlap data-layout-allow-occlusion>
+    <div id="cp0" class="abs" style="left:0; top:0; width:300px; height:330px; z-index:20; transform-origin:12% 0%;"><div class="abs pbg" style="left:0; top:0; width:300px; height:330px; clip-path:polygon(0px 0px, 300px 0px, 300px 312px, 281.2px 330px, 262.5px 312px, 243.8px 330px, 225.0px 312px, 206.2px 330px, 187.5px 312px, 168.8px 330px, 150.0px 312px, 131.2px 330px, 112.5px 312px, 93.8px 330px, 75.0px 312px, 56.2px 330px, 37.5px 312px, 18.8px 330px, 0.0px 312px);"></div><div class="abs hl" style="left:0; top:96px; width:300px; text-align:center; font-size:150px;">JAN</div></div><div id="cp1" class="abs" style="left:0; top:0; width:300px; height:330px; z-index:19; transform-origin:12% 0%;"><div class="abs pbg" style="left:0; top:0; width:300px; height:330px; clip-path:polygon(0px 0px, 300px 0px, 300px 312px, 281.2px 330px, 262.5px 312px, 243.8px 330px, 225.0px 312px, 206.2px 330px, 187.5px 312px, 168.8px 330px, 150.0px 312px, 131.2px 330px, 112.5px 312px, 93.8px 330px, 75.0px 312px, 56.2px 330px, 37.5px 312px, 18.8px 330px, 0.0px 312px);"></div><div class="abs hl" style="left:0; top:96px; width:300px; text-align:center; font-size:150px;">FEB</div></div><div id="cp2" class="abs" style="left:0; top:0; width:300px; height:330px; z-index:18; transform-origin:12% 0%;"><div class="abs pbg" style="left:0; top:0; width:300px; height:330px; clip-path:polygon(0px 0px, 300px 0px, 300px 312px, 281.2px 330px, 262.5px 312px, 243.8px 330px, 225.0px 312px, 206.2px 330px, 187.5px 312px, 168.8px 330px, 150.0px 312px, 131.2px 330px, 112.5px 312px, 93.8px 330px, 75.0px 312px, 56.2px 330px, 37.5px 312px, 18.8px 330px, 0.0px 312px);"></div><div class="abs hl" style="left:0; top:96px; width:300px; text-align:center; font-size:150px;">MAR</div></div><div id="cp3" class="abs" style="left:0; top:0; width:300px; height:330px; z-index:17; transform-origin:12% 0%;"><div class="abs pbg" style="left:0; top:0; width:300px; height:330px; clip-path:polygon(0px 0px, 300px 0px, 300px 312px, 281.2px 330px, 262.5px 312px, 243.8px 330px, 225.0px 312px, 206.2px 330px, 187.5px 312px, 168.8px 330px, 150.0px 312px, 131.2px 330px, 112.5px 312px, 93.8px 330px, 75.0px 312px, 56.2px 330px, 37.5px 312px, 18.8px 330px, 0.0px 312px);"></div><div class="abs hl" style="left:0; top:96px; width:300px; text-align:center; font-size:150px;">APR</div></div><div id="cp4" class="abs" style="left:0; top:0; width:300px; height:330px; z-index:16; transform-origin:12% 0%;"><div class="abs pbg" style="left:0; top:0; width:300px; height:330px; clip-path:polygon(0px 0px, 300px 0px, 300px 312px, 281.2px 330px, 262.5px 312px, 243.8px 330px, 225.0px 312px, 206.2px 330px, 187.5px 312px, 168.8px 330px, 150.0px 312px, 131.2px 330px, 112.5px 312px, 93.8px 330px, 75.0px 312px, 56.2px 330px, 37.5px 312px, 18.8px 330px, 0.0px 312px);"></div><div class="abs hl" style="left:0; top:96px; width:300px; text-align:center; font-size:150px;">MAY</div></div><div id="cp5" class="abs" style="left:0; top:0; width:300px; height:330px; z-index:15; transform-origin:12% 0%;"><div class="abs pbg" style="left:0; top:0; width:300px; height:330px; clip-path:polygon(0px 0px, 300px 0px, 300px 312px, 281.2px 330px, 262.5px 312px, 243.8px 330px, 225.0px 312px, 206.2px 330px, 187.5px 312px, 168.8px 330px, 150.0px 312px, 131.2px 330px, 112.5px 312px, 93.8px 330px, 75.0px 312px, 56.2px 330px, 37.5px 312px, 18.8px 330px, 0.0px 312px);"></div><div class="abs hl" style="left:0; top:96px; width:300px; text-align:center; font-size:150px;">JUN</div></div><div id="cp6" class="abs" style="left:0; top:0; width:300px; height:330px; z-index:14; transform-origin:12% 0%;"><div class="abs pbg" style="left:0; top:0; width:300px; height:330px; clip-path:polygon(0px 0px, 300px 0px, 300px 312px, 281.2px 330px, 262.5px 312px, 243.8px 330px, 225.0px 312px, 206.2px 330px, 187.5px 312px, 168.8px 330px, 150.0px 312px, 131.2px 330px, 112.5px 312px, 93.8px 330px, 75.0px 312px, 56.2px 330px, 37.5px 312px, 18.8px 330px, 0.0px 312px);"></div><div class="abs hl" style="left:0; top:96px; width:300px; text-align:center; font-size:150px;">JUL</div></div>
+    <div id="sp-calhd" class="abs"></div>
+    <div class="ring" style="left:64px"></div><div class="ring" style="left:214px"></div>
+  </div>
+  <div id="sp-mt" class="abs shadow" style="left:500px; top:690px; width:368px; height:250px; "><div class="abs pbg" style="left:0; top:0; width:368px; height:250px; clip-path:polygon(0px 0px, 368px 0px, 368px 228px, 345.0px 250px, 322.0px 228px, 299.0px 250px, 276.0px 228px, 253.0px 250px, 230.0px 228px, 207.0px 250px, 184.0px 228px, 161.0px 250px, 138.0px 228px, 115.0px 250px, 92.0px 228px, 69.0px 250px, 46.0px 228px, 23.0px 250px, 0.0px 228px);"></div><div id="sp-mtl" class="abs rc" style="left:0; top:28px; width:368px; text-align:center; ">MINIMUM</div><div id="sp-mtv" class="abs hl tab" style="left:0; top:96px; width:368px; text-align:center; font-size:120px;">$143</div></div>
+  <div id="sp-trap1" class="abs stamp" data-layout-allow-overlap data-layout-allow-occlusion style="left:226px; top:690px; width:556px; height:141px; font-size:96px; line-height:125px; color:#D7261E; border-color:#D7261E;">THE MINIMUM</div>
+  <div id="sp-trap2" class="abs stamp" data-layout-allow-overlap data-layout-allow-occlusion style="left:211px; top:830px; width:586px; height:141px; font-size:96px; line-height:125px; color:#D7261E; border-color:#D7261E;">PAYMENT TRAP</div>
+</div>
+
+  </div>
+  <script>
+  (function() {
+
+const $ = s => document.querySelector(s);
+const usd = v => '$' + Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+const hide = (tl, sel) => tl.set(sel, {opacity:0}, 0);
+const show = (tl, sel, t) => tl.set(sel, {opacity:1}, t);
+const mouth = (tl, p, from, to, t) => { tl.set('#'+p+'-'+from, {opacity:0}, t); tl.set('#'+p+'-'+to, {opacity:1}, t); };
+const count = (tl, sel, a, b, t, d, fmt, ease) => { const o = {v:a}; tl.fromTo(o, {v:a}, {v:b, duration:d, ease:ease||'power1.inOut', immediateRender:false, onUpdate:() => { $(sel).textContent = fmt(o.v); }}, t); };
+const bump = (tl, sel, t, s) => { tl.fromTo(sel, {scale:1}, {scale:s||1.08, duration:0.1, ease:'power2.out', immediateRender:false}, t); tl.to(sel, {scale:1, duration:0.22, ease:'back.out(2.5)'}, t + 0.1); };
+const hop = (tl, sel, t, h) => { tl.fromTo(sel, {y:0}, {y:-(h||30), duration:0.14, ease:'power2.out', immediateRender:false}, t); tl.to(sel, {y:0, duration:0.3, ease:'bounce.out'}, t + 0.14); };
+const shake = (tl, sel, t, a) => { a = a||10; tl.fromTo(sel, {x:0}, {keyframes:[{x:-a,duration:1/30},{x:a*0.8,duration:1/30},{x:-a*0.4,duration:1/30},{x:0,duration:1/30}], immediateRender:false}, t); };
+// receipt printer: a row types out left to right in character steps
+const print = (tl, sel, t, n, cps) => { const d = Math.max(0.1, n * (cps||0.028)); tl.set(sel, {clipPath:'inset(0% 100% 0% 0%)'}, 0); tl.fromTo(sel, {clipPath:'inset(0% 100% 0% 0%)'}, {clipPath:'inset(0% 0% 0% 0%)', duration:d, ease:'steps(' + n + ')', immediateRender:false}, t); tl.set(sel, {clipPath:'none'}, t + d + 0.01); };
+// rubber stamp: scale 1.4 -> 1 in 0.18 s, slight rotate, 2-frame shake of what it lands on
+const slam = (tl, sel, t, rot, target) => { tl.set(sel, {opacity:0, rotation:rot}, 0); tl.fromTo(sel, {opacity:0, scale:1.4, rotation:rot - 5}, {opacity:0.94, scale:1, rotation:rot, duration:0.18, ease:'power4.in', immediateRender:false}, t); if (target) shake(tl, target, t + 0.18, 7); };
+// red pen: draw a path on
+const draw = (tl, sel, t, d) => tl.fromTo(sel, {attr:{'stroke-dashoffset':1.1}}, {attr:{'stroke-dashoffset':0}, duration:d||0.35, ease:'power1.inOut', immediateRender:false}, t);
+// idle paper drift so no shot is ever frozen
+const idle = (tl, sel, dur, amp, rot) => { const n = Math.max(1, Math.floor(dur / 0.9)); tl.fromTo(sel, {y:0, rotation:0}, {y:-(amp||9), rotation:(rot===undefined?0.6:rot), duration:0.9, ease:'sine.inOut', repeat:n - 1, yoyo:true, immediateRender:false}, 0); };
+// paper feed transitions
+const feedIn = (tl, sel) => tl.fromTo(sel, {y:1500}, {y:0, duration:0.42, ease:'power3.out'}, 0);
+const feedOut = (tl, sel, t) => { tl.fromTo(sel, {y:0}, {y:-1500, duration:0.3, ease:'power3.in', immediateRender:false}, t); tl.set(sel, {autoAlpha:0}, t + 0.31); };
+
+    const tl = gsap.timeline({ paused: true });
+
+    feedIn(tl, '#sp-stage');
+    hide(tl, ['#sp-cal', '#sp-mt', '#sp-sliver']);
+    // S7: the $143 payment prints its split: $93.17 interest (red)
+    print(tl, '#sp-hd', 0.12, 16, 0.02);
+    print(tl, '#sp-dl', 0.3, 9);
+    print(tl, '#sp-dv', 0.45, 6, 0.04);
+    print(tl, '#sp-int', -0.050, 14, 0.03);
+    count(tl, '#sp-iv', 0, 93.17, 0.100, 0.6, v => '$' + v.toFixed(2), 'power1.out');
+    draw(tl, '#sp-ell', 1.140, 0.35);
+    shake(tl, '#sp-r', 1.490, 8);
+    // S8: only $50.00 reaches the debt: a sliver comes off the bar
+    print(tl, '#sp-pri', 2.126, 15, 0.03);
+    const hit = 3.351;
+    show(tl, '#sp-sliver', hit);
+    tl.to('#sp-barf', {scaleX:0.9762, duration:0.01}, hit);
+    tl.fromTo('#sp-sliver', {y:-60, opacity:1, scaleY:1}, {y:0, scaleY:0.2, opacity:0, duration:0.3, ease:'power2.in', immediateRender:false}, hit);
+    count(tl, '#sp-dv', 5000, 4950, hit, 0.35, usd, 'power1.out');
+    bump(tl, '#sp-dv', hit + 0.35, 1.06);
+    shake(tl, '#sp-bar', hit, 6);
+    // S9-S11: tear-off calendar, minimum shrinks, debt barely moves
+    const b0 = 4.140;
+    tl.to('#sp-pay', {y:-900, duration:0.4, ease:'power3.in'}, b0);
+    tl.set('#sp-pay', {autoAlpha:0}, b0 + 0.41);
+    tl.to('#sp-debt', {y:-340, duration:0.45, ease:'power3.inOut'}, b0 + 0.1);
+    tl.fromTo('#sp-cal', {opacity:1, y:900}, {y:0, duration:0.42, ease:'power3.out', immediateRender:false}, b0 + 0.2);
+    tl.fromTo('#sp-mt', {opacity:1, y:900}, {y:0, duration:0.42, ease:'power3.out', immediateRender:false}, b0 + 0.3);
+    const bals = [5000, 4950, 4901, 4851, 4803, 4755, 4707], mins = ["$143", "$142", "$140", "$139", "$138", "$136", "$135"];
+    const tear = (i, t, d) => {
+      tl.to('#cp' + i, {rotation:-28, y:360, x:-60, opacity:0, duration:d, ease:'power2.in'}, t);
+      tl.set('#sp-mtv', {textContent:mins[i + 1]}, t + d * 0.5);
+      if (d >= 0.3) bump(tl, '#sp-mt', t + d * 0.5, 1.06);
+    };
+    tear(0, 4.441, 0.35);
+    tl.fromTo('#sp-mtv', {scale:1}, {scale:0.85, duration:0.3, ease:'power2.out', immediateRender:false}, 5.419);
+    tl.to('#sp-mtv', {scale:1, duration:0.2}, 6.297);
+    tear(1, 7.023, 0.3);
+    count(tl, '#sp-dv', 4950, 4901, 7.440, 0.8, usd, 'power1.inOut');
+    tl.to('#sp-barf', {scaleX:0.9802, duration:0.8, ease:'power1.inOut'}, 7.440);
+    shake(tl, '#sp-dv', 8.051, 5);
+    [2, 3, 4, 5].forEach((i, k) => tear(i, 8.517 + k * 0.13, 0.14));
+    count(tl, '#sp-dv', 4901, 4707, 8.567, 0.6, usd, 'none');
+    tl.to('#sp-barf', {scaleX:0.9414, duration:0.6, ease:'none'}, 8.567);
+    // S12: the system gets its name: two red stamps
+    const s0 = 9.455;
+    tl.to(['#sp-cal', '#sp-mt'], {y:1000, duration:0.25, ease:'power3.in'}, s0 + 0.05);
+    tl.set(['#sp-cal', '#sp-mt'], {autoAlpha:0}, s0 + 0.31);
+    slam(tl, '#sp-trap1', s0 + 0.22, -4, '#sp-stage');
+    slam(tl, '#sp-trap2', 10.243, -4, '#sp-stage');
+    tl.fromTo('#sp-stage', {scale:1}, {scale:1.06, duration:0.6, ease:'power3.out', immediateRender:false, transformOrigin:'504px 300px'}, s0 + 0.2);
+    feedOut(tl, '#sp-stage', 10.961);
+
+    window.__timelines["split"] = tl;
+  })();
+  </script>
+</template>

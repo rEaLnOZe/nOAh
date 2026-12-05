@@ -1,0 +1,117 @@
+<template>
+  <style>
+
+#root { position:absolute; inset:0; overflow:hidden; }
+.abs { position:absolute; }
+.hl { font-family:'Archivo Black', sans-serif; color:#1D2130; line-height:1.04; }
+.lbl { font-family:'Nunito', sans-serif; font-weight:900; color:#1D2130; font-size:52px; line-height:1.15; }
+.ctr { left:120px; width:768px; text-align:center; }
+.sh { filter: drop-shadow(8px 8px 0 #1D2130); }
+.pill { display:inline-block; padding:4px 28px 8px; border:6px solid #1D2130; border-radius:999px; background:#F2B33D; box-shadow:8px 8px 0 #1D2130; }
+.tab { font-variant-numeric: tabular-nums; }
+.full { left:0; top:0; width:1080px; height:1920px; }
+
+
+#r-ex { top:308px; }
+#r-ex .pill { background:#E6DCCB; font-size:52px; padding:0 24px 4px; }
+#r-from { top:384px; font-size:124px; color:#E5533C; -webkit-text-stroke:6px #1D2130; paint-order:stroke fill; transform-origin:50% 50%; }
+#r-arrow { left:124px; top:556px; width:760px; height:100px; }
+#r-mon { left:140px; top:668px; }
+#r-zl { left:500px; width:368px; text-align:right; top:668px; }
+#r-to { top:764px; transform-origin:50% 50%; }
+#r-to .box { display:inline-block; font-size:150px; background:#F2B33D; border:6px solid #1D2130; border-radius:30px; padding:4px 30px 16px; box-shadow:8px 8px 0 #1D2130; }
+#r-adrift, #r-bdrift { transform-origin:504px 760px; }
+#r-tt { top:308px; font-size:88px; transform-origin:50% 50%; }
+#r-cnt { top:416px; transform-origin:50% 50%; }
+#r-lab { top:548px; z-index:3; }
+#r-lab .pill { font-family:'Archivo Black'; font-weight:400; font-size:64px; padding:2px 30px 10px; }
+#r-drop { left:224px; top:580px; width:560px; height:500px; overflow:hidden; z-index:2; }
+#r-stack { left:150px; top:40px; width:260px; }
+#r-hole { left:184px; top:972px; z-index:1; transform-origin:50% 50%; }
+#r-minus { left:184px; top:1050px; width:640px; text-align:center; color:#F3EDE2; z-index:4; }
+#r-cam { transform-origin:504px 800px; }
+
+  </style>
+  <div id="root" data-composition-id="rechnung" data-width="1080" data-height="1920">
+
+<div id="r-a" class="abs full"><div id="r-adrift" class="abs full">
+  <div id="r-ex" class="abs ctr"><span class="pill lbl">Beispielrechnung</span></div>
+  <div id="r-from" class="abs hl ctr tab">−1.500 €</div>
+  <div id="r-arrow" class="abs"><div id="r-sg0" class="abs" style="left:0px;top:0;width:56px;height:100px;border:5px solid #1D2130;border-radius:14px;background:#F3EDE2;overflow:hidden"><div id="r-sf0" class="abs" style="inset:0;background:#F2B33D"></div></div><div id="r-sg1" class="abs" style="left:64px;top:0;width:56px;height:100px;border:5px solid #1D2130;border-radius:14px;background:#F3EDE2;overflow:hidden"><div id="r-sf1" class="abs" style="inset:0;background:#F2B33D"></div></div><div id="r-sg2" class="abs" style="left:128px;top:0;width:56px;height:100px;border:5px solid #1D2130;border-radius:14px;background:#F3EDE2;overflow:hidden"><div id="r-sf2" class="abs" style="inset:0;background:#F2B33D"></div></div><div id="r-sg3" class="abs" style="left:192px;top:0;width:56px;height:100px;border:5px solid #1D2130;border-radius:14px;background:#F3EDE2;overflow:hidden"><div id="r-sf3" class="abs" style="inset:0;background:#F2B33D"></div></div><div id="r-sg4" class="abs" style="left:256px;top:0;width:56px;height:100px;border:5px solid #1D2130;border-radius:14px;background:#F3EDE2;overflow:hidden"><div id="r-sf4" class="abs" style="inset:0;background:#F2B33D"></div></div><div id="r-sg5" class="abs" style="left:320px;top:0;width:56px;height:100px;border:5px solid #1D2130;border-radius:14px;background:#F3EDE2;overflow:hidden"><div id="r-sf5" class="abs" style="inset:0;background:#F2B33D"></div></div><div id="r-sg6" class="abs" style="left:384px;top:0;width:56px;height:100px;border:5px solid #1D2130;border-radius:14px;background:#F3EDE2;overflow:hidden"><div id="r-sf6" class="abs" style="inset:0;background:#F2B33D"></div></div><div id="r-sg7" class="abs" style="left:448px;top:0;width:56px;height:100px;border:5px solid #1D2130;border-radius:14px;background:#F3EDE2;overflow:hidden"><div id="r-sf7" class="abs" style="inset:0;background:#F2B33D"></div></div><div id="r-sg8" class="abs" style="left:512px;top:0;width:56px;height:100px;border:5px solid #1D2130;border-radius:14px;background:#F3EDE2;overflow:hidden"><div id="r-sf8" class="abs" style="inset:0;background:#F2B33D"></div></div><div id="r-sg9" class="abs" style="left:576px;top:0;width:56px;height:100px;border:5px solid #1D2130;border-radius:14px;background:#F3EDE2;overflow:hidden"><div id="r-sf9" class="abs" style="inset:0;background:#F2B33D"></div></div><div id="r-sg10" class="abs" style="left:640px;top:0;width:56px;height:100px;border:5px solid #1D2130;border-radius:14px;background:#F3EDE2;overflow:hidden"><div id="r-sf10" class="abs" style="inset:0;background:#F2B33D"></div></div><div id="r-sg11" class="abs" style="left:704px;top:0;width:56px;height:100px;border:5px solid #1D2130;border-radius:14px;background:#F3EDE2;overflow:hidden"><div id="r-sf11" class="abs" style="inset:0;background:#F2B33D"></div></div></div>
+  <div id="r-mon" class="abs lbl">12 Monate</div>
+  <div id="r-zl" class="abs lbl">Zinsen</div>
+  <div id="r-to" class="abs ctr"><span class="box hl tab" id="r-num">0 €</span></div>
+</div></div>
+<div id="r-b" class="abs full"><div id="r-bdrift" class="abs full"><div id="r-cam" class="abs full">
+  <div id="r-tt" class="abs hl ctr">14 € pro Monat</div>
+  <div id="r-cnt" class="abs ctr"><span class="pill lbl tab" id="r-cntt" style="font-size:64px;padding:0 30px 6px">1 von 12</span></div>
+  <svg id="r-hole" class="abs" width="640" height="160" viewBox="0 0 640 160"><ellipse cx="320" cy="80" rx="312" ry="72" fill="#1D2130"/><ellipse cx="320" cy="80" rx="312" ry="72" fill="none" stroke="#E5533C" stroke-width="10"/></svg>
+  <div id="r-minus" class="abs lbl" style="font-size:52px">Minus</div>
+  <div id="r-lab" class="abs ctr"><span class="pill">14 €</span></div>
+  <div id="r-drop" class="abs" data-layout-allow-overflow>
+    <div id="r-stack" class="abs">
+      <svg class="sh" width="260" height="230" viewBox="-6 -6 260 230" style="overflow:visible">
+        <g stroke="#1D2130" stroke-width="6"><rect x="10" y="150" width="228" height="62" rx="12" fill="#F2B33D"/><rect x="18" y="86" width="228" height="62" rx="12" fill="#F2B33D"/><rect x="4" y="22" width="228" height="62" rx="12" fill="#F2B33D"/></g>
+      </svg>
+    </div>
+  </div>
+</div></div></div>
+
+  </div>
+  <script>
+  (function() {
+
+const pop = (tl, sel, t, extra) => tl.fromTo(sel, Object.assign({scale:0.4, opacity:0}, (extra||{}).from||{}), Object.assign({scale:1, opacity:1, duration:0.35, ease:'back.out(1.6)'}, (extra||{}).to||{}), t);
+const mouth = (tl, p, from, to, t) => { tl.set('#'+p+'-'+from, {opacity:0}, t); tl.set('#'+p+'-'+to, {opacity:1}, t); };
+const euro = v => { const r = Math.round(v); const a = Math.abs(r).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.'); return (r < 0 ? '\u2212' : '') + a + ' \u20ac'; };
+const $ = s => document.querySelector(s);
+const bump = (tl, sel, t, s) => { tl.fromTo(sel, {scale:1}, {scale:s||1.08, duration:0.1, ease:'power2.out', immediateRender:false}, t); tl.to(sel, {scale:1, duration:0.2, ease:'back.out(2.5)'}, t + 0.1); };
+const hop = (tl, sel, t, h) => { tl.fromTo(sel, {y:0}, {y:-(h||40), duration:0.15, ease:'power2.out', immediateRender:false}, t); tl.to(sel, {y:0, duration:0.3, ease:'bounce.out'}, t + 0.15); };
+const shake = (tl, sel, t, a) => { a = a||14; tl.fromTo(sel, {x:0}, {keyframes:[{x:-a,duration:0.05},{x:a*0.8,duration:0.05},{x:-a*0.4,duration:0.05},{x:0,duration:0.06}], immediateRender:false}, t); };
+const whipIn = (tl, sel, t) => tl.fromTo(sel, {x:1100, filter:'blur(10px)'}, {x:0, filter:'blur(0px)', duration:0.42, ease:'power3.out'}, t);
+const whipOut = (tl, sel, t) => tl.fromTo(sel, {x:0, filter:'blur(0px)'}, {x:-1100, filter:'blur(10px)', duration:0.3, ease:'power3.in', immediateRender:false}, t);
+
+    const tl = gsap.timeline({ paused: true });
+
+    whipIn(tl, '#r-a', 0.06);
+    tl.fromTo('#r-adrift', {scale:1}, {scale:1.03, duration:6.121, ease:'none'}, 0);
+    tl.fromTo('#r-b', {x:1100}, {x:1100, duration:0.01}, 0);
+    for (let i=0;i<12;i++) tl.fromTo('#r-sf'+i, {opacity:0}, {opacity:0, duration:0.01}, 0);
+    tl.fromTo('#r-from', {opacity:0}, {opacity:0, duration:0.01}, 0);
+    pop(tl, '#r-mon', 0.830, {from:{transformOrigin:'0% 50%'}});
+    for (let i=0;i<12;i++) tl.fromTo('#r-sg'+i, {y:40, opacity:0}, {y:0, opacity:1, duration:0.25, ease:'back.out(2)'}, 0.780 + i*0.03);
+    pop(tl, '#r-from', 1.661);
+    const a0 = 2.211, a1 = 4.304;
+    for (let i=0;i<12;i++) tl.to('#r-sf'+i, {opacity:1, duration:0.12, ease:'power2.out'}, a0 + i*(a1-a0-0.15)/11);
+    const n = {v:0};
+    tl.fromTo(n, {v:0}, {v:170, duration:a1-a0, ease:'power1.inOut', onUpdate:()=>{ $('#r-num').textContent = euro(n.v); }}, a0);
+    tl.fromTo('#r-to', {scale:1}, {scale:1.05, duration:0.45, ease:'power3.out'}, a1);
+    shake(tl, '#r-from', 3.032, 10);
+    bump(tl, '#r-zl', 5.330, 1.1);
+    // Teil B: 14 € pro Monat fallen 12-mal ins Minus-Loch
+    whipOut(tl, '#r-a', 5.881);
+    tl.set('#r-a', {autoAlpha:0}, 6.201);
+    tl.set('#r-b', {autoAlpha:0}, 0);
+    tl.set('#r-b', {autoAlpha:1}, 6.021);
+    whipIn(tl, '#r-b', 6.021);
+    tl.fromTo('#r-bdrift', {scale:1}, {scale:1.02, duration:4.977, ease:'none'}, 6.121);
+    tl.fromTo('#r-stack', {y:-260}, {y:-260, duration:0.01}, 0);
+    const tt = 6.670, step = 0.33;
+    const cnt = {v:0};
+    tl.fromTo('#r-cnt', {opacity:0, scale:0.4}, {opacity:1, scale:1, duration:0.3, ease:'back.out(1.8)', immediateRender:false}, tt + 0.25);
+    tl.set('#r-cnt', {opacity:0}, 0);
+    tl.fromTo(cnt, {v:1}, {v:12, duration:11*step, ease:'steps(11)', onUpdate:()=>{ $('#r-cntt').textContent = Math.min(12, Math.max(1, Math.floor(cnt.v + 1e-6))) + ' von 12'; }}, tt + 0.3);
+    for (let i=0;i<12;i++) {
+      const t = tt + i*step;
+      tl.fromTo('#r-stack', {y:-260}, {y:0, duration:0.1, ease:'power2.out', immediateRender:false}, t);
+      tl.fromTo('#r-stack', {y:0}, {y:520, duration:0.18, ease:'power2.in', immediateRender:false}, t + 0.13);
+      tl.fromTo('#r-hole', {scaleX:1.07}, {scaleX:1, duration:0.2, ease:'power2.out', immediateRender:false}, t + 0.3);
+    }
+    const last = tt + 11*step + 0.3;
+    tl.fromTo('#r-cam', {scale:1}, {scale:1.08, duration:0.45, ease:'power3.out'}, last);
+    tl.fromTo('#r-b', {scale:1, opacity:1}, {scale:2.6, opacity:0, duration:0.38, ease:'power3.in', transformOrigin:'50% 50%', immediateRender:false}, 11.098);
+
+    window.__timelines["rechnung"] = tl;
+  })();
+  </script>
+</template>

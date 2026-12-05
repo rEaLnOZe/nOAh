@@ -1,0 +1,137 @@
+<template>
+  <style>
+
+#root { position:absolute; inset:0; overflow:hidden; }
+.abs { position:absolute; }
+.hl { font-family:'Archivo Black', sans-serif; color:#1D2130; line-height:1.04; }
+.lbl { font-family:'Nunito', sans-serif; font-weight:900; color:#1D2130; font-size:52px; line-height:1.15; }
+.ctr { left:120px; width:768px; text-align:center; }
+.sh { filter: drop-shadow(8px 8px 0 #1D2130); }
+.pill { display:inline-block; padding:4px 28px 8px; border:6px solid #1D2130; border-radius:999px; background:#F2B33D; box-shadow:8px 8px 0 #1D2130; }
+.tab { font-variant-numeric: tabular-nums; }
+.full { left:0; top:0; width:1080px; height:1920px; }
+
+
+#s-bankw { left:60px; top:648px; transform-origin:50% 100%; }
+#s-cardw { left:474px; top:806px; transform-origin:0 0; }
+#s-coins { left:560px; top:640px; width:260px; text-align:center; }
+#s-coins .pill { background:#E5533C; font-size:52px; padding:0 22px 4px; }
+#s-mon { top:312px; }
+#s-cam { transform-origin:504px 760px; }
+#s-spw { left:174px; top:390px; width:660px; height:660px; }
+#s-name { top:304px; }
+#s-name .pill { font-family:'Archivo Black'; font-weight:400; font-size:72px; padding:6px 30px 10px; }
+
+  </style>
+  <div id="root" data-composition-id="spirale" data-width="1080" data-height="1920">
+
+<div id="s-cam" class="abs full">
+  <div id="s-bankw" class="abs"><svg class="sh" viewBox="-10 -10 380 400" width="420" height="442" style="overflow:visible">
+<path d="M10 128 L180 18 L350 128 Z" fill="#5A9BD8" stroke="#1D2130" stroke-width="5.43" stroke-linejoin="round"/>
+<rect x="18" y="128" width="324" height="44" rx="6" fill="#E6DCCB" stroke="#1D2130" stroke-width="5.43"/>
+<rect x="48" y="178" width="38" height="150" rx="6" fill="#F3EDE2" stroke="#1D2130" stroke-width="5.43"/><rect x="128" y="178" width="38" height="150" rx="6" fill="#F3EDE2" stroke="#1D2130" stroke-width="5.43"/><rect x="214" y="178" width="38" height="150" rx="6" fill="#F3EDE2" stroke="#1D2130" stroke-width="5.43"/><rect x="294" y="178" width="38" height="150" rx="6" fill="#F3EDE2" stroke="#1D2130" stroke-width="5.43"/>
+<rect x="6" y="328" width="348" height="40" rx="8" fill="#E6DCCB" stroke="#1D2130" stroke-width="5.43"/>
+<circle cx="150" cy="80" r="10" fill="#1D2130"/><circle cx="210" cy="80" r="10" fill="#1D2130"/><path id="s-k-neutral" d="M160.0 106 L200.0 106" fill="none" stroke="#1D2130" stroke-width="5.428571428571429" stroke-linecap="round" opacity="1"/><path id="s-k-frown" d="M160.0 114 Q180 92 200.0 114" fill="none" stroke="#1D2130" stroke-width="5.428571428571429" stroke-linecap="round" opacity="0"/><path id="s-k-smile" d="M160.0 100 Q180 128 200.0 100" fill="none" stroke="#1D2130" stroke-width="5.428571428571429" stroke-linecap="round" opacity="0"/><path id="s-k-shock" d="M160.0 110 q10.0 -14 20.0 0 q10.0 14 20.0 0" fill="none" stroke="#1D2130" stroke-width="5.428571428571429" stroke-linecap="round" opacity="0"/>
+</svg></div>
+  <div id="s-mon" class="abs lbl ctr" style="font-size:60px">nächster Monat</div>
+  
+  <div id="s-strip" class="abs" style="left:124px;top:820px;width:760px;height:120px;border:6px solid #1D2130;border-radius:60px;background:#F3EDE2;overflow:hidden;box-shadow:8px 8px 0 #1D2130;transform-origin:50% 50%">
+    <div id="s-fill" class="abs" style="left:0;top:0;width:100%;height:100%;background:#F2B33D;transform-origin:0 50%"></div>
+    <div id="s-red" class="abs" style="left:0;top:0;width:100%;height:100%;background:#E5533C;transform-origin:100% 50%"></div>
+    <div class="abs" style="inset:0"><div class="abs" style="left:23.4px;top:0;width:4px;height:24px;background:#1D2130;opacity:.4"></div><div class="abs" style="left:48.4px;top:0;width:4px;height:24px;background:#1D2130;opacity:.4"></div><div class="abs" style="left:73.3px;top:0;width:4px;height:24px;background:#1D2130;opacity:.4"></div><div class="abs" style="left:98.2px;top:0;width:4px;height:24px;background:#1D2130;opacity:.4"></div><div class="abs" style="left:123.2px;top:0;width:4px;height:24px;background:#1D2130;opacity:.4"></div><div class="abs" style="left:148.1px;top:0;width:4px;height:24px;background:#1D2130;opacity:.4"></div><div class="abs" style="left:173.0px;top:0;width:4px;height:24px;background:#1D2130;opacity:.4"></div><div class="abs" style="left:198.0px;top:0;width:4px;height:24px;background:#1D2130;opacity:.4"></div><div class="abs" style="left:222.9px;top:0;width:4px;height:24px;background:#1D2130;opacity:.4"></div><div class="abs" style="left:247.8px;top:0;width:4px;height:24px;background:#1D2130;opacity:.4"></div><div class="abs" style="left:272.8px;top:0;width:4px;height:24px;background:#1D2130;opacity:.4"></div><div class="abs" style="left:297.7px;top:0;width:4px;height:24px;background:#1D2130;opacity:.4"></div><div class="abs" style="left:322.6px;top:0;width:4px;height:24px;background:#1D2130;opacity:.4"></div><div class="abs" style="left:347.6px;top:0;width:4px;height:24px;background:#1D2130;opacity:.4"></div><div class="abs" style="left:372.5px;top:0;width:4px;height:24px;background:#1D2130;opacity:.4"></div><div class="abs" style="left:397.4px;top:0;width:4px;height:24px;background:#1D2130;opacity:.4"></div><div class="abs" style="left:422.4px;top:0;width:4px;height:24px;background:#1D2130;opacity:.4"></div><div class="abs" style="left:447.3px;top:0;width:4px;height:24px;background:#1D2130;opacity:.4"></div><div class="abs" style="left:472.2px;top:0;width:4px;height:24px;background:#1D2130;opacity:.4"></div><div class="abs" style="left:497.2px;top:0;width:4px;height:24px;background:#1D2130;opacity:.4"></div><div class="abs" style="left:522.1px;top:0;width:4px;height:24px;background:#1D2130;opacity:.4"></div><div class="abs" style="left:547.0px;top:0;width:4px;height:24px;background:#1D2130;opacity:.4"></div><div class="abs" style="left:572.0px;top:0;width:4px;height:24px;background:#1D2130;opacity:.4"></div><div class="abs" style="left:596.9px;top:0;width:4px;height:24px;background:#1D2130;opacity:.4"></div><div class="abs" style="left:621.8px;top:0;width:4px;height:24px;background:#1D2130;opacity:.4"></div><div class="abs" style="left:646.8px;top:0;width:4px;height:24px;background:#1D2130;opacity:.4"></div><div class="abs" style="left:671.7px;top:0;width:4px;height:24px;background:#1D2130;opacity:.4"></div><div class="abs" style="left:696.6px;top:0;width:4px;height:24px;background:#1D2130;opacity:.4"></div><div class="abs" style="left:721.6px;top:0;width:4px;height:24px;background:#1D2130;opacity:.4"></div></div>
+  </div>
+  <svg id="s-tri" class="abs" style="left:693.9px;top:944px" width="44" height="34" viewBox="0 0 44 34"><path d="M3 31 L41 31 L22 3 Z" fill="#1D2130"/></svg>
+  <div id="s-pill" class="abs" style="left:529.9px;top:976px"><span class="pill lbl" id="s-day" style="font-size:56px;padding:0 24px 4px">Tag 24</span></div>
+  <svg id="s-spw" class="abs" viewBox="0 0 660 660" style="overflow:visible"><path id="s-sp" d="M14.0 330.0 L16.0 306.4 L19.8 283.2 L25.3 260.3 L32.5 238.1 L41.3 216.5 L51.6 195.7 L63.5 175.8 L76.7 157.0 L91.3 139.2 L107.1 122.7 L124.0 107.4 L141.9 93.5 L160.8 81.0 L180.5 70.1 L200.9 60.7 L221.8 52.8 L243.2 46.6 L264.9 42.0 L286.8 39.1 L308.8 37.8 L330.7 38.2 L352.5 40.3 L373.9 43.9 L394.9 49.1 L415.4 55.8 L435.3 64.1 L454.4 73.7 L472.6 84.8 L489.9 97.1 L506.2 110.6 L521.3 125.3 L535.3 140.9 L547.9 157.5 L559.3 175.0 L569.2 193.2 L577.8 211.9 L584.8 231.2 L590.4 250.9 L594.5 270.9 L597.0 291.0 L598.0 311.2 L597.5 331.3 L595.5 351.2 L592.1 370.9 L587.1 390.1 L580.8 408.8 L573.2 427.0 L564.2 444.4 L554.0 461.0 L542.6 476.7 L530.1 491.5 L516.6 505.2 L502.2 517.9 L486.9 529.3 L470.9 539.6 L454.3 548.5 L437.1 556.2 L419.4 562.5 L401.5 567.4 L383.2 571.0 L364.9 573.1 L346.5 573.9 L328.2 573.3 L310.1 571.3 L292.3 568.0 L274.9 563.4 L257.9 557.5 L241.5 550.4 L225.7 542.2 L210.7 532.8 L196.6 522.3 L183.3 510.9 L170.9 498.6 L159.6 485.4 L149.4 471.5 L140.2 457.0 L132.3 441.8 L125.5 426.2 L120.0 410.2 L115.6 394.0 L112.6 377.5 L110.8 360.9 L110.2 344.4 L110.9 327.9 L112.9 311.6 L116.0 295.6 L120.3 279.9 L125.7 264.7 L132.2 250.0 L139.8 236.0 L148.4 222.6 L157.9 210.0 L168.2 198.1 L179.4 187.2 L191.3 177.2 L203.8 168.1 L216.9 160.1 L230.5 153.1 L244.5 147.2 L258.9 142.4 L273.4 138.7 L288.1 136.2 L302.9 134.7 L317.7 134.4 L332.4 135.2 L346.8 137.0 L361.0 140.0 L374.9 144.0 L388.3 148.9 L401.3 154.9 L413.7 161.7 L425.5 169.5 L436.5 178.0 L446.9 187.3 L456.4 197.3 L465.2 207.9 L473.0 219.1 L480.0 230.7 L486.0 242.8 L491.0 255.2 L495.1 267.9 L498.2 280.7 L500.2 293.7 L501.3 306.7 L501.5 319.6 L500.6 332.5 L498.8 345.1 L496.0 357.5 L492.4 369.6 L487.9 381.3 L482.5 392.5 L476.4 403.3 L469.5 413.4 L461.9 423.0 L453.7 431.8 L444.9 440.0 L435.6 447.4 L425.8 454.1 L415.6 460.0 L405.1 465.0 L394.3 469.2 L383.3 472.5 L372.1 475.0 L360.9 476.6 L349.7 477.4 L338.6 477.3 L327.5 476.4 L316.7 474.6 L306.1 472.1 L295.8 468.8 L285.9 464.7 L276.3 460.0 L267.3 454.6 L258.7 448.5 L250.7 441.9 L243.3 434.8 L236.5 427.2 L230.4 419.1 L224.9 410.7 L220.1 402.0 L216.0 393.0 L212.7 383.8 L210.1 374.5 L208.2 365.1 L207.0 355.6 L206.6 346.2 L206.9 336.9 L207.9 327.6 L209.5 318.6 L211.9 309.8 L214.8 301.3 L218.4 293.1 L222.5 285.3 L227.2 277.9 L232.4 271.0 L238.0 264.5 L244.1 258.5 L250.5 253.1 L257.2 248.2 L264.2 243.9 L271.5 240.2 L278.9 237.1 L286.5 234.6 L294.2 232.7 L301.9 231.4 L309.6 230.7 L317.2 230.6 L324.7 231.1 L332.1 232.1 L339.3 233.7 L346.3 235.8 L353.0 238.4 L359.5 241.5 L365.6 245.0 L371.3 248.9 L376.7 253.2 L381.6 257.9 L386.1 262.8 L390.2 268.0 L393.8 273.5 L396.9 279.1 L399.6 284.9 L401.7 290.8 L403.4 296.7 L404.6 302.7 L405.4 308.7 L405.6 314.6 L405.4 320.5 L404.7 326.2 L403.7 331.8 L402.2 337.2 L400.3 342.4 L398.1 347.3 L395.5 352.0 L392.6 356.4 L389.4 360.5 L386.0 364.2 L382.3 367.6 L378.5 370.7 L374.5 373.4 L370.3 375.8 L366.1 377.7 L361.8 379.3 L357.5 380.6 L353.1 381.4 L348.8 381.9 L344.6 382.1 L340.4 381.9 L336.4 381.4 L332.4 380.6 L328.7 379.4 L325.1 378.1 L321.7 376.4 L318.6 374.6 L315.6 372.5 L312.9 370.2 L310.5 367.8 L308.3 365.3 L306.4 362.6 L304.8 359.9 L303.4 357.1 L302.4 354.2 L301.5 351.4 L301.0 348.6 L300.7 345.8 L300.6 343.1 L300.8 340.5 L301.2 338.0 L301.9 335.6 L302.7 333.3 L303.6 331.2 L304.8 329.3 L306.1 327.5 L307.4 325.9 L308.9 324.5 L310.5 323.3 L312.1 322.4 L313.7 321.6 L315.4 321.0 L317.1 320.6" pathLength="1" fill="none" stroke="#E5533C" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" style="stroke-dasharray:1 1"/></svg>
+  <div id="s-cardw" class="abs"><div id="s-cardi" style="transform-origin:50% 100%"><svg class="sh" viewBox="-8 -8 436 286" width="430" height="282" style="overflow:visible">
+<rect x="0" y="0" width="420" height="270" rx="34" fill="#5A9BD8" stroke="#1D2130" stroke-width="5.86"/>
+<rect x="40" y="70" width="84" height="64" rx="12" fill="#F2B33D" stroke="#1D2130" stroke-width="5.86"/>
+<path d="M40 102 H124 M82 70 V134" stroke="#1D2130" stroke-width="4.10"/>
+<path d="M40 214 H170" stroke="#1D2130" stroke-width="8" stroke-linecap="round" opacity=".35"/>
+<circle cx="258" cy="118" r="13" fill="#1D2130"/><circle cx="336" cy="118" r="13" fill="#1D2130"/><path id="s-c-neutral" d="M266.0 176 L328.0 176" fill="none" stroke="#1D2130" stroke-width="5.8604651162790695" stroke-linecap="round" opacity="0"/><path id="s-c-frown" d="M266.0 184 Q297 162 328.0 184" fill="none" stroke="#1D2130" stroke-width="5.8604651162790695" stroke-linecap="round" opacity="0"/><path id="s-c-smile" d="M266.0 170 Q297 198 328.0 170" fill="none" stroke="#1D2130" stroke-width="5.8604651162790695" stroke-linecap="round" opacity="1"/><path id="s-c-shock" d="M266.0 180 q15.5 -14 31.0 0 q15.5 14 31.0 0" fill="none" stroke="#1D2130" stroke-width="5.8604651162790695" stroke-linecap="round" opacity="0"/>
+</svg></div></div>
+  <div id="s-coins" class="abs">
+    <div style="height:96px;position:relative">
+      <div class="abs" style="left:36px;top:0"><svg viewBox="-4 -4 108 108" width="86" height="86" style="overflow:visible"><circle cx="50" cy="50" r="46" fill="#F2B33D" stroke="#1D2130" stroke-width="6.98"/><circle cx="50" cy="50" r="34" fill="none" stroke="#1D2130" stroke-width="3" opacity=".4"/><path d="M62 34 A22 22 0 1 0 62 66" fill="none" stroke="#1D2130" stroke-width="7" stroke-linecap="round"/><path d="M28 45 H56 M28 56 H56" stroke="#1D2130" stroke-width="6" stroke-linecap="round"/></svg></div><div class="abs" style="left:88px;top:-16px"><svg viewBox="-4 -4 108 108" width="86" height="86" style="overflow:visible"><circle cx="50" cy="50" r="46" fill="#F2B33D" stroke="#1D2130" stroke-width="6.98"/><circle cx="50" cy="50" r="34" fill="none" stroke="#1D2130" stroke-width="3" opacity=".4"/><path d="M62 34 A22 22 0 1 0 62 66" fill="none" stroke="#1D2130" stroke-width="7" stroke-linecap="round"/><path d="M28 45 H56 M28 56 H56" stroke="#1D2130" stroke-width="6" stroke-linecap="round"/></svg></div><div class="abs" style="left:140px;top:0"><svg viewBox="-4 -4 108 108" width="86" height="86" style="overflow:visible"><circle cx="50" cy="50" r="46" fill="#F2B33D" stroke="#1D2130" stroke-width="6.98"/><circle cx="50" cy="50" r="34" fill="none" stroke="#1D2130" stroke-width="3" opacity=".4"/><path d="M62 34 A22 22 0 1 0 62 66" fill="none" stroke="#1D2130" stroke-width="7" stroke-linecap="round"/><path d="M28 45 H56 M28 56 H56" stroke="#1D2130" stroke-width="6" stroke-linecap="round"/></svg></div>
+    </div>
+    <span class="pill lbl">Zinsen</span>
+  </div>
+  <div id="s-name" class="abs ctr"><span class="pill">Dispo-Spirale</span></div>
+</div>
+
+  </div>
+  <script>
+  (function() {
+
+const pop = (tl, sel, t, extra) => tl.fromTo(sel, Object.assign({scale:0.4, opacity:0}, (extra||{}).from||{}), Object.assign({scale:1, opacity:1, duration:0.35, ease:'back.out(1.6)'}, (extra||{}).to||{}), t);
+const mouth = (tl, p, from, to, t) => { tl.set('#'+p+'-'+from, {opacity:0}, t); tl.set('#'+p+'-'+to, {opacity:1}, t); };
+const euro = v => { const r = Math.round(v); const a = Math.abs(r).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.'); return (r < 0 ? '\u2212' : '') + a + ' \u20ac'; };
+const $ = s => document.querySelector(s);
+const bump = (tl, sel, t, s) => { tl.fromTo(sel, {scale:1}, {scale:s||1.08, duration:0.1, ease:'power2.out', immediateRender:false}, t); tl.to(sel, {scale:1, duration:0.2, ease:'back.out(2.5)'}, t + 0.1); };
+const hop = (tl, sel, t, h) => { tl.fromTo(sel, {y:0}, {y:-(h||40), duration:0.15, ease:'power2.out', immediateRender:false}, t); tl.to(sel, {y:0, duration:0.3, ease:'bounce.out'}, t + 0.15); };
+const shake = (tl, sel, t, a) => { a = a||14; tl.fromTo(sel, {x:0}, {keyframes:[{x:-a,duration:0.05},{x:a*0.8,duration:0.05},{x:-a*0.4,duration:0.05},{x:0,duration:0.06}], immediateRender:false}, t); };
+const whipIn = (tl, sel, t) => tl.fromTo(sel, {x:1100, filter:'blur(10px)'}, {x:0, filter:'blur(0px)', duration:0.42, ease:'power3.out'}, t);
+const whipOut = (tl, sel, t) => tl.fromTo(sel, {x:0, filter:'blur(0px)'}, {x:-1100, filter:'blur(10px)', duration:0.3, ease:'power3.in', immediateRender:false}, t);
+
+    const tl = gsap.timeline({ paused: true });
+
+
+    const dayX = d => 124 + 6 + (760-12)*(d-0.5)/30;
+    const place = (pre, d) => {
+      $('#'+pre+'-day').textContent = 'Tag ' + Math.round(d);
+      const x = dayX(d);
+      $('#'+pre+'-tri').style.left = (x - 22) + 'px';
+      $('#'+pre+'-pill').style.left = Math.min(Math.max(x - 123.1, 136), 776 - 246.1) + 'px';
+    };
+
+    ['#s-mon','#s-strip','#s-tri','#s-pill','#s-spw','#s-name'].forEach(s => tl.fromTo(s, {opacity:0}, {opacity:0, duration:0.01}, 0));
+    tl.fromTo('#s-red', {scaleX:6.5/30}, {scaleX:6.5/30, duration:0.01}, 0);
+    tl.fromTo('#s-fill', {scaleX:1}, {scaleX:1, duration:0.01}, 0);
+    tl.fromTo('#s-sp', {strokeDashoffset:1}, {strokeDashoffset:1, duration:0.01}, 0);
+    // Satz 8: Zinsen-Münzen poppen aus der Karte und fliegen zur Bank
+    tl.fromTo('#s-coins', {y:160, scale:0.3, opacity:0}, {y:0, scale:1, opacity:1, duration:0.35, ease:'back.out(1.6)'}, 0.15);
+    mouth(tl, 's-c', 'smile', 'frown', 0.218);
+    const fly = 0.841;
+    tl.to('#s-coins', {x:-400, duration:0.6, ease:'power2.inOut'}, fly);
+    tl.to('#s-coins', {keyframes:[{y:-150, duration:0.3, ease:'power2.out'},{y:80, duration:0.3, ease:'power2.in'}]}, fly);
+    tl.to('#s-coins', {scale:0.3, opacity:0, duration:0.15, ease:'power2.in'}, fly + 0.5);
+    mouth(tl, 's-k', 'neutral', 'smile', fly + 0.55);
+    bump(tl, '#s-bankw', fly + 0.58, 1.08);
+    // Satz 9: Bank geht, Karte kommt in die Mitte, Kalender-Leiste
+    tl.fromTo('#s-bankw', {x:0}, {x:-700, duration:0.35, ease:'power3.in'}, 1.658);
+    tl.fromTo('#s-cardw', {x:0, y:0, scale:1}, {x:-240, y:-406, scale:1.2558, duration:0.5, ease:'power3.inOut'}, 1.758);
+    tl.fromTo('#s-mon', {opacity:0, scale:0.5}, {opacity:1, scale:1, duration:0.35, ease:'back.out(1.6)', immediateRender:false}, 2.058);
+    tl.fromTo('#s-strip', {opacity:0, scaleX:0}, {opacity:1, scaleX:1, duration:0.4, ease:'back.out(1.4)', immediateRender:false}, 2.158);
+    const day = {d:24};
+    tl.fromTo(['#s-tri','#s-pill'], {opacity:0}, {opacity:1, duration:0.2, immediateRender:false}, 2.458);
+    hop(tl, '#s-cardi', 3.132, 30);
+    hop(tl, '#s-cardi', 4.619, 30);
+    shake(tl, '#s-strip', 4.719, 8);
+    const m1 = 3.824, m2 = 5.347;
+    tl.fromTo(day, {d:24}, {d:21, duration:0.5, ease:'power3.inOut', onUpdate:()=>place('s', day.d)}, m1);
+    tl.to('#s-red', {scaleX:9.5/30, duration:0.5, ease:'power3.inOut'}, m1);
+    mouth(tl, 's-c', 'frown', 'shock', m1 + 0.4);
+    tl.to(day, {d:17, duration:0.45, ease:'power3.inOut', onUpdate:()=>place('s', day.d)}, m2);
+    tl.to('#s-red', {scaleX:13.5/30, duration:0.45, ease:'power3.inOut'}, m2);
+    const fr = 5.951;
+    tl.to('#s-red', {scaleX:1, duration:0.3, ease:'power2.inOut'}, Math.max(fr, m2 + 0.47));
+    tl.fromTo('#s-cam', {scale:1}, {scale:1.08, duration:0.35, ease:'power3.out'}, fr);
+    shake(tl, '#s-strip', fr + 0.2, 12);
+    // Satz 11: Spirale aus der Leiste, Konto wird hineingezogen
+    const sp = 6.493;
+    tl.to('#s-cam', {scale:1, duration:0.4, ease:'power2.inOut'}, Math.max(sp - 0.15, fr + 0.36));
+    tl.to('#s-strip', {scaleX:0.1, opacity:0, duration:0.35, ease:'power3.in'}, sp - 0.1);
+    tl.to(['#s-tri','#s-pill','#s-mon'], {opacity:0, duration:0.2, ease:'power2.in'}, sp - 0.1);
+    tl.fromTo('#s-spw', {opacity:0, rotation:-140, transformOrigin:'50% 50%'}, {opacity:1, rotation:0, duration:1.1, ease:'power2.out', immediateRender:false}, sp + 0.05);
+    tl.to('#s-sp', {strokeDashoffset:0, duration:0.95, ease:'power2.inOut'}, sp + 0.05);
+    tl.to('#s-cardw', {x:0, y:-106, scale:0.14, rotation:300, duration:1.0, ease:'power2.in'}, sp + 0.2);
+    tl.to('#s-cardw', {opacity:0, duration:0.15}, sp + 1.1);
+    const nm = 7.219;
+    tl.fromTo('#s-name', {scale:0.4, opacity:0}, {scale:1, opacity:1, duration:0.35, ease:'back.out(1.6)', immediateRender:false}, nm);
+    tl.fromTo('#s-spw', {scale:1}, {scale:1.08, duration:0.6, ease:'power3.out', immediateRender:false}, nm + 0.2);
+    tl.to('#s-spw', {rotation:30, duration:1.2, ease:'none'}, sp + 1.15);
+
+    window.__timelines["spirale"] = tl;
+  })();
+  </script>
+</template>
