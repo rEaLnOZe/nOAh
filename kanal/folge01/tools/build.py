@@ -212,8 +212,8 @@ def strip_html(pre, top, d0, fill=GOLD):
     <div id="{pre}-red" class="abs" style="left:0;top:0;width:100%;height:100%;background:{RED};transform-origin:100% 50%"></div>
     <div class="abs" style="inset:0">{ticks}</div>
   </div>
-  <svg id="{pre}-tri" class="abs" style="left:{x0-22:.1f}px;top:{top-40}px" width="44" height="34" viewBox="0 0 44 34"><path d="M3 3 L41 3 L22 31 Z" fill="{INK}"/></svg>
-  <div id="{pre}-pill" class="abs" style="left:{pl0:.1f}px;top:{top+18}px"><span class="pill lbl" id="{pre}-day" style="font-size:56px;padding:0 24px 4px">{pill_text}</span></div>'''
+  <svg id="{pre}-tri" class="abs" style="left:{x0-22:.1f}px;top:{top+STRIP['h']+4}px" width="44" height="34" viewBox="0 0 44 34"><path d="M3 31 L41 31 L22 3 Z" fill="{INK}"/></svg>
+  <div id="{pre}-pill" class="abs" style="left:{pl0:.1f}px;top:{top+STRIP['h']+36}px"><span class="pill lbl" id="{pre}-day" style="font-size:56px;padding:0 24px 4px">{pill_text}</span></div>'''
 STRIP_JS = f"""
     const dayX = d => {STRIP['left']} + 6 + ({STRIP['w']}-12)*(d-0.5)/30;
     const place = (pre, d) => {{
@@ -229,7 +229,7 @@ r1w = tw("Antrag", "nunito", 76); r2w = tw("Unterschrift", "nunito", 76)
 files[c] = scene(c, f"""
 #m-klabel {{ top:312px; }}
 #m-bal {{ top:368px; font-size:150px; transform-origin:50% 50%; }}
-#m-cardw {{ left:254px; top:544px; transform-origin:50% 100%; }}
+#m-cardw {{ left:274px; top:536px; transform-origin:50% 100%; }}
 #m-drift, #m-bdrift {{ transform-origin:504px 760px; }}
 #m-sheet {{ left:{sheetL}px; top:{sheetT}px; width:{sheetW}px; height:{sheetH}px; background:{SURF}; border:6px solid {INK}; border-radius:30px; box-shadow:8px 8px 0 {INK}; }}
 .m-row {{ left:60px; font-size:76px; }}
@@ -239,8 +239,8 @@ files[c] = scene(c, f"""
 <div id="m-a" class="abs full"><div id="m-drift" class="abs full">
   <div id="m-klabel" class="abs lbl ctr">Kontostand</div>
   <div id="m-bal" class="abs hl ctr tab">230 €</div>
-  <div id="m-cardw" class="abs">{card("m-c", 500, "neutral")}</div>
-  {strip_html("m", 920, 5)}
+  <div id="m-cardw" class="abs">{card("m-c", 460, "neutral")}</div>
+  {strip_html("m", 860, 5)}
 </div></div>
 <div id="m-b" class="abs full"><div id="m-bdrift" class="abs full">
   <div id="m-sheet" class="abs">
@@ -306,7 +306,7 @@ BANKP = dict(left=60, top=FLOOR - round(420 * BANK_H), w=420)     # 60..480
 CARDP = dict(left=474, top=FLOOR - round(430 * CARD_H) - 2, w=430)  # 474..904
 c = "bank"
 s6 = L(c, S[6]["start"]); s7 = L(c, S[7]["start"])
-coins3 = "".join(f'<div id="b-c{i}" class="abs" style="left:250px;top:840px">{coin_svg(100)}</div>' for i in range(3))
+coins3 = "".join(f'<div id="b-c{i}" class="abs" style="left:220px;top:722px">{coin_svg(100)}</div>' for i in range(3))
 gold5 = "".join(f'<div id="b-g{i}" class="abs" style="left:{520 + i*64}px;top:{620 - (i%2)*40}px">{coin_svg(100)}</div>' for i in range(5))
 pctW = tw("11 %", "archivo", 270)
 labW = tw("Ø Dispozins 2026", "nunito", 60) + 56 + 12
@@ -326,8 +326,8 @@ files[c] = scene(c, f"""
   <div id="b-fig" class="abs full">
     <div id="b-bal" class="abs hl ctr tab">−180 €</div>
     <div id="b-plus" class="abs hl ctr"><span>im Plus</span></div>
-    <div id="b-bankw" class="abs">{bank("b-k", BANKP['w'], "neutral")}</div>
     {coins3}
+    <div id="b-bankw" class="abs">{bank("b-k", BANKP['w'], "neutral")}</div>
     <div id="b-gl" class="abs"><span class="pill lbl">+ Gehalt</span></div>
     {gold5}
     <div id="b-cardw" class="abs">{card("b-c", CARDP['w'], "frown")}</div>
@@ -349,10 +349,9 @@ files[c] = scene(c, f"""
     tl.to('#b-bankw', {{scaleX:1, scaleY:1, duration:0.3, ease:'back.out(3)'}}, m0 + 0.05);
     for (let i=0;i<3;i++) {{
       const t = m0 + i*0.14;
-      tl.fromTo('#b-c'+i, {{x:0, y:0, scale:0.4, opacity:0}}, {{opacity:1, scale:1, duration:0.1}}, t);
-      tl.to('#b-c'+i, {{x:400, duration:0.6, ease:'power2.inOut'}}, t);
-      tl.to('#b-c'+i, {{keyframes:[{{y:-260, duration:0.3, ease:'power2.out'}},{{y:60, duration:0.3, ease:'power2.in'}}]}}, t);
-      tl.to('#b-c'+i, {{scale:0.2, opacity:0, duration:0.1, ease:'power2.in'}}, t + 0.55);
+      tl.fromTo('#b-c'+i, {{x:0}}, {{x:440, duration:0.6, ease:'power2.inOut'}}, t);
+      tl.fromTo('#b-c'+i, {{y:0}}, {{keyframes:[{{y:-190, duration:0.3, ease:'power2.out'}},{{y:140, duration:0.3, ease:'power2.in'}}]}}, t);
+      tl.set('#b-c'+i, {{opacity:0}}, t + 0.6);
       if (i === 2) bump(tl, '#b-cardw', t + 0.58, 1.06);
     }}
     mouth(tl, 'b-c', 'frown', 'neutral', m0 + 0.9);
@@ -382,8 +381,8 @@ files[c] = scene(c, f"""
     const bal = {{v:-180}};
     const t1 = {L(c, W(7,7)):.3f};
     tl.fromTo(bal, {{v:-180}}, {{v:0, duration:t1-g0-0.85, ease:'power1.in', onUpdate:()=>{{ $('#b-bal').textContent = euro(bal.v); }}}}, g0 + 0.85);
-    tl.to('#b-bal', {{opacity:0, scale:0.7, duration:0.12}}, t1);
-    tl.fromTo('#b-plus', {{opacity:0, scale:0.5}}, {{opacity:1, scale:1, duration:0.35, ease:'back.out(2)', immediateRender:false}}, t1 + 0.05);
+    tl.set('#b-bal', {{opacity:0}}, t1 - 0.03);
+    tl.fromTo('#b-plus', {{opacity:0, scale:0.5}}, {{opacity:1, scale:1, duration:0.35, ease:'back.out(2)', immediateRender:false}}, t1);
     mouth(tl, 'b-c', 'neutral', 'smile', t1);
     hop(tl, '#b-cardw', t1, 40);
     mouth(tl, 'b-k', 'smile', 'neutral', t1);
@@ -418,7 +417,7 @@ files[c] = scene(c, f"""
 <div id="s-cam" class="abs full">
   <div id="s-bankw" class="abs">{bank("s-k", BANKP['w'], "neutral")}</div>
   <div id="s-mon" class="abs lbl ctr" style="font-size:60px">nächster Monat</div>
-  {strip_html("s", 920, 24)}
+  {strip_html("s", 820, 24)}
   <svg id="s-spw" class="abs" viewBox="0 0 660 660" style="overflow:visible"><path id="s-sp" d="{spiral_d}" pathLength="1" fill="none" stroke="{RED}" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" style="stroke-dasharray:1 1"/></svg>
   <div id="s-cardw" class="abs"><div id="s-cardi" style="transform-origin:50% 100%">{card("s-c", CARDP['w'], "smile")}</div></div>
   <div id="s-coins" class="abs">
@@ -484,19 +483,21 @@ c = "vergleich"
 rows = [("EZB-Leitzins", 2.65, GREEN), ("Ø Ratenkredit", 8.9, BLUE), ("Ø Dispo", 11.3, RED)]
 rows_html = ""
 for i, (name, v, col) in enumerate(rows):
-    top = 392 + i * 156
+    top = 386 + i * 168
     rows_html += f'''
   <div id="v-r{i}" class="abs" style="left:140px;top:{top}px;width:728px;height:150px">
     <div id="v-n{i}" class="abs lbl" style="left:0;top:0;font-size:58px;transform-origin:0 50%">{name}</div>
     <div id="v-v{i}" class="abs hl tab" style="right:0;top:2px;font-size:64px;text-align:right;transform-origin:100% 50%">0 %</div>
+    <div id="v-q{i}" class="abs hl" style="right:0;top:2px;font-size:64px;text-align:right;color:#5F5A52;transform-origin:100% 50%">?</div>
     <div id="v-t{i}" class="abs" style="left:0;top:80px;width:720px;height:72px;border:6px solid {INK};border-radius:36px;background:{PAPER};overflow:hidden;box-shadow:8px 8px 0 {INK};transform-origin:0 50%">
       <div id="v-f{i}" class="abs" style="left:0;top:0;width:100%;height:100%;background:{col};transform-origin:0 50%;border-right:6px solid {INK}"></div>
     </div>
   </div>'''
-VCARD = dict(w=380); VCARD["left"] = CX - VCARD["w"] // 2; VCARD["top"] = 1137 - round(VCARD["w"] * CARD_H)
+VCARD = dict(w=326); VCARD["left"] = CX - VCARD["w"] // 2; VCARD["top"] = 1098 - round(VCARD["w"] * CARD_H)
 files[c] = scene(c, f"""
 #v-panel {{ background:{SURF}; }}
-#v-title {{ top:312px; font-size:62px; }}
+#v-title {{ top:300px; font-size:62px; }}
+#v-block {{ transform-origin:504px 600px; }}
 #v-drift {{ transform-origin:504px 760px; }}
 #v-cardw {{ left:{VCARD['left']}px; top:{VCARD['top']}px; transform-origin:50% 100%; }}
 """, f"""
@@ -504,36 +505,41 @@ files[c] = scene(c, f"""
   <div id="v-panel" class="abs full"></div>
   <div id="v-drift" class="abs full">
   <div id="v-title" class="abs lbl ctr">Zinsen pro Jahr</div>
-  {rows_html}
+  <div id="v-block" class="abs full">{rows_html}</div>
   <div id="v-cardw" class="abs">{card("v-c", VCARD['w'], "neutral")}</div>
   </div>
 </div>
 """, f"""
     tl.fromTo('#v-panel', {{clipPath:'inset(0% 100% 0% 0%)'}}, {{clipPath:'inset(0% 0% 0% 0%)', duration:0.42, ease:'power2.inOut'}}, 0);
-    tl.fromTo('#v-drift', {{scale:1}}, {{scale:1.025, duration:{SC[c]['exit']:.3f}, ease:'none'}}, 0);
     pop(tl, '#v-title', 0.25);
     for (let i=0;i<3;i++) {{
-      tl.fromTo('#v-n'+i, {{opacity:0, x:-60}}, {{opacity:1, x:0, duration:0.35, ease:'back.out(1.6)'}}, 0.35 + i*0.12);
-      tl.fromTo('#v-t'+i, {{scaleX:0}}, {{scaleX:1, duration:0.4, ease:'back.out(1.4)'}}, 0.45 + i*0.12);
+      const ti = {L(c, 25.8):.3f} + i*0.3;
+      tl.fromTo('#v-n'+i, {{opacity:0, x:-60}}, {{opacity:1, x:0, duration:0.35, ease:'back.out(1.6)'}}, ti - 0.1);
+      tl.fromTo('#v-t'+i, {{scaleX:0}}, {{scaleX:1, duration:0.4, ease:'back.out(1.4)'}}, ti);
+      tl.fromTo('#v-q'+i, {{opacity:0, scale:0.4}}, {{opacity:1, scale:1, duration:0.35, ease:'back.out(1.8)'}}, ti + 0.15);
       tl.fromTo('#v-v'+i, {{opacity:0}}, {{opacity:0, duration:0.01}}, 0);
       tl.fromTo('#v-f'+i, {{scaleX:0}}, {{scaleX:0, duration:0.01}}, 0);
     }}
-    tl.fromTo('#v-cardw', {{y:500}}, {{y:0, duration:0.45, ease:'back.out(1.4)'}}, 0.5);
+    tl.fromTo('#v-cardw', {{scale:0, opacity:0}}, {{scale:1, opacity:1, duration:0.4, ease:'back.out(1.6)'}}, 0.4);
     hop(tl, '#v-cardw', {L(c, W(12,3)):.3f}, 30);
     mouth(tl, 'v-c', 'neutral', 'frown', {L(c, W(12,2)):.3f});
-    shake(tl, '#v-r2', {L(c, W(12,7)):.3f}, 10);
+    const vg = {L(c, W(12,7)):.3f};
+    tl.fromTo('#v-block', {{scale:1}}, {{scale:1.08, duration:0.4, ease:'power3.out'}}, vg);
+    tl.to('#v-block', {{scale:1, duration:0.4, ease:'power2.inOut'}}, vg + 0.5);
     const vals = [2.65, 8.9, 11.3], dec = [2,1,1];
     const fmt = (v,d) => v.toFixed(d).replace('.', ',') + ' %';
     const grow = (i, t0, t1, ease) => {{
       tl.fromTo('#v-f'+i, {{scaleX:0}}, {{scaleX:vals[i]/11.8, duration:t1-t0, ease:ease, immediateRender:false}}, t0);
       tl.fromTo('#v-v'+i, {{opacity:0}}, {{opacity:1, duration:0.12, immediateRender:false}}, t0);
+      tl.to('#v-q'+i, {{opacity:0, duration:0.1}}, t0);
       const o = {{v:0}};
       tl.fromTo(o, {{v:0}}, {{v:vals[i], duration:t1-t0, ease:ease, onUpdate:()=>{{ $('#v-v'+i).textContent = fmt(o.v, dec[i]); }}}}, t0);
       bump(tl, '#v-v'+i, t1, 1.15);
     }};
     // Satz 13: Zentralbank 2,65 % (wächst über den ganzen Satz)
-    grow(0, {L(c, 28.0):.3f}, {L(c, W(13,11)) + 0.1:.3f}, 'power1.inOut');
-    bump(tl, '#v-n0', {L(c, W(13,8)):.3f}, 1.06);
+    grow(0, {L(c, 27.9):.3f}, {L(c, 30.0):.3f}, 'power1.inOut');
+    bump(tl, '#v-n0', {L(c, W(13,8)) + 0.1:.3f}, 1.06);
+    bump(tl, '#v-v0', {L(c, W(13,11)):.3f}, 1.15);
     // Satz 14: Ratenkredit 8,9 %
     grow(1, {L(c, 32.5):.3f}, {L(c, 33.3):.3f}, 'power2.out');
     mouth(tl, 'v-c', 'frown', 'shock', {L(c, W(14,3)):.3f});
@@ -565,9 +571,9 @@ files[c] = scene(c, f"""
 #r-to {{ top:764px; transform-origin:50% 50%; }}
 #r-to .box {{ display:inline-block; font-size:150px; background:{GOLD}; border:6px solid {INK}; border-radius:30px; padding:4px 30px 16px; box-shadow:8px 8px 0 {INK}; }}
 #r-adrift, #r-bdrift {{ transform-origin:504px 760px; }}
-#r-tt {{ top:308px; font-size:96px; transform-origin:50% 50%; }}
-#r-cnt {{ top:420px; font-size:92px; transform-origin:50% 50%; }}
-#r-lab {{ top:540px; z-index:3; }}
+#r-tt {{ top:308px; font-size:88px; transform-origin:50% 50%; }}
+#r-cnt {{ top:416px; transform-origin:50% 50%; }}
+#r-lab {{ top:548px; z-index:3; }}
 #r-lab .pill {{ font-family:'Archivo Black'; font-weight:400; font-size:64px; padding:2px 30px 10px; }}
 #r-drop {{ left:224px; top:580px; width:560px; height:500px; overflow:hidden; z-index:2; }}
 #r-stack {{ left:150px; top:40px; width:260px; }}
@@ -584,8 +590,8 @@ files[c] = scene(c, f"""
   <div id="r-to" class="abs ctr"><span class="box hl tab" id="r-num">0 €</span></div>
 </div></div>
 <div id="r-b" class="abs full"><div id="r-bdrift" class="abs full"><div id="r-cam" class="abs full">
-  <div id="r-tt" class="abs hl ctr">14 € / Monat</div>
-  <div id="r-cnt" class="abs hl ctr tab">Monat 0/12</div>
+  <div id="r-tt" class="abs hl ctr">14 € pro Monat</div>
+  <div id="r-cnt" class="abs ctr"><span class="pill lbl tab" id="r-cntt" style="font-size:64px;padding:0 30px 6px">1 von 12</span></div>
   <svg id="r-hole" class="abs" width="640" height="160" viewBox="0 0 640 160"><ellipse cx="320" cy="80" rx="312" ry="72" fill="{INK}"/><ellipse cx="320" cy="80" rx="312" ry="72" fill="none" stroke="{RED}" stroke-width="10"/></svg>
   <div id="r-minus" class="abs lbl" style="font-size:52px">Minus</div>
   <div id="r-lab" class="abs ctr"><span class="pill">14 €</span></div>
@@ -593,7 +599,6 @@ files[c] = scene(c, f"""
     <div id="r-stack" class="abs">
       <svg class="sh" width="260" height="230" viewBox="-6 -6 260 230" style="overflow:visible">
         <g stroke="{INK}" stroke-width="6"><rect x="10" y="150" width="228" height="62" rx="12" fill="{GOLD}"/><rect x="18" y="86" width="228" height="62" rx="12" fill="{GOLD}"/><rect x="4" y="22" width="228" height="62" rx="12" fill="{GOLD}"/></g>
-        <path d="M120 40 m26 -2 a24 24 0 1 0 0 30 M84 48 h40 M84 60 h40" fill="none" stroke="{INK}" stroke-width="6" stroke-linecap="round" opacity=".5"/>
       </svg>
     </div>
   </div>
@@ -624,7 +629,9 @@ files[c] = scene(c, f"""
     tl.fromTo('#r-stack', {{y:-260}}, {{y:-260, duration:0.01}}, 0);
     const tt = {L(c, W(17,2)) - 0.05:.3f}, step = 0.33;
     const cnt = {{v:0}};
-    tl.fromTo(cnt, {{v:0}}, {{v:12, duration:12*step, ease:'steps(12)', onUpdate:()=>{{ $('#r-cnt').textContent = 'Monat ' + Math.min(12, Math.floor(cnt.v + 1e-6)) + '/12'; }}}}, tt + 0.3 - step);
+    tl.fromTo('#r-cnt', {{opacity:0, scale:0.4}}, {{opacity:1, scale:1, duration:0.3, ease:'back.out(1.8)', immediateRender:false}}, tt + 0.25);
+    tl.set('#r-cnt', {{opacity:0}}, 0);
+    tl.fromTo(cnt, {{v:1}}, {{v:12, duration:11*step, ease:'steps(11)', onUpdate:()=>{{ $('#r-cntt').textContent = Math.min(12, Math.max(1, Math.floor(cnt.v + 1e-6))) + ' von 12'; }}}}, tt + 0.3);
     for (let i=0;i<12;i++) {{
       const t = tt + i*step;
       tl.fromTo('#r-stack', {{y:-260}}, {{y:0, duration:0.1, ease:'power2.out', immediateRender:false}}, t);
@@ -700,10 +707,10 @@ files[c] = scene(c, f"""
 
 # ================================================================ 8 ausweg (19)
 c = "ausweg"
-CH_H = 310
-zero = 150
-stair = f"M24 {CH_H-36} " + " ".join("h116 v-42" for _ in range(6))
-zig = f"M24 {CH_H-36} " + " ".join("L{} 64 L{} {}".format(24 + 144 * k + 92, 24 + 144 * k + 132, CH_H - 50) for k in range(5))
+CH_H = 270
+zero = 128
+stair = f"M24 {CH_H-30} " + " ".join("h116 v-36" for _ in range(6))
+zig = f"M24 {CH_H-30} " + " ".join("L{} 56 L{} {}".format(24 + 144 * k + 92, 24 + 144 * k + 132, CH_H - 44) for k in range(5))
 def chart(cid, path, col):
     return f'''<svg id="{cid}" class="abs sh" width="768" height="{CH_H}" viewBox="0 0 768 {CH_H}" style="overflow:visible">
   <rect x="3" y="3" width="756" height="{CH_H-6}" rx="24" fill="{PAPER}" stroke="{INK}" stroke-width="6"/>
@@ -714,13 +721,13 @@ def chart(cid, path, col):
 icon_ok = f'<svg width="70" height="70" viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="{GREEN}" stroke="{INK}" stroke-width="5"/><path d="M18 33 L28 43 L46 22" fill="none" stroke="{INK}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 icon_x = f'<svg width="70" height="70" viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="{RED}" stroke="{INK}" stroke-width="5"/><path d="M21 21 L43 43 M43 21 L21 43" stroke="{INK}" stroke-width="7" stroke-linecap="round"/></svg>'
 files[c] = scene(c, f"""
-.a-lab {{ left:120px; width:768px; height:76px; display:flex; align-items:center; justify-content:center; gap:18px; transform-origin:50% 50%; }}
+.a-lab {{ left:120px; width:768px; height:64px; display:flex; align-items:center; justify-content:center; gap:18px; transform-origin:50% 50%; }}
 .a-lab .lbl {{ font-size:58px; }}
-#a-lb {{ top:306px; }}
-#a-la {{ top:724px; }}
-#a-cb {{ left:120px; top:392px; transform-origin:50% 50%; }}
-#a-ca {{ left:120px; top:806px; transform-origin:50% 50%; }}
-#a-drift {{ transform-origin:504px 760px; }}
+#a-lb {{ top:292px; }}
+#a-la {{ top:654px; }}
+#a-cb {{ left:120px; top:362px; transform-origin:50% 50%; }}
+#a-ca {{ left:120px; top:730px; transform-origin:50% 50%; }}
+#a-drift {{ transform-origin:504px 300px; }}
 """, f"""
 <div id="a-stage" class="abs full"><div id="a-drift" class="abs full">
   <div id="a-lb" class="abs a-lab"><span id="a-ib">{icon_ok}</span><span class="lbl">jeden Monat kleiner</span></div>

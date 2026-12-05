@@ -21,9 +21,9 @@
 #r-to { top:764px; transform-origin:50% 50%; }
 #r-to .box { display:inline-block; font-size:150px; background:#F2B33D; border:6px solid #1D2130; border-radius:30px; padding:4px 30px 16px; box-shadow:8px 8px 0 #1D2130; }
 #r-adrift, #r-bdrift { transform-origin:504px 760px; }
-#r-tt { top:308px; font-size:96px; transform-origin:50% 50%; }
-#r-cnt { top:420px; font-size:92px; transform-origin:50% 50%; }
-#r-lab { top:540px; z-index:3; }
+#r-tt { top:308px; font-size:88px; transform-origin:50% 50%; }
+#r-cnt { top:416px; transform-origin:50% 50%; }
+#r-lab { top:548px; z-index:3; }
 #r-lab .pill { font-family:'Archivo Black'; font-weight:400; font-size:64px; padding:2px 30px 10px; }
 #r-drop { left:224px; top:580px; width:560px; height:500px; overflow:hidden; z-index:2; }
 #r-stack { left:150px; top:40px; width:260px; }
@@ -43,8 +43,8 @@
   <div id="r-to" class="abs ctr"><span class="box hl tab" id="r-num">0 €</span></div>
 </div></div>
 <div id="r-b" class="abs full"><div id="r-bdrift" class="abs full"><div id="r-cam" class="abs full">
-  <div id="r-tt" class="abs hl ctr">14 € / Monat</div>
-  <div id="r-cnt" class="abs hl ctr tab">Monat 0/12</div>
+  <div id="r-tt" class="abs hl ctr">14 € pro Monat</div>
+  <div id="r-cnt" class="abs ctr"><span class="pill lbl tab" id="r-cntt" style="font-size:64px;padding:0 30px 6px">1 von 12</span></div>
   <svg id="r-hole" class="abs" width="640" height="160" viewBox="0 0 640 160"><ellipse cx="320" cy="80" rx="312" ry="72" fill="#1D2130"/><ellipse cx="320" cy="80" rx="312" ry="72" fill="none" stroke="#E5533C" stroke-width="10"/></svg>
   <div id="r-minus" class="abs lbl" style="font-size:52px">Minus</div>
   <div id="r-lab" class="abs ctr"><span class="pill">14 €</span></div>
@@ -52,7 +52,6 @@
     <div id="r-stack" class="abs">
       <svg class="sh" width="260" height="230" viewBox="-6 -6 260 230" style="overflow:visible">
         <g stroke="#1D2130" stroke-width="6"><rect x="10" y="150" width="228" height="62" rx="12" fill="#F2B33D"/><rect x="18" y="86" width="228" height="62" rx="12" fill="#F2B33D"/><rect x="4" y="22" width="228" height="62" rx="12" fill="#F2B33D"/></g>
-        <path d="M120 40 m26 -2 a24 24 0 1 0 0 30 M84 48 h40 M84 60 h40" fill="none" stroke="#1D2130" stroke-width="6" stroke-linecap="round" opacity=".5"/>
       </svg>
     </div>
   </div>
@@ -99,7 +98,9 @@ const whipOut = (tl, sel, t) => tl.fromTo(sel, {x:0, filter:'blur(0px)'}, {x:-11
     tl.fromTo('#r-stack', {y:-260}, {y:-260, duration:0.01}, 0);
     const tt = 6.670, step = 0.33;
     const cnt = {v:0};
-    tl.fromTo(cnt, {v:0}, {v:12, duration:12*step, ease:'steps(12)', onUpdate:()=>{ $('#r-cnt').textContent = 'Monat ' + Math.min(12, Math.floor(cnt.v + 1e-6)) + '/12'; }}, tt + 0.3 - step);
+    tl.fromTo('#r-cnt', {opacity:0, scale:0.4}, {opacity:1, scale:1, duration:0.3, ease:'back.out(1.8)', immediateRender:false}, tt + 0.25);
+    tl.set('#r-cnt', {opacity:0}, 0);
+    tl.fromTo(cnt, {v:1}, {v:12, duration:11*step, ease:'steps(11)', onUpdate:()=>{ $('#r-cntt').textContent = Math.min(12, Math.max(1, Math.floor(cnt.v + 1e-6))) + ' von 12'; }}, tt + 0.3);
     for (let i=0;i<12;i++) {
       const t = tt + i*step;
       tl.fromTo('#r-stack', {y:-260}, {y:0, duration:0.1, ease:'power2.out', immediateRender:false}, t);

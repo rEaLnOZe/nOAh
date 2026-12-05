@@ -13,9 +13,10 @@
 
 
 #v-panel { background:#E6DCCB; }
-#v-title { top:312px; font-size:62px; }
+#v-title { top:300px; font-size:62px; }
+#v-block { transform-origin:504px 600px; }
 #v-drift { transform-origin:504px 760px; }
-#v-cardw { left:314px; top:888px; transform-origin:50% 100%; }
+#v-cardw { left:341px; top:884px; transform-origin:50% 100%; }
 
   </style>
   <div id="root" data-composition-id="vergleich" data-width="1080" data-height="1920">
@@ -24,34 +25,37 @@
   <div id="v-panel" class="abs full"></div>
   <div id="v-drift" class="abs full">
   <div id="v-title" class="abs lbl ctr">Zinsen pro Jahr</div>
-  
-  <div id="v-r0" class="abs" style="left:140px;top:392px;width:728px;height:150px">
+  <div id="v-block" class="abs full">
+  <div id="v-r0" class="abs" style="left:140px;top:386px;width:728px;height:150px">
     <div id="v-n0" class="abs lbl" style="left:0;top:0;font-size:58px;transform-origin:0 50%">EZB-Leitzins</div>
     <div id="v-v0" class="abs hl tab" style="right:0;top:2px;font-size:64px;text-align:right;transform-origin:100% 50%">0 %</div>
+    <div id="v-q0" class="abs hl" style="right:0;top:2px;font-size:64px;text-align:right;color:#5F5A52;transform-origin:100% 50%">?</div>
     <div id="v-t0" class="abs" style="left:0;top:80px;width:720px;height:72px;border:6px solid #1D2130;border-radius:36px;background:#F3EDE2;overflow:hidden;box-shadow:8px 8px 0 #1D2130;transform-origin:0 50%">
       <div id="v-f0" class="abs" style="left:0;top:0;width:100%;height:100%;background:#1E9E6A;transform-origin:0 50%;border-right:6px solid #1D2130"></div>
     </div>
   </div>
-  <div id="v-r1" class="abs" style="left:140px;top:548px;width:728px;height:150px">
+  <div id="v-r1" class="abs" style="left:140px;top:554px;width:728px;height:150px">
     <div id="v-n1" class="abs lbl" style="left:0;top:0;font-size:58px;transform-origin:0 50%">Ø Ratenkredit</div>
     <div id="v-v1" class="abs hl tab" style="right:0;top:2px;font-size:64px;text-align:right;transform-origin:100% 50%">0 %</div>
+    <div id="v-q1" class="abs hl" style="right:0;top:2px;font-size:64px;text-align:right;color:#5F5A52;transform-origin:100% 50%">?</div>
     <div id="v-t1" class="abs" style="left:0;top:80px;width:720px;height:72px;border:6px solid #1D2130;border-radius:36px;background:#F3EDE2;overflow:hidden;box-shadow:8px 8px 0 #1D2130;transform-origin:0 50%">
       <div id="v-f1" class="abs" style="left:0;top:0;width:100%;height:100%;background:#5A9BD8;transform-origin:0 50%;border-right:6px solid #1D2130"></div>
     </div>
   </div>
-  <div id="v-r2" class="abs" style="left:140px;top:704px;width:728px;height:150px">
+  <div id="v-r2" class="abs" style="left:140px;top:722px;width:728px;height:150px">
     <div id="v-n2" class="abs lbl" style="left:0;top:0;font-size:58px;transform-origin:0 50%">Ø Dispo</div>
     <div id="v-v2" class="abs hl tab" style="right:0;top:2px;font-size:64px;text-align:right;transform-origin:100% 50%">0 %</div>
+    <div id="v-q2" class="abs hl" style="right:0;top:2px;font-size:64px;text-align:right;color:#5F5A52;transform-origin:100% 50%">?</div>
     <div id="v-t2" class="abs" style="left:0;top:80px;width:720px;height:72px;border:6px solid #1D2130;border-radius:36px;background:#F3EDE2;overflow:hidden;box-shadow:8px 8px 0 #1D2130;transform-origin:0 50%">
       <div id="v-f2" class="abs" style="left:0;top:0;width:100%;height:100%;background:#E5533C;transform-origin:0 50%;border-right:6px solid #1D2130"></div>
     </div>
-  </div>
-  <div id="v-cardw" class="abs"><svg class="sh" viewBox="-8 -8 436 286" width="380" height="249" style="overflow:visible">
-<rect x="0" y="0" width="420" height="270" rx="34" fill="#5A9BD8" stroke="#1D2130" stroke-width="6.63"/>
-<rect x="40" y="70" width="84" height="64" rx="12" fill="#F2B33D" stroke="#1D2130" stroke-width="6.63"/>
-<path d="M40 102 H124 M82 70 V134" stroke="#1D2130" stroke-width="4.64"/>
+  </div></div>
+  <div id="v-cardw" class="abs"><svg class="sh" viewBox="-8 -8 436 286" width="326" height="214" style="overflow:visible">
+<rect x="0" y="0" width="420" height="270" rx="34" fill="#5A9BD8" stroke="#1D2130" stroke-width="7.73"/>
+<rect x="40" y="70" width="84" height="64" rx="12" fill="#F2B33D" stroke="#1D2130" stroke-width="7.73"/>
+<path d="M40 102 H124 M82 70 V134" stroke="#1D2130" stroke-width="5.41"/>
 <path d="M40 214 H170" stroke="#1D2130" stroke-width="8" stroke-linecap="round" opacity=".35"/>
-<circle cx="258" cy="118" r="13" fill="#1D2130"/><circle cx="336" cy="118" r="13" fill="#1D2130"/><path id="v-c-neutral" d="M266.0 176 L328.0 176" fill="none" stroke="#1D2130" stroke-width="6.631578947368421" stroke-linecap="round" opacity="1"/><path id="v-c-frown" d="M266.0 184 Q297 162 328.0 184" fill="none" stroke="#1D2130" stroke-width="6.631578947368421" stroke-linecap="round" opacity="0"/><path id="v-c-smile" d="M266.0 170 Q297 198 328.0 170" fill="none" stroke="#1D2130" stroke-width="6.631578947368421" stroke-linecap="round" opacity="0"/><path id="v-c-shock" d="M266.0 180 q15.5 -14 31.0 0 q15.5 14 31.0 0" fill="none" stroke="#1D2130" stroke-width="6.631578947368421" stroke-linecap="round" opacity="0"/>
+<circle cx="258" cy="118" r="13" fill="#1D2130"/><circle cx="336" cy="118" r="13" fill="#1D2130"/><path id="v-c-neutral" d="M266.0 176 L328.0 176" fill="none" stroke="#1D2130" stroke-width="7.730061349693251" stroke-linecap="round" opacity="1"/><path id="v-c-frown" d="M266.0 184 Q297 162 328.0 184" fill="none" stroke="#1D2130" stroke-width="7.730061349693251" stroke-linecap="round" opacity="0"/><path id="v-c-smile" d="M266.0 170 Q297 198 328.0 170" fill="none" stroke="#1D2130" stroke-width="7.730061349693251" stroke-linecap="round" opacity="0"/><path id="v-c-shock" d="M266.0 180 q15.5 -14 31.0 0 q15.5 14 31.0 0" fill="none" stroke="#1D2130" stroke-width="7.730061349693251" stroke-linecap="round" opacity="0"/>
 </svg></div>
   </div>
 </div>
@@ -73,30 +77,35 @@ const whipOut = (tl, sel, t) => tl.fromTo(sel, {x:0, filter:'blur(0px)'}, {x:-11
     const tl = gsap.timeline({ paused: true });
 
     tl.fromTo('#v-panel', {clipPath:'inset(0% 100% 0% 0%)'}, {clipPath:'inset(0% 0% 0% 0%)', duration:0.42, ease:'power2.inOut'}, 0);
-    tl.fromTo('#v-drift', {scale:1}, {scale:1.025, duration:13.194, ease:'none'}, 0);
     pop(tl, '#v-title', 0.25);
     for (let i=0;i<3;i++) {
-      tl.fromTo('#v-n'+i, {opacity:0, x:-60}, {opacity:1, x:0, duration:0.35, ease:'back.out(1.6)'}, 0.35 + i*0.12);
-      tl.fromTo('#v-t'+i, {scaleX:0}, {scaleX:1, duration:0.4, ease:'back.out(1.4)'}, 0.45 + i*0.12);
+      const ti = 0.703 + i*0.3;
+      tl.fromTo('#v-n'+i, {opacity:0, x:-60}, {opacity:1, x:0, duration:0.35, ease:'back.out(1.6)'}, ti - 0.1);
+      tl.fromTo('#v-t'+i, {scaleX:0}, {scaleX:1, duration:0.4, ease:'back.out(1.4)'}, ti);
+      tl.fromTo('#v-q'+i, {opacity:0, scale:0.4}, {opacity:1, scale:1, duration:0.35, ease:'back.out(1.8)'}, ti + 0.15);
       tl.fromTo('#v-v'+i, {opacity:0}, {opacity:0, duration:0.01}, 0);
       tl.fromTo('#v-f'+i, {scaleX:0}, {scaleX:0, duration:0.01}, 0);
     }
-    tl.fromTo('#v-cardw', {y:500}, {y:0, duration:0.45, ease:'back.out(1.4)'}, 0.5);
+    tl.fromTo('#v-cardw', {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.4, ease:'back.out(1.6)'}, 0.4);
     hop(tl, '#v-cardw', 1.004, 30);
     mouth(tl, 'v-c', 'neutral', 'frown', 0.684);
-    shake(tl, '#v-r2', 1.916, 10);
+    const vg = 1.916;
+    tl.fromTo('#v-block', {scale:1}, {scale:1.08, duration:0.4, ease:'power3.out'}, vg);
+    tl.to('#v-block', {scale:1, duration:0.4, ease:'power2.inOut'}, vg + 0.5);
     const vals = [2.65, 8.9, 11.3], dec = [2,1,1];
     const fmt = (v,d) => v.toFixed(d).replace('.', ',') + ' %';
     const grow = (i, t0, t1, ease) => {
       tl.fromTo('#v-f'+i, {scaleX:0}, {scaleX:vals[i]/11.8, duration:t1-t0, ease:ease, immediateRender:false}, t0);
       tl.fromTo('#v-v'+i, {opacity:0}, {opacity:1, duration:0.12, immediateRender:false}, t0);
+      tl.to('#v-q'+i, {opacity:0, duration:0.1}, t0);
       const o = {v:0};
       tl.fromTo(o, {v:0}, {v:vals[i], duration:t1-t0, ease:ease, onUpdate:()=>{ $('#v-v'+i).textContent = fmt(o.v, dec[i]); }}, t0);
       bump(tl, '#v-v'+i, t1, 1.15);
     };
     // Satz 13: Zentralbank 2,65 % (wächst über den ganzen Satz)
-    grow(0, 2.903, 6.428, 'power1.inOut');
-    bump(tl, '#v-n0', 5.158, 1.06);
+    grow(0, 2.803, 4.903, 'power1.inOut');
+    bump(tl, '#v-n0', 5.258, 1.06);
+    bump(tl, '#v-v0', 6.328, 1.15);
     // Satz 14: Ratenkredit 8,9 %
     grow(1, 7.403, 8.203, 'power2.out');
     mouth(tl, 'v-c', 'frown', 'shock', 8.919);
