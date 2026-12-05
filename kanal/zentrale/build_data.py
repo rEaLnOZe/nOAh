@@ -45,8 +45,8 @@ log = subprocess.run(['git', '-C', K, 'log', '--date=format:%d.%m. %H:%M', '--pr
 
 data = {
   'updated': subprocess.run(['date', '+%d.%m.%Y %H:%M'], capture_output=True, text=True, env={**os.environ, 'TZ': 'Europe/Berlin'}).stdout.strip(),
-  'now': {'episode': 1, 'state': 'Neubau im Kontoauszug-Look',
-          'detail': 'Look entschieden: Kontoauszug. Episode 1 wird in diesem Look neu gebaut, danach Freigabe und Upload-Anleitung. Kanalname: Tiny Print. Kanalbild und Banner sind final (Look-Bereich).'},
+  'now': {'episode': 1, 'state': 'neu gebaut, in unabhängiger Prüfung',
+          'detail': 'Episode 1 ist im Kontoauszug-Look neu gebaut (unten im Studio). Eine unabhängige Prüfung läuft noch, danach Freigabe und Upload-Anleitung. Kanal: Tiny Print, Kanalbild und Banner final.'},
   'pipeline': [
     ['Recherche', 'done', '/yt-viral: 403 Shorts, 14 Kanäle'],
     ['Bibel & Plan', 'done', 'bible.md, series-plan.md (10 Folgen)'],
@@ -54,10 +54,11 @@ data = {
     ['Zahlen geprüft', 'done', '7 Quellen, Stand 05.12.2026'],
     ['Stimme', 'done', 'Kokoro am_michael, 173 wpm'],
     ['Bau', 'done', 'HyperFrames, 1080x1920, %.1f s' % dur],
-    ['Prüfung', 'done', '2 Runden, 2 Blocker + 8 Polish behoben'],
+    ['Prüfung', 'done', 'Bau-Prüfung: 0 Fehler, keine Standbilder'],
     ['Packaging', 'done', '/yt-package 100/100, /yt-seo'],
-    ['Look-Umbau', 'wait', 'Kontoauszug, läuft'],
-    ['Freigabe', 'todo', 'nach dem Umbau'],
+    ['Look-Umbau', 'done', 'Kontoauszug, neu gerendert'],
+    ['Unabh. Prüfung', 'wait', 'läuft'],
+    ['Freigabe', 'todo', 'danach'],
     ['Upload', 'todo', 'YouTube Studio, nach Freigabe'],
   ],
   'video': {'file': 'ep01.mp4', 'poster': 'thumbnail.png', 'duration': round(dur, 2),
