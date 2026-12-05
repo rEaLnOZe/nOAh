@@ -45,8 +45,8 @@ log = subprocess.run(['git', '-C', K, 'log', '--date=format:%d.%m. %H:%M', '--pr
 
 data = {
   'updated': subprocess.run(['date', '+%d.%m.%Y %H:%M'], capture_output=True, text=True, env={**os.environ, 'TZ': 'Europe/Berlin'}).stdout.strip(),
-  'now': {'episode': 1, 'state': 'neu gebaut, in unabhängiger Prüfung',
-          'detail': 'Episode 1 ist im Kontoauszug-Look neu gebaut (unten im Studio). Eine unabhängige Prüfung läuft noch, danach Freigabe und Upload-Anleitung. Kanal: Tiny Print, Kanalbild und Banner final.'},
+  'now': {'episode': 1, 'state': 'wartet auf deine Freigabe',
+          'detail': 'Episode 1 im Kontoauszug-Look ist fertig und hat die unabhängige Prüfung nach Korrekturen bestanden. Schau sie dir im Studio an und gib frei, dann kommt die Upload-Anleitung. Kanal: Tiny Print, Kanalbild und Banner final.'},
   'pipeline': [
     ['Recherche', 'done', '/yt-viral: 403 Shorts, 14 Kanäle'],
     ['Bibel & Plan', 'done', 'bible.md, series-plan.md (10 Folgen)'],
@@ -57,8 +57,8 @@ data = {
     ['Prüfung', 'done', 'Bau-Prüfung: 0 Fehler, keine Standbilder'],
     ['Packaging', 'done', '/yt-package 100/100, /yt-seo'],
     ['Look-Umbau', 'done', 'Kontoauszug, neu gerendert'],
-    ['Unabh. Prüfung', 'wait', 'läuft'],
-    ['Freigabe', 'todo', 'danach'],
+    ['Unabh. Prüfung', 'done', '1 Blocker + 11 Polish behoben'],
+    ['Freigabe', 'wait', 'dein Ja fehlt'],
     ['Upload', 'todo', 'YouTube Studio, nach Freigabe'],
   ],
   'video': {'file': 'ep01.mp4', 'poster': 'thumbnail.png', 'duration': round(dur, 2),
