@@ -1,61 +1,37 @@
 <!doctype html>
-<html lang="en" data-resolution="portrait">
+<html lang="de" data-resolution="portrait">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=1080, height=1920" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <style>
-      /* Placeholders: replace all three with the film's own palette and display face. */
-      :root {
-        --ground: #000;
-        --ink: #ffffff;
-        --font-display: sans-serif;
-      }
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
-      html,
-      body {
-        margin: 0;
-        width: 1080px;
-        height: 1920px;
-        overflow: hidden;
-        background: var(--ground);
-      }
-      #root {
-        width: 100%;
-        height: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-family: var(--font-display);
-      }
-      #title {
-        color: var(--ink);
-        font-size: 72px;
-        font-weight: 600;
-        letter-spacing: -0.03em;
-      }
+      :root { --ground: #F3EDE2; --ink: #1D2130; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+      #root { width: 100%; height: 100%; position: relative; }
+      #ground { position: absolute; inset: 0; background: var(--ground); z-index: 0; }
     </style>
   </head>
   <body>
-    <div
-      id="root"
-      data-composition-id="main"
-      data-start="0"
-      data-duration="10"
-      data-width="1080"
-      data-height="1920"
-    >
-      <h1 id="title" class="clip" data-start="0" data-duration="10" data-track-index="0">Title</h1>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="65.5" data-fps="30" data-width="1080" data-height="1920">
+      <div id="ground"></div>
+      <div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0.0" data-duration="3.459" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:10"></div>
+      <div id="minus" data-composition-id="minus" data-composition-src="compositions/minus.html" data-start="3.059" data-duration="6.734" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:11"></div>
+      <div id="bank" data-composition-id="bank" data-composition-src="compositions/bank.html" data-start="9.393" data-duration="7.871" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:12"></div>
+      <div id="spirale" data-composition-id="spirale" data-composition-src="compositions/spirale.html" data-start="16.864" data-duration="8.633" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:13"></div>
+      <div id="vergleich" data-composition-id="vergleich" data-composition-src="compositions/vergleich.html" data-start="25.097" data-duration="13.594" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:14"></div>
+      <div id="rechnung" data-composition-id="rechnung" data-composition-src="compositions/rechnung.html" data-start="38.291" data-duration="11.498" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:15"></div>
+      <div id="paragraf" data-composition-id="paragraf" data-composition-src="compositions/paragraf.html" data-start="49.389" data-duration="6.316" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:16"></div>
+      <div id="ausweg" data-composition-id="ausweg" data-composition-src="compositions/ausweg.html" data-start="55.305" data-duration="5.675" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:17"></div>
+      <div id="schluss" data-composition-id="schluss" data-composition-src="compositions/schluss.html" data-start="60.58" data-duration="4.92" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:18"></div>
+      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="65.5" data-track-index="3" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index:100"></div>
+      <audio id="voice" class="clip" src="assets/voice.wav" data-start="0" data-track-index="4" data-volume="1"></audio>
+      <audio id="music" class="clip" src="assets/music.wav" data-start="0" data-duration="65.5" data-track-index="5" data-volume="0.12" data-fade-in="0.3" data-fade-out="3"></audio>
     </div>
     <script>
+      window.__timelines = window.__timelines || {};
       const tl = gsap.timeline({ paused: true });
-      // Example: tl.fromTo("#title", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 0);
       window.__timelines["main"] = tl;
-      tl.seek(0);
     </script>
   </body>
 </html>

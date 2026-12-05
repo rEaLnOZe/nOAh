@@ -1,0 +1,64 @@
+<template>
+  <style>
+
+#root { position:absolute; inset:0; overflow:hidden; }
+.abs { position:absolute; }
+.hl { font-family:'Archivo Black', sans-serif; color:#1D2130; line-height:1.04; }
+.lbl { font-family:'Nunito', sans-serif; font-weight:900; color:#1D2130; font-size:52px; line-height:1.15; }
+.ctr { left:120px; width:768px; text-align:center; }
+.sh { filter: drop-shadow(8px 8px 0 #1D2130); overflow:visible; }
+.pill { display:inline-block; padding:4px 28px 8px; border:6px solid #1D2130; border-radius:999px; background:#F2B33D; box-shadow:8px 8px 0 #1D2130; }
+.tab { font-variant-numeric: tabular-nums; }
+
+
+#h-title { top:300px; font-size:104px; }
+#h-arm { display:inline-block; color:#E5533C; transform-origin:50% 60%; }
+#h-cam { left:0; top:640px; width:1080px; height:470px; transform-origin:504px 300px; }
+#h-balloon { left:560px; top:0px; transform-origin:50% 100%; }
+#h-card { left:304px; top:185px; }
+
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+
+<div id="h-stage" class="abs" style="inset:0">
+  <div id="h-title" class="abs hl ctr">Dein Dispo<br>macht dich<br><span id="h-arm">arm.</span></div>
+  <div id="h-cam" class="abs">
+    <svg id="h-balloon" class="abs sh" viewBox="0 0 200 210" width="200" height="210">
+      <path d="M100 156 C 90 180, 60 172, 44 208" fill="none" stroke="#1D2130" stroke-width="5" stroke-linecap="round"/>
+      <path d="M90 166 L110 166 L100 150 Z" fill="#E5533C" stroke="#1D2130" stroke-width="5" stroke-linejoin="round"/>
+      <circle cx="100" cy="80" r="74" fill="#E5533C" stroke="#1D2130" stroke-width="6"/>
+      <rect x="58" y="70" width="84" height="20" rx="10" fill="#F3EDE2" stroke="#1D2130" stroke-width="5"/>
+    </svg>
+    <div id="h-card" class="abs"><svg class="sh " viewBox="-8 -8 436 286" width="400" height="262">
+<rect x="0" y="0" width="420" height="270" rx="34" fill="#5A9BD8" stroke="#1D2130" stroke-width="6"/>
+<rect x="40" y="70" width="84" height="64" rx="12" fill="#F2B33D" stroke="#1D2130" stroke-width="6"/>
+<path d="M40 102 H124 M82 70 V134" stroke="#1D2130" stroke-width="4"/>
+<path d="M40 214 H170" stroke="#1D2130" stroke-width="8" stroke-linecap="round" opacity=".35"/>
+<circle cx="258" cy="118" r="13" fill="#1D2130"/><circle cx="336" cy="118" r="13" fill="#1D2130"/><path id="h-c-neutral" d="M266.0 176 L328.0 176" fill="none" stroke="#1D2130" stroke-width="6" stroke-linecap="round" opacity="0"/><path id="h-c-frown" d="M266.0 184 Q297 162 328.0 184" fill="none" stroke="#1D2130" stroke-width="6" stroke-linecap="round" opacity="1"/><path id="h-c-smile" d="M266.0 170 Q297 198 328.0 170" fill="none" stroke="#1D2130" stroke-width="6" stroke-linecap="round" opacity="0"/><path id="h-c-shock" d="M266.0 180 q15.5 -14 31.0 0 q15.5 14 31.0 0" fill="none" stroke="#1D2130" stroke-width="6" stroke-linecap="round" opacity="0"/>
+</svg></div>
+  </div>
+</div>
+
+  </div>
+  <script>
+  (function() {
+
+const pop = (tl, sel, t, extra) => tl.fromTo(sel, Object.assign({scale:0.4, opacity:0}, (extra||{}).from||{}), Object.assign({scale:1, opacity:1, duration:0.35, ease:'back.out(1.6)'}, (extra||{}).to||{}), t);
+const mouth = (tl, p, from, to, t) => { tl.set('#'+p+'-'+from, {opacity:0}, t); tl.set('#'+p+'-'+to, {opacity:1}, t); };
+const euro = v => { const r = Math.round(v); const a = Math.abs(r).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.'); return (r < 0 ? '\u2212' : '') + a + ' \u20ac'; };
+const $ = s => document.querySelector(s);
+
+    const tl = gsap.timeline({ paused: true });
+
+    tl.to('#h-arm', {scale:1.2, duration:0.12, ease:'power2.out'}, 1.170);
+    tl.to('#h-arm', {scale:1, duration:0.3, ease:'back.out(2)'}, 1.290);
+    mouth(tl, 'h-c', 'frown', 'shock', 1.625);
+    tl.fromTo('#h-cam', {scale:1}, {scale:1.08, duration:0.5, ease:'power3.out'}, 1.625);
+    const wob = [9,-8,6,-4,0];
+    wob.forEach((r,i) => tl.to('#h-balloon', {rotation:r, duration:0.18, ease:'sine.inOut'}, 1.675 + i*0.18));
+    tl.fromTo('#h-stage', {x:0, filter:'blur(0px)'}, {x:-1100, filter:'blur(10px)', duration:0.3, ease:'power3.in', immediateRender:false}, 2.839);
+
+    window.__timelines["hook"] = tl;
+  })();
+  </script>
+</template>

@@ -1,0 +1,113 @@
+<template>
+  <style>
+
+#root { position:absolute; inset:0; overflow:hidden; }
+.abs { position:absolute; }
+.hl { font-family:'Archivo Black', sans-serif; color:#1D2130; line-height:1.04; }
+.lbl { font-family:'Nunito', sans-serif; font-weight:900; color:#1D2130; font-size:52px; line-height:1.15; }
+.ctr { left:120px; width:768px; text-align:center; }
+.sh { filter: drop-shadow(8px 8px 0 #1D2130); overflow:visible; }
+.pill { display:inline-block; padding:4px 28px 8px; border:6px solid #1D2130; border-radius:999px; background:#F2B33D; box-shadow:8px 8px 0 #1D2130; }
+.tab { font-variant-numeric: tabular-nums; }
+
+
+#b-bankw { left:110px; top:330px; transform-origin:50% 100%; }
+#b-cardw { left:574px; top:510px; transform-origin:50% 50%; }
+#b-bal { top:770px; font-size:120px; color:#E5533C; transform-origin:50% 50%; }
+#b-hole { left:284px; top:950px; width:440px; height:110px; transform-origin:50% 50%; }
+#b-pct { top:360px; font-size:290px; color:#E5533C; -webkit-text-stroke:8px #1D2130; paint-order:stroke fill; transform-origin:50% 50%; letter-spacing:-6px; }
+#b-lab { top:720px; }
+#b-lab .pill { font-size:56px; }
+
+  </style>
+  <div id="root" data-composition-id="bank" data-width="1080" data-height="1920">
+
+<div id="b-stage" class="abs" style="inset:0">
+  <div id="b-dim" class="abs" style="inset:0">
+    <svg id="b-hole" class="abs" viewBox="0 0 440 110"><ellipse cx="220" cy="55" rx="214" ry="49" fill="#1D2130" stroke="#1D2130" stroke-width="6"/><ellipse id="b-holefill" cx="220" cy="60" rx="200" ry="40" fill="#F2B33D" stroke="#1D2130" stroke-width="5"/></svg>
+    <div id="b-g0" class="abs" style="left:300px;top:930px"><svg viewBox="-4 -4 108 108" width="96" height="96"><circle cx="50" cy="50" r="46" fill="#F2B33D" stroke="#1D2130" stroke-width="6"/><circle cx="50" cy="50" r="34" fill="none" stroke="#1D2130" stroke-width="3" opacity=".4"/><path d="M62 34 A22 22 0 1 0 62 66" fill="none" stroke="#1D2130" stroke-width="7" stroke-linecap="round"/><path d="M28 45 H56 M28 56 H56" stroke="#1D2130" stroke-width="6" stroke-linecap="round"/></svg></div><div id="b-g1" class="abs" style="left:335px;top:906px"><svg viewBox="-4 -4 108 108" width="96" height="96"><circle cx="50" cy="50" r="46" fill="#F2B33D" stroke="#1D2130" stroke-width="6"/><circle cx="50" cy="50" r="34" fill="none" stroke="#1D2130" stroke-width="3" opacity=".4"/><path d="M62 34 A22 22 0 1 0 62 66" fill="none" stroke="#1D2130" stroke-width="7" stroke-linecap="round"/><path d="M28 45 H56 M28 56 H56" stroke="#1D2130" stroke-width="6" stroke-linecap="round"/></svg></div><div id="b-g2" class="abs" style="left:440px;top:930px"><svg viewBox="-4 -4 108 108" width="96" height="96"><circle cx="50" cy="50" r="46" fill="#F2B33D" stroke="#1D2130" stroke-width="6"/><circle cx="50" cy="50" r="34" fill="none" stroke="#1D2130" stroke-width="3" opacity=".4"/><path d="M62 34 A22 22 0 1 0 62 66" fill="none" stroke="#1D2130" stroke-width="7" stroke-linecap="round"/><path d="M28 45 H56 M28 56 H56" stroke="#1D2130" stroke-width="6" stroke-linecap="round"/></svg></div><div id="b-g3" class="abs" style="left:475px;top:906px"><svg viewBox="-4 -4 108 108" width="96" height="96"><circle cx="50" cy="50" r="46" fill="#F2B33D" stroke="#1D2130" stroke-width="6"/><circle cx="50" cy="50" r="34" fill="none" stroke="#1D2130" stroke-width="3" opacity=".4"/><path d="M62 34 A22 22 0 1 0 62 66" fill="none" stroke="#1D2130" stroke-width="7" stroke-linecap="round"/><path d="M28 45 H56 M28 56 H56" stroke="#1D2130" stroke-width="6" stroke-linecap="round"/></svg></div><div id="b-g4" class="abs" style="left:580px;top:930px"><svg viewBox="-4 -4 108 108" width="96" height="96"><circle cx="50" cy="50" r="46" fill="#F2B33D" stroke="#1D2130" stroke-width="6"/><circle cx="50" cy="50" r="34" fill="none" stroke="#1D2130" stroke-width="3" opacity=".4"/><path d="M62 34 A22 22 0 1 0 62 66" fill="none" stroke="#1D2130" stroke-width="7" stroke-linecap="round"/><path d="M28 45 H56 M28 56 H56" stroke="#1D2130" stroke-width="6" stroke-linecap="round"/></svg></div>
+    <div id="b-bankw" class="abs"><svg class="sh" viewBox="-10 -10 380 400" width="330" height="347">
+<path d="M10 128 L180 18 L350 128 Z" fill="#5A9BD8" stroke="#1D2130" stroke-width="6" stroke-linejoin="round"/>
+<rect x="18" y="128" width="324" height="44" rx="6" fill="#E6DCCB" stroke="#1D2130" stroke-width="6"/>
+<rect x="48" y="178" width="38" height="150" rx="6" fill="#F3EDE2" stroke="#1D2130" stroke-width="6"/><rect x="128" y="178" width="38" height="150" rx="6" fill="#F3EDE2" stroke="#1D2130" stroke-width="6"/><rect x="214" y="178" width="38" height="150" rx="6" fill="#F3EDE2" stroke="#1D2130" stroke-width="6"/><rect x="294" y="178" width="38" height="150" rx="6" fill="#F3EDE2" stroke="#1D2130" stroke-width="6"/>
+<rect x="6" y="328" width="348" height="40" rx="8" fill="#E6DCCB" stroke="#1D2130" stroke-width="6"/>
+<circle cx="150" cy="80" r="10" fill="#1D2130"/><circle cx="210" cy="80" r="10" fill="#1D2130"/><path id="b-k-neutral" d="M160.0 106 L200.0 106" fill="none" stroke="#1D2130" stroke-width="6" stroke-linecap="round" opacity="1"/><path id="b-k-frown" d="M160.0 114 Q180 92 200.0 114" fill="none" stroke="#1D2130" stroke-width="6" stroke-linecap="round" opacity="0"/><path id="b-k-smile" d="M160.0 100 Q180 128 200.0 100" fill="none" stroke="#1D2130" stroke-width="6" stroke-linecap="round" opacity="0"/><path id="b-k-shock" d="M160.0 110 q10.0 -14 20.0 0 q10.0 14 20.0 0" fill="none" stroke="#1D2130" stroke-width="6" stroke-linecap="round" opacity="0"/>
+</svg></div>
+    <div id="b-c0" class="abs b-coin" style="left:250px;top:560px"><svg viewBox="-4 -4 108 108" width="90" height="90"><circle cx="50" cy="50" r="46" fill="#F2B33D" stroke="#1D2130" stroke-width="6"/><circle cx="50" cy="50" r="34" fill="none" stroke="#1D2130" stroke-width="3" opacity=".4"/><path d="M62 34 A22 22 0 1 0 62 66" fill="none" stroke="#1D2130" stroke-width="7" stroke-linecap="round"/><path d="M28 45 H56 M28 56 H56" stroke="#1D2130" stroke-width="6" stroke-linecap="round"/></svg></div><div id="b-c1" class="abs b-coin" style="left:250px;top:560px"><svg viewBox="-4 -4 108 108" width="90" height="90"><circle cx="50" cy="50" r="46" fill="#F2B33D" stroke="#1D2130" stroke-width="6"/><circle cx="50" cy="50" r="34" fill="none" stroke="#1D2130" stroke-width="3" opacity=".4"/><path d="M62 34 A22 22 0 1 0 62 66" fill="none" stroke="#1D2130" stroke-width="7" stroke-linecap="round"/><path d="M28 45 H56 M28 56 H56" stroke="#1D2130" stroke-width="6" stroke-linecap="round"/></svg></div><div id="b-c2" class="abs b-coin" style="left:250px;top:560px"><svg viewBox="-4 -4 108 108" width="90" height="90"><circle cx="50" cy="50" r="46" fill="#F2B33D" stroke="#1D2130" stroke-width="6"/><circle cx="50" cy="50" r="34" fill="none" stroke="#1D2130" stroke-width="3" opacity=".4"/><path d="M62 34 A22 22 0 1 0 62 66" fill="none" stroke="#1D2130" stroke-width="7" stroke-linecap="round"/><path d="M28 45 H56 M28 56 H56" stroke="#1D2130" stroke-width="6" stroke-linecap="round"/></svg></div>
+    <div id="b-cardw" class="abs"><svg class="sh " viewBox="-8 -8 436 286" width="300" height="197">
+<rect x="0" y="0" width="420" height="270" rx="34" fill="#5A9BD8" stroke="#1D2130" stroke-width="6"/>
+<rect x="40" y="70" width="84" height="64" rx="12" fill="#F2B33D" stroke="#1D2130" stroke-width="6"/>
+<path d="M40 102 H124 M82 70 V134" stroke="#1D2130" stroke-width="4"/>
+<path d="M40 214 H170" stroke="#1D2130" stroke-width="8" stroke-linecap="round" opacity=".35"/>
+<circle cx="258" cy="118" r="13" fill="#1D2130"/><circle cx="336" cy="118" r="13" fill="#1D2130"/><path id="b-c-neutral" d="M266.0 176 L328.0 176" fill="none" stroke="#1D2130" stroke-width="6" stroke-linecap="round" opacity="0"/><path id="b-c-frown" d="M266.0 184 Q297 162 328.0 184" fill="none" stroke="#1D2130" stroke-width="6" stroke-linecap="round" opacity="1"/><path id="b-c-smile" d="M266.0 170 Q297 198 328.0 170" fill="none" stroke="#1D2130" stroke-width="6" stroke-linecap="round" opacity="0"/><path id="b-c-shock" d="M266.0 180 q15.5 -14 31.0 0 q15.5 14 31.0 0" fill="none" stroke="#1D2130" stroke-width="6" stroke-linecap="round" opacity="0"/>
+</svg></div>
+    <div id="b-bal" class="abs hl ctr tab">−180 €</div>
+  </div>
+  <div id="b-pct" class="abs hl ctr">11 %</div>
+  <div id="b-lab" class="abs ctr"><span class="pill lbl">Ø Dispozins 2026</span></div>
+</div>
+
+  </div>
+  <script>
+  (function() {
+
+const pop = (tl, sel, t, extra) => tl.fromTo(sel, Object.assign({scale:0.4, opacity:0}, (extra||{}).from||{}), Object.assign({scale:1, opacity:1, duration:0.35, ease:'back.out(1.6)'}, (extra||{}).to||{}), t);
+const mouth = (tl, p, from, to, t) => { tl.set('#'+p+'-'+from, {opacity:0}, t); tl.set('#'+p+'-'+to, {opacity:1}, t); };
+const euro = v => { const r = Math.round(v); const a = Math.abs(r).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.'); return (r < 0 ? '\u2212' : '') + a + ' \u20ac'; };
+const $ = s => document.querySelector(s);
+
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo('#b-bankw', {x:-520, opacity:1}, {x:0, duration:0.4, ease:'back.out(1.4)'}, 0);
+    tl.fromTo('#b-cardw', {x:520}, {x:0, duration:0.4, ease:'back.out(1.4)'}, 0.08);
+    pop(tl, '#b-bal', 0.2);
+    tl.fromTo('#b-hole', {scaleX:0}, {scaleX:1, duration:0.35, ease:'back.out(1.6)'}, 0.25);
+    tl.fromTo('#b-holefill', {scale:0, transformOrigin:'50% 50%'}, {scale:0, duration:0.01}, 0);
+    for (let i=0;i<5;i++) tl.fromTo('#b-g'+i, {y:-760, opacity:0}, {y:-760, opacity:0, duration:0.01}, 0);
+    // bank pushes coins into the account
+    mouth(tl, 'b-k', 'neutral', 'smile', 0.5);
+    tl.fromTo('#b-bankw', {scaleX:1, scaleY:1}, {scaleX:1.06, scaleY:0.94, duration:0.15, ease:'power2.out'}, 0.55);
+    tl.to('#b-bankw', {scaleX:1, scaleY:1, duration:0.3, ease:'back.out(3)'}, 0.7);
+    for (let i=0;i<3;i++) {
+      const t = 0.62 + i*0.16;
+      tl.fromTo('#b-c'+i, {x:0, y:0, scale:0.4, opacity:0}, {opacity:1, scale:1, duration:0.12}, t);
+      tl.to('#b-c'+i, {x:430, duration:0.55, ease:'power2.inOut'}, t);
+      tl.to('#b-c'+i, {keyframes:[{y:-170, duration:0.27, ease:'power2.out'},{y:0, duration:0.28, ease:'power2.in'}]}, t);
+      tl.to('#b-c'+i, {scale:0.2, opacity:0, duration:0.12, ease:'power2.in'}, t + 0.55);
+    }
+    tl.fromTo('#b-cardw', {scale:1}, {scale:1.1, duration:0.12, ease:'power2.out'}, 1.2);
+    tl.to('#b-cardw', {scale:1, duration:0.3, ease:'back.out(3)'}, 1.32);
+    // 11 % slams in
+    tl.to('#b-dim', {opacity:0.08, duration:0.25, ease:'power2.out'}, 2.014);
+    const slam = 2.372;
+    tl.fromTo('#b-pct', {scale:2.6, opacity:0}, {scale:1, opacity:1, duration:0.2, ease:'power4.in'}, slam);
+    tl.fromTo('#b-stage', {x:0}, {keyframes:[{x:-18,duration:0.05},{x:14,duration:0.05},{x:-8,duration:0.05},{x:0,duration:0.06}]}, slam + 0.2);
+    tl.fromTo('#b-pct', {rotation:0}, {rotation:0, duration:0.01}, 0);
+    pop(tl, '#b-lab', slam + 0.35);
+    tl.fromTo('#b-pct', {color:'#E5533C'}, {scale:1.08, duration:0.6, ease:'power2.out'}, slam + 0.25);
+    // 11 % retreats into a corner badge
+    const back = 4.168;
+    tl.to('#b-lab', {opacity:0, scale:0.8, duration:0.18, ease:'power2.in'}, back);
+    tl.to('#b-pct', {scale:0.32, x:270, y:-200, duration:0.45, ease:'power3.inOut'}, back);
+    tl.to('#b-dim', {opacity:1, duration:0.3, ease:'power2.out'}, back + 0.15);
+    // salary coins fill the hole
+    const g0 = 5.074;
+    for (let i=0;i<5;i++) {
+      tl.fromTo('#b-g'+i, {y:-760, opacity:1}, {y:0, opacity:1, duration:0.42, ease:'power2.in', immediateRender:false}, g0 + i*0.2);
+    }
+    tl.to('#b-holefill', {scale:1, duration:0.9, ease:'power2.out'}, g0 + 0.3);
+    const bal = {v:-180};
+    const t1 = 6.533;
+    tl.fromTo(bal, {v:-180}, {v:0, duration:t1-g0-0.1, ease:'power1.in', onUpdate:()=>{ $('#b-bal').textContent = euro(bal.v); }}, g0 + 0.1);
+    const plus = {p:0};
+    tl.fromTo(plus, {p:0}, {p:1, duration:0.05, onUpdate:()=>{ if (plus.p > 0.5) $('#b-bal').textContent = 'im Plus'; else $('#b-bal').textContent = euro(bal.v); }}, t1);
+    tl.to('#b-bal', {color:'#1D2130', duration:0.01}, t1);
+    tl.fromTo('#b-bal', {backgroundColor:'rgba(30,158,106,0)'}, {backgroundColor:'rgba(30,158,106,0)', duration:0.01}, 0);
+    tl.fromTo('#b-bal', {scale:1}, {scale:1.08, duration:0.4, ease:'power3.out'}, t1);
+    mouth(tl, 'b-c', 'frown', 'smile', t1);
+    tl.fromTo('#b-stage', {scale:1, opacity:1, filter:'blur(0px)'}, {scale:0.6, opacity:0, filter:'blur(12px)', duration:0.35, ease:'power3.in', immediateRender:false}, 7.471);
+
+    window.__timelines["bank"] = tl;
+  })();
+  </script>
+</template>
