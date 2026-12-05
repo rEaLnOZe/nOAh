@@ -1,75 +1,82 @@
 <template>
   <style>
 
+@font-face { font-family:'Anton'; src:url('assets/fonts/Anton-Regular.ttf') format('truetype'); font-weight:400; }
+@font-face { font-family:'Courier Prime'; src:url('assets/fonts/CourierPrime-Bold.ttf') format('truetype'); font-weight:700; }
 #root { position:absolute; inset:0; overflow:hidden; }
 .abs { position:absolute; }
-.hl { font-family:'Archivo Black', sans-serif; color:#1D2130; line-height:1.04; }
-.lbl { font-family:'Nunito', sans-serif; font-weight:900; color:#1D2130; font-size:52px; line-height:1.15; }
-.ctr { left:120px; width:768px; text-align:center; }
-.sh { filter: drop-shadow(8px 8px 0 #1D2130); }
-.pill { display:inline-block; padding:4px 28px 8px; border:6px solid #1D2130; border-radius:999px; background:#F2B33D; box-shadow:8px 8px 0 #1D2130; }
-.tab { font-variant-numeric: tabular-nums; }
 .full { left:0; top:0; width:1080px; height:1920px; }
-.disc { position:absolute; width:180px; height:44px; border:6px solid #1D2130; border-radius:22px; background:#F2B33D; box-shadow:6px 6px 0 #1D2130; overflow:hidden; }
-.disc i { position:absolute; inset:0; }
+.hl { font-family:'Anton', sans-serif; font-weight:400; color:#151515; line-height:1; text-transform:uppercase; white-space:nowrap; }
+.rc { font-family:'Courier Prime', monospace; font-weight:700; font-size:48px; line-height:1; color:#151515; white-space:pre; }
+.row { display:flex; justify-content:space-between; }
+.ctr { left:120px; width:768px; text-align:center; }
+.red { color:#D7261E; }
+.pbg { background:#FFFFFF; }
+.shadow { filter:drop-shadow(0 6px 0 rgba(0,0,0,.12)); }
+.dash { border-top:4px dashed #151515; height:0; }
+.fine { height:12px; background:#151515; opacity:.16; }
+.stamp { font-family:'Anton', sans-serif; font-weight:400; text-align:center; white-space:nowrap; border:8px solid #D7261E; background:transparent; opacity:.94; text-transform:uppercase; }
+.tab { font-variant-numeric:tabular-nums; }
+.slot { position:absolute; height:14px; background:#151515; border-radius:7px; }
 
-
-.tll { left:120px; width:760px; font-size:52px; }
-.tbar { left:120px; height:70px; border:6px solid #1D2130; border-radius:18px; box-shadow:8px 8px 0 #1D2130; transform-origin:0 50%; }
-#tl-red { top:480px; width:760px; background:#E5533C; }
-#tl-grn { top:640px; width:120px; background:#1E9E6A; }
-#tl-3y { left:266px; top:640px; font-size:52px; white-space:nowrap; }
-#tl-strike { left:104px; top:509px; width:792px; height:12px; background:#1D2130; border-radius:6px; transform-origin:0 50%; }
-#tl-save { top:840px; font-size:110px; white-space:nowrap; }
-#tl-int { top:964px; font-size:56px; }
 
   </style>
   <div id="root" data-composition-id="timelines" data-width="1080" data-height="1920">
 
 <div id="tl-stage" class="abs full">
-  <div class="abs lbl tll" style="top:404px">Minimum only<span class="abs" style="right:0; top:0">19 years</span></div>
-  <div id="tl-red" class="abs tbar"></div>
-  <div id="tl-strike" class="abs"></div>
-  <div id="tl-grn" class="abs tbar"></div>
-  <div id="tl-3y" class="abs lbl">3 years <span style="font-size:44px">(pay $192/mo)</span></div>
-  <div id="tl-save" class="abs hl ctr tab"><svg viewBox="0 0 56 50" width="56" height="50" style="display:inline-block; vertical-align:middle; margin-right:14px; overflow:visible"><path d="M4 18 Q16 6 28 18 T52 18 M4 38 Q16 26 28 38 T52 38" fill="none" stroke="#1D2130" stroke-width="9" stroke-linecap="round"/></svg><span id="tl-num">−$6,300</span></div>
-  <div id="tl-int" class="abs lbl ctr">interest</div>
+  <div id="tl-l3" class="abs hl" style="left:150px; top:296px; width:300px; text-align:center; font-size:84px;">3 YEARS</div>
+  <div id="tl-l19" class="abs hl red" style="left:560px; top:296px; width:300px; text-align:center; font-size:84px;">19 YEARS</div>
+  <div class="abs" style="left:150px; top:407px; width:300px; height:700px; overflow:hidden;"><div id="tl-p3" class="abs shadow" style="left:0; top:0; width:300px; height:150px;"><div class="abs pbg" style="left:0; top:0; width:300px; height:150px; clip-path:polygon(0px 0px, 300px 0px, 300px 132px, 281.2px 150px, 262.5px 132px, 243.8px 150px, 225.0px 132px, 206.2px 150px, 187.5px 132px, 168.8px 150px, 150.0px 132px, 131.2px 150px, 112.5px 132px, 93.8px 150px, 75.0px 132px, 56.2px 150px, 37.5px 132px, 18.8px 150px, 0.0px 132px);"></div><div class="abs fine" style="left:26px; top:26px; width:248px;"></div><div class="abs fine" style="left:26px; top:66px; width:207px;"></div><div class="abs fine" style="left:26px; top:106px; width:246px;"></div></div></div><div class="slot" style="left:134px; top:400px; width:332px;"></div>
+  <div class="abs" style="left:560px; top:407px; width:300px; height:700px; overflow:hidden;"><div id="tl-p19" class="abs shadow" style="left:0; top:0; width:300px; height:700px;"><div class="abs pbg" style="left:0; top:0; width:300px; height:700px; clip-path:polygon(0px 0px, 300px 0px, 300px 682px, 281.2px 700px, 262.5px 682px, 243.8px 700px, 225.0px 682px, 206.2px 700px, 187.5px 682px, 168.8px 700px, 150.0px 682px, 131.2px 700px, 112.5px 682px, 93.8px 700px, 75.0px 682px, 56.2px 700px, 37.5px 682px, 18.8px 700px, 0.0px 682px);"></div><div class="abs fine" style="left:26px; top:26px; width:248px;"></div><div class="abs fine" style="left:26px; top:66px; width:207px;"></div><div class="abs fine" style="left:26px; top:106px; width:246px;"></div><div class="abs fine" style="left:26px; top:146px; width:205px;"></div><div class="abs fine" style="left:26px; top:186px; width:244px;"></div><div class="abs fine" style="left:26px; top:226px; width:203px;"></div><div class="abs fine" style="left:26px; top:266px; width:242px;"></div><div class="abs fine" style="left:26px; top:306px; width:201px;"></div><div class="abs fine" style="left:26px; top:346px; width:240px;"></div><div class="abs fine" style="left:26px; top:386px; width:199px;"></div><div class="abs fine" style="left:26px; top:426px; width:238px;"></div><div class="abs fine" style="left:26px; top:466px; width:197px;"></div><div class="abs fine" style="left:26px; top:506px; width:236px;"></div><div class="abs fine" style="left:26px; top:546px; width:195px;"></div><div class="abs fine" style="left:26px; top:586px; width:234px;"></div><div class="abs fine" style="left:26px; top:626px; width:193px;"></div></div></div><div class="slot" style="left:544px; top:400px; width:332px;"></div>
+  <svg class="abs" style="left:0px; top:0px; overflow:visible" width="1080" height="1920" viewBox="0 0 1080 1920"><path id="tl-x1" d="M570 460 L850 1040" fill="none" stroke="#D7261E" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1.1"/><path id="tl-x2" d="M850 460 L570 1040" fill="none" stroke="#D7261E" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1.1"/></svg>
+  <div id="tl-paid" class="abs stamp" data-layout-allow-overlap data-layout-allow-occlusion style="left:205px; top:432px; width:190px; height:120px; font-size:80px; line-height:104px; color:#151515; border-color:#151515;">PAID</div>
+  <div id="tl-save" class="abs hl tab" style="left:120px; top:700px; width:360px; text-align:center; font-size:110px;">≈$0</div>
+  <div id="tl-less" class="abs rc" style="left:120px; top:840px; width:360px; text-align:center; line-height:1.15;">LESS<br>INTEREST</div>
 </div>
 
   </div>
   <script>
   (function() {
 
-const pop = (tl, sel, t, extra) => tl.fromTo(sel, Object.assign({scale:0.4, opacity:0}, (extra||{}).from||{}), Object.assign({scale:1, opacity:1, duration:0.35, ease:'back.out(1.6)', immediateRender:false}, (extra||{}).to||{}), t);
-const hide = (tl, sel) => tl.set(sel, {opacity:0}, 0);
-const mouth = (tl, p, from, to, t) => { tl.set('#'+p+'-'+from, {opacity:0}, t); tl.set('#'+p+'-'+to, {opacity:1}, t); };
-const usd = v => '$' + Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 const $ = s => document.querySelector(s);
+const usd = v => '$' + Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+const hide = (tl, sel) => tl.set(sel, {opacity:0}, 0);
+const show = (tl, sel, t) => tl.set(sel, {opacity:1}, t);
+const mouth = (tl, p, from, to, t) => { tl.set('#'+p+'-'+from, {opacity:0}, t); tl.set('#'+p+'-'+to, {opacity:1}, t); };
 const count = (tl, sel, a, b, t, d, fmt, ease) => { const o = {v:a}; tl.fromTo(o, {v:a}, {v:b, duration:d, ease:ease||'power1.inOut', immediateRender:false, onUpdate:() => { $(sel).textContent = fmt(o.v); }}, t); };
-const bump = (tl, sel, t, s) => { tl.fromTo(sel, {scale:1}, {scale:s||1.08, duration:0.1, ease:'power2.out', immediateRender:false}, t); tl.to(sel, {scale:1, duration:0.2, ease:'back.out(2.5)'}, t + 0.1); };
-const hop = (tl, sel, t, h) => { tl.fromTo(sel, {y:0}, {y:-(h||40), duration:0.15, ease:'power2.out', immediateRender:false}, t); tl.to(sel, {y:0, duration:0.3, ease:'bounce.out'}, t + 0.15); };
-const shake = (tl, sel, t, a) => { a = a||14; tl.fromTo(sel, {x:0}, {keyframes:[{x:-a,duration:0.05},{x:a*0.8,duration:0.05},{x:-a*0.4,duration:0.05},{x:0,duration:0.06}], immediateRender:false}, t); };
-const float = (tl, sel, dur) => { const n = Math.max(1, Math.floor(dur / 0.8)); tl.fromTo(sel, {y:0}, {y:-10, duration:0.8, ease:'sine.inOut', repeat:n - 1, yoyo:true, immediateRender:false}, 0); };
-const whipIn = (tl, sel, t) => tl.fromTo(sel, {x:1100}, {x:0, duration:0.42, ease:'power3.out'}, t);
-const whipOut = (tl, sel, t) => { tl.fromTo(sel, {x:0}, {x:-1100, duration:0.3, ease:'power3.in', immediateRender:false}, t); tl.set(sel, {autoAlpha:0}, t + 0.31); };
+const bump = (tl, sel, t, s) => { tl.fromTo(sel, {scale:1}, {scale:s||1.08, duration:0.1, ease:'power2.out', immediateRender:false}, t); tl.to(sel, {scale:1, duration:0.22, ease:'back.out(2.5)'}, t + 0.1); };
+const hop = (tl, sel, t, h) => { tl.fromTo(sel, {y:0}, {y:-(h||30), duration:0.14, ease:'power2.out', immediateRender:false}, t); tl.to(sel, {y:0, duration:0.3, ease:'bounce.out'}, t + 0.14); };
+const shake = (tl, sel, t, a) => { a = a||10; tl.fromTo(sel, {x:0}, {keyframes:[{x:-a,duration:1/30},{x:a*0.8,duration:1/30},{x:-a*0.4,duration:1/30},{x:0,duration:1/30}], immediateRender:false}, t); };
+// receipt printer: a row types out left to right in character steps
+const print = (tl, sel, t, n, cps) => { tl.set(sel, {clipPath:'inset(0% 100% 0% 0%)'}, 0); tl.fromTo(sel, {clipPath:'inset(0% 100% 0% 0%)'}, {clipPath:'inset(0% 0% 0% 0%)', duration:Math.max(0.1, n * (cps||0.028)), ease:'steps(' + n + ')', immediateRender:false}, t); };
+// rubber stamp: scale 1.4 -> 1 in 0.18 s, slight rotate, 2-frame shake of what it lands on
+const slam = (tl, sel, t, rot, target) => { tl.set(sel, {opacity:0, rotation:rot}, 0); tl.fromTo(sel, {opacity:0, scale:1.4, rotation:rot - 5}, {opacity:0.94, scale:1, rotation:rot, duration:0.18, ease:'power4.in', immediateRender:false}, t); if (target) shake(tl, target, t + 0.18, 7); };
+// red pen: draw a path on
+const draw = (tl, sel, t, d) => tl.fromTo(sel, {attr:{'stroke-dashoffset':1.1}}, {attr:{'stroke-dashoffset':0}, duration:d||0.35, ease:'power1.inOut', immediateRender:false}, t);
+// idle paper drift so no shot is ever frozen
+const idle = (tl, sel, dur, amp, rot) => { const n = Math.max(1, Math.floor(dur / 0.9)); tl.fromTo(sel, {y:0, rotation:0}, {y:-(amp||9), rotation:(rot===undefined?0.6:rot), duration:0.9, ease:'sine.inOut', repeat:n - 1, yoyo:true, immediateRender:false}, 0); };
+// paper feed transitions
+const feedIn = (tl, sel) => tl.fromTo(sel, {y:1500}, {y:0, duration:0.42, ease:'power3.out'}, 0);
+const feedOut = (tl, sel, t) => { tl.fromTo(sel, {y:0}, {y:-1500, duration:0.3, ease:'power3.in', immediateRender:false}, t); tl.set(sel, {autoAlpha:0}, t + 0.31); };
 
     const tl = gsap.timeline({ paused: true });
 
-    hide(tl, ['#tl-save', '#tl-int', '#tl-strike', '#tl-3y']);
-    whipIn(tl, '#tl-stage', 0);
-    tl.fromTo('#tl-red', {scaleX:0}, {scaleX:1, duration:0.55, ease:'power2.out', immediateRender:false}, 0.12);
-    tl.fromTo('#tl-grn', {scaleX:0}, {scaleX:1, duration:0.3, ease:'power2.out', immediateRender:false}, 0.149);
-    pop(tl, '#tl-3y', 0.249, {from:{x:-30}, to:{x:0}});
-    bump(tl, '#tl-grn', 0.697, 1.08);
-    // the long red one gets crossed out ("instead of nineteen")
-    shake(tl, '#tl-red', 1.245, 12);
-    tl.fromTo('#tl-strike', {opacity:1, scaleX:0}, {scaleX:1, duration:0.3, ease:'power2.out', immediateRender:false}, 1.445);
-    pop(tl, '#tl-save', 2.091, {to:{ease:'back.out(2)'}});
-    count(tl, '#tl-num', 0, 6300, 2.091, 1.245, v => '\u2212' + usd(Math.round(v/100)*100), 'power2.out');
-    pop(tl, '#tl-int', 3.634);
-    bump(tl, '#tl-save', 3.983, 1.08);
-    float(tl, '#tl-stage', 4.631);
-    whipOut(tl, '#tl-stage', 4.661);
+    feedIn(tl, '#tl-stage');
+    hide(tl, ['#tl-save', '#tl-less']);
+    tl.set('#tl-p19', {y:-700}, 0); tl.set('#tl-p3', {y:-150}, 0);
+    tl.to('#tl-p3', {y:0, duration:0.3, ease:'steps(4)'}, 0.100);
+    slam(tl, '#tl-paid', 0.399, -8, '#tl-p3');
+    tl.to('#tl-p19', {y:0, duration:0.845, ease:'steps(30)'}, 0.3);
+    draw(tl, '#tl-x1', 1.345, 0.18);
+    draw(tl, '#tl-x2', 1.505, 0.18);
+    shake(tl, '#tl-p19', 1.645, 8);
+    show(tl, '#tl-save', 2.091);
+    count(tl, '#tl-save', 0, 6300, 2.091, 1.245, v => '\u2248' + usd(Math.round(v/100)*100), 'power2.out');
+    show(tl, '#tl-less', 3.584);
+    print(tl, '#tl-less', 3.584, 8, 0.03);
+    bump(tl, '#tl-save', 3.983, 1.1);
+    tl.fromTo('#tl-stage', {scale:1}, {scale:1.05, duration:4.581, ease:'sine.inOut', immediateRender:false, transformOrigin:'504px 700px'}, 0.3);
+    feedOut(tl, '#tl-stage', 4.661);
 
     window.__timelines["timelines"] = tl;
   })();

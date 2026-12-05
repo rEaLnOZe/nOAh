@@ -1,92 +1,79 @@
 <template>
   <style>
 
+@font-face { font-family:'Anton'; src:url('assets/fonts/Anton-Regular.ttf') format('truetype'); font-weight:400; }
+@font-face { font-family:'Courier Prime'; src:url('assets/fonts/CourierPrime-Bold.ttf') format('truetype'); font-weight:700; }
 #root { position:absolute; inset:0; overflow:hidden; }
 .abs { position:absolute; }
-.hl { font-family:'Archivo Black', sans-serif; color:#1D2130; line-height:1.04; }
-.lbl { font-family:'Nunito', sans-serif; font-weight:900; color:#1D2130; font-size:52px; line-height:1.15; }
-.ctr { left:120px; width:768px; text-align:center; }
-.sh { filter: drop-shadow(8px 8px 0 #1D2130); }
-.pill { display:inline-block; padding:4px 28px 8px; border:6px solid #1D2130; border-radius:999px; background:#F2B33D; box-shadow:8px 8px 0 #1D2130; }
-.tab { font-variant-numeric: tabular-nums; }
 .full { left:0; top:0; width:1080px; height:1920px; }
-.disc { position:absolute; width:180px; height:44px; border:6px solid #1D2130; border-radius:22px; background:#F2B33D; box-shadow:6px 6px 0 #1D2130; overflow:hidden; }
-.disc i { position:absolute; inset:0; }
+.hl { font-family:'Anton', sans-serif; font-weight:400; color:#151515; line-height:1; text-transform:uppercase; white-space:nowrap; }
+.rc { font-family:'Courier Prime', monospace; font-weight:700; font-size:48px; line-height:1; color:#151515; white-space:pre; }
+.row { display:flex; justify-content:space-between; }
+.ctr { left:120px; width:768px; text-align:center; }
+.red { color:#D7261E; }
+.pbg { background:#FFFFFF; }
+.shadow { filter:drop-shadow(0 6px 0 rgba(0,0,0,.12)); }
+.dash { border-top:4px dashed #151515; height:0; }
+.fine { height:12px; background:#151515; opacity:.16; }
+.stamp { font-family:'Anton', sans-serif; font-weight:400; text-align:center; white-space:nowrap; border:8px solid #D7261E; background:transparent; opacity:.94; text-transform:uppercase; }
+.tab { font-variant-numeric:tabular-nums; }
+.slot { position:absolute; height:14px; background:#151515; border-radius:7px; }
 
-
-#rd-ex { top:306px; font-size:44px; }
-#rd-ex .pill { background:#FBF8F1; padding:2px 26px 6px; }
-#rd-year { top:392px; font-size:150px; }
-#rd-track { left:150px; top:640px; width:708px; height:30px; background:#E6DCCB; border:6px solid #1D2130; border-radius:15px; overflow:hidden; }
-#rd-fill { position:absolute; left:0; top:0; height:100%; width:100%; background:#E5533C; transform-origin:0 50%; }
-#rd-dot { left:126px; top:631px; width:48px; height:48px; border-radius:24px; background:#F2B33D; border:6px solid #1D2130; box-shadow:4px 4px 0 #1D2130; }
-.yl { top:686px; font-size:52px; }
-#rd-19 { top:768px; }
-#rd-card { left:130px; top:851px; width:360px; height:236px; }
-#rd-bob { position:absolute; inset:0; }
 
   </style>
   <div id="root" data-composition-id="road" data-width="1080" data-height="1920">
 
 <div id="rd-stage" class="abs full">
-  <div id="rd-ex" class="abs lbl ctr"><span class="pill">Example</span></div>
-  <div id="rd-year" class="abs hl ctr tab">2026</div>
-  <div id="rd-track" class="abs"><div id="rd-fill"></div></div>
-  <div id="rd-dot" class="abs"></div>
-  <div class="abs lbl yl" style="left:150px">2026</div>
-  <div class="abs lbl yl" style="right:222px">2045</div>
-  <div id="rd-19" class="abs lbl ctr"><span class="pill tab">19 years</span></div>
-  <div id="rd-card" class="abs"><div id="rd-bob"><svg class="sh" viewBox="-8 -8 436 286" width="360" height="236" style="overflow:visible">
-<rect x="0" y="0" width="420" height="270" rx="34" fill="#5A9BD8" stroke="#1D2130" stroke-width="7.00"/>
-<rect x="40" y="70" width="84" height="64" rx="12" fill="#F2B33D" stroke="#1D2130" stroke-width="7.00"/>
-<path d="M40 102 H124 M82 70 V134" stroke="#1D2130" stroke-width="4.90"/>
-<path d="M40 214 H170" stroke="#1D2130" stroke-width="8.0" stroke-linecap="round" opacity=".35"/>
-<circle cx="258" cy="118" r="13" fill="#1D2130"/><circle cx="336" cy="118" r="13" fill="#1D2130"/><path id="rd-c-neutral" d="M266.0 176 L328.0 176" fill="none" stroke="#1D2130" stroke-width="7.0" stroke-linecap="round" opacity="0"/><path id="rd-c-frown" d="M266.0 184 Q297 162 328.0 184" fill="none" stroke="#1D2130" stroke-width="7.0" stroke-linecap="round" opacity="0"/><path id="rd-c-smile" d="M266.0 170 Q297 198 328.0 170" fill="none" stroke="#1D2130" stroke-width="7.0" stroke-linecap="round" opacity="1"/><path id="rd-c-shock" d="M266.0 180 q15.5 -14 31.0 0 q15.5 14 31.0 0" fill="none" stroke="#1D2130" stroke-width="7.0" stroke-linecap="round" opacity="0"/>
-</svg><svg id="rd-gl" class="abs" style="left:0; top:0" width="360" height="240" viewBox="0 0 360 240" overflow="visible"><circle cx="220" cy="104" r="25" fill="none" stroke="#1D2130" stroke-width="6"/><circle cx="284" cy="104" r="25" fill="none" stroke="#1D2130" stroke-width="6"/><path d="M245 104 H259" stroke="#1D2130" stroke-width="6"/></svg><svg id="rd-cane" class="abs" style="left:354px; top:-10px" width="80" height="220" viewBox="0 0 80 220" overflow="visible"><path d="M14 60 Q14 20 40 20 Q64 20 64 50 V246" fill="none" stroke="#1D2130" stroke-width="18" stroke-linecap="round"/><path d="M14 60 Q14 20 40 20 Q64 20 64 50 V246" fill="none" stroke="#9B6A3C" stroke-width="8" stroke-linecap="round"/></svg></div></div>
+  <div id="rd-float" class="abs full">
+  <div id="rd-r" class="abs shadow" style="left:204px; top:300px; width:600px; height:800px; "><div class="abs pbg" style="left:0; top:0; width:600px; height:800px; clip-path:polygon(0px 0px, 600px 0px, 600px 778px, 576.9px 800px, 553.8px 778px, 530.8px 800px, 507.7px 778px, 484.6px 800px, 461.5px 778px, 438.5px 800px, 415.4px 778px, 392.3px 800px, 369.2px 778px, 346.2px 800px, 323.1px 778px, 300.0px 800px, 276.9px 778px, 253.8px 800px, 230.8px 778px, 207.7px 800px, 184.6px 778px, 161.5px 800px, 138.5px 778px, 115.4px 800px, 92.3px 778px, 69.2px 800px, 46.2px 778px, 23.1px 800px, 0.0px 778px);"></div><div id="rd-hd" class="abs rc" style="left:0; top:20px; width:600px; text-align:center; letter-spacing:3px;">MINIMUM ONLY</div><svg class="abs" style="left:0; top:0; overflow:visible" width="600" height="190" viewBox="0 0 600 190"><circle cx="256.0" cy="110" r="10" fill="#151515"/><circle cx="344.0" cy="110" r="10" fill="#151515"/><path id="rd-f-smile" d="M261.0 128 Q300.0 154 339.0 128" fill="none" stroke="#151515" stroke-width="6" stroke-linecap="round" opacity="1"/><path id="rd-f-neutral" d="M261.0 136 L339.0 136" fill="none" stroke="#151515" stroke-width="6" stroke-linecap="round" opacity="0"/><path id="rd-f-frown" d="M261.0 146 Q300.0 122 339.0 146" fill="none" stroke="#151515" stroke-width="6" stroke-linecap="round" opacity="0"/><path id="rd-f-shock" d="M268.8 138 q15.600000000000001 -12 31.200000000000003 0 q15.600000000000001 12 31.200000000000003 0" fill="none" stroke="#151515" stroke-width="6" stroke-linecap="round" opacity="0"/><g id="rd-f-gl" ><circle cx="256.0" cy="110" r="26.0" fill="none" stroke="#151515" stroke-width="6"/><circle cx="344.0" cy="110" r="26.0" fill="none" stroke="#151515" stroke-width="6"/><path d="M282.0 110 H318.0" stroke="#151515" stroke-width="6"/></g></svg><div id="rd-ex" class="abs rc" style="left:0; top:166px; width:600px; text-align:center; ">EXAMPLE 22.36% APR</div><div class="abs dash" style="left:30px; top:232px; width:540px;"></div><div class="abs" style="left:0; top:250px; width:600px; height:500px; overflow:hidden;"><div id="rd-rows" class="abs" style="left:0; top:0; width:600px;"><div id="yr0" class="abs rc row" style="left:30px; top:8px; width:540px; "><span>2026</span><span class="tab">$5,000</span></div><div id="yr1" class="abs rc row" style="left:30px; top:72px; width:540px; "><span>2027</span><span class="tab">$4,432</span></div><div id="yr2" class="abs rc row" style="left:30px; top:136px; width:540px; "><span>2028</span><span class="tab">$3,928</span></div><div id="yr3" class="abs rc row" style="left:30px; top:200px; width:540px; "><span>2029</span><span class="tab">$3,482</span></div><div id="yr4" class="abs rc row" style="left:30px; top:264px; width:540px; "><span>2030</span><span class="tab">$3,086</span></div><div id="yr5" class="abs rc row" style="left:30px; top:328px; width:540px; "><span>2031</span><span class="tab">$2,736</span></div><div id="yr6" class="abs rc row" style="left:30px; top:392px; width:540px; "><span>2032</span><span class="tab">$2,425</span></div><div id="yr7" class="abs rc row" style="left:30px; top:456px; width:540px; "><span>2033</span><span class="tab">$2,149</span></div><div id="yr8" class="abs rc row" style="left:30px; top:520px; width:540px; "><span>2034</span><span class="tab">$1,905</span></div><div id="yr9" class="abs rc row" style="left:30px; top:584px; width:540px; "><span>2035</span><span class="tab">$1,689</span></div><div id="yr10" class="abs rc row" style="left:30px; top:648px; width:540px; "><span>2036</span><span class="tab">$1,497</span></div><div id="yr11" class="abs rc row" style="left:30px; top:712px; width:540px; "><span>2037</span><span class="tab">$1,327</span></div><div id="yr12" class="abs rc row" style="left:30px; top:776px; width:540px; "><span>2038</span><span class="tab">$1,176</span></div><div id="yr13" class="abs rc row" style="left:30px; top:840px; width:540px; "><span>2039</span><span class="tab">$1,042</span></div><div id="yr14" class="abs rc row" style="left:30px; top:904px; width:540px; "><span>2040</span><span class="tab">$924</span></div><div id="yr15" class="abs rc row" style="left:30px; top:968px; width:540px; "><span>2041</span><span class="tab">$815</span></div><div id="yr16" class="abs rc row" style="left:30px; top:1032px; width:540px; "><span>2042</span><span class="tab">$684</span></div><div id="yr17" class="abs rc row" style="left:30px; top:1096px; width:540px; "><span>2043</span><span class="tab">$521</span></div><div id="yr18" class="abs rc row" style="left:30px; top:1160px; width:540px; "><span>2044</span><span class="tab">$317</span></div><div id="yr19" class="abs rc row" style="left:30px; top:1224px; width:540px; "><span>2045</span><span class="tab">PAID</span></div></div></div></div>
+  </div>
+  <div id="rd-19" class="abs stamp" data-layout-allow-overlap data-layout-allow-occlusion style="left:276px; top:704px; width:457px; height:172px; font-size:120px; line-height:156px; color:#D7261E; border-color:#D7261E;">19 YEARS</div>
 </div>
 
   </div>
   <script>
   (function() {
 
-const pop = (tl, sel, t, extra) => tl.fromTo(sel, Object.assign({scale:0.4, opacity:0}, (extra||{}).from||{}), Object.assign({scale:1, opacity:1, duration:0.35, ease:'back.out(1.6)', immediateRender:false}, (extra||{}).to||{}), t);
-const hide = (tl, sel) => tl.set(sel, {opacity:0}, 0);
-const mouth = (tl, p, from, to, t) => { tl.set('#'+p+'-'+from, {opacity:0}, t); tl.set('#'+p+'-'+to, {opacity:1}, t); };
-const usd = v => '$' + Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 const $ = s => document.querySelector(s);
+const usd = v => '$' + Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+const hide = (tl, sel) => tl.set(sel, {opacity:0}, 0);
+const show = (tl, sel, t) => tl.set(sel, {opacity:1}, t);
+const mouth = (tl, p, from, to, t) => { tl.set('#'+p+'-'+from, {opacity:0}, t); tl.set('#'+p+'-'+to, {opacity:1}, t); };
 const count = (tl, sel, a, b, t, d, fmt, ease) => { const o = {v:a}; tl.fromTo(o, {v:a}, {v:b, duration:d, ease:ease||'power1.inOut', immediateRender:false, onUpdate:() => { $(sel).textContent = fmt(o.v); }}, t); };
-const bump = (tl, sel, t, s) => { tl.fromTo(sel, {scale:1}, {scale:s||1.08, duration:0.1, ease:'power2.out', immediateRender:false}, t); tl.to(sel, {scale:1, duration:0.2, ease:'back.out(2.5)'}, t + 0.1); };
-const hop = (tl, sel, t, h) => { tl.fromTo(sel, {y:0}, {y:-(h||40), duration:0.15, ease:'power2.out', immediateRender:false}, t); tl.to(sel, {y:0, duration:0.3, ease:'bounce.out'}, t + 0.15); };
-const shake = (tl, sel, t, a) => { a = a||14; tl.fromTo(sel, {x:0}, {keyframes:[{x:-a,duration:0.05},{x:a*0.8,duration:0.05},{x:-a*0.4,duration:0.05},{x:0,duration:0.06}], immediateRender:false}, t); };
-const float = (tl, sel, dur) => { const n = Math.max(1, Math.floor(dur / 0.8)); tl.fromTo(sel, {y:0}, {y:-10, duration:0.8, ease:'sine.inOut', repeat:n - 1, yoyo:true, immediateRender:false}, 0); };
-const whipIn = (tl, sel, t) => tl.fromTo(sel, {x:1100}, {x:0, duration:0.42, ease:'power3.out'}, t);
-const whipOut = (tl, sel, t) => { tl.fromTo(sel, {x:0}, {x:-1100, duration:0.3, ease:'power3.in', immediateRender:false}, t); tl.set(sel, {autoAlpha:0}, t + 0.31); };
+const bump = (tl, sel, t, s) => { tl.fromTo(sel, {scale:1}, {scale:s||1.08, duration:0.1, ease:'power2.out', immediateRender:false}, t); tl.to(sel, {scale:1, duration:0.22, ease:'back.out(2.5)'}, t + 0.1); };
+const hop = (tl, sel, t, h) => { tl.fromTo(sel, {y:0}, {y:-(h||30), duration:0.14, ease:'power2.out', immediateRender:false}, t); tl.to(sel, {y:0, duration:0.3, ease:'bounce.out'}, t + 0.14); };
+const shake = (tl, sel, t, a) => { a = a||10; tl.fromTo(sel, {x:0}, {keyframes:[{x:-a,duration:1/30},{x:a*0.8,duration:1/30},{x:-a*0.4,duration:1/30},{x:0,duration:1/30}], immediateRender:false}, t); };
+// receipt printer: a row types out left to right in character steps
+const print = (tl, sel, t, n, cps) => { tl.set(sel, {clipPath:'inset(0% 100% 0% 0%)'}, 0); tl.fromTo(sel, {clipPath:'inset(0% 100% 0% 0%)'}, {clipPath:'inset(0% 0% 0% 0%)', duration:Math.max(0.1, n * (cps||0.028)), ease:'steps(' + n + ')', immediateRender:false}, t); };
+// rubber stamp: scale 1.4 -> 1 in 0.18 s, slight rotate, 2-frame shake of what it lands on
+const slam = (tl, sel, t, rot, target) => { tl.set(sel, {opacity:0, rotation:rot}, 0); tl.fromTo(sel, {opacity:0, scale:1.4, rotation:rot - 5}, {opacity:0.94, scale:1, rotation:rot, duration:0.18, ease:'power4.in', immediateRender:false}, t); if (target) shake(tl, target, t + 0.18, 7); };
+// red pen: draw a path on
+const draw = (tl, sel, t, d) => tl.fromTo(sel, {attr:{'stroke-dashoffset':1.1}}, {attr:{'stroke-dashoffset':0}, duration:d||0.35, ease:'power1.inOut', immediateRender:false}, t);
+// idle paper drift so no shot is ever frozen
+const idle = (tl, sel, dur, amp, rot) => { const n = Math.max(1, Math.floor(dur / 0.9)); tl.fromTo(sel, {y:0, rotation:0}, {y:-(amp||9), rotation:(rot===undefined?0.6:rot), duration:0.9, ease:'sine.inOut', repeat:n - 1, yoyo:true, immediateRender:false}, 0); };
+// paper feed transitions
+const feedIn = (tl, sel) => tl.fromTo(sel, {y:1500}, {y:0, duration:0.42, ease:'power3.out'}, 0);
+const feedOut = (tl, sel, t) => { tl.fromTo(sel, {y:0}, {y:-1500, duration:0.3, ease:'power3.in', immediateRender:false}, t); tl.set(sel, {autoAlpha:0}, t + 0.31); };
 
     const tl = gsap.timeline({ paused: true });
 
-    hide(tl, ['#rd-19', '#rd-gl', '#rd-cane']);
-    whipIn(tl, '#rd-stage', 0);
-    const TW = 708;
-    const t0 = 2.041, t1 = 3.266;
-    tl.fromTo('#rd-fill', {scaleX:0}, {scaleX:0.06, duration:t0, ease:'none'}, 0);
-    tl.fromTo('#rd-dot', {x:0}, {x:TW*0.06, duration:t0, ease:'none'}, 0);
-    tl.to('#rd-fill', {scaleX:1, duration:t1 - t0, ease:'power2.in'}, t0);
-    tl.to('#rd-dot', {x:TW, duration:t1 - t0, ease:'power2.in'}, t0);
-    count(tl, '#rd-year', 2026, 2045, t0, t1 - t0, v => String(Math.round(v)), 'power2.in');
-    bump(tl, '#rd-year', t1, 1.1);
-    // card walks along the floor, ages
-    tl.fromTo('#rd-card', {x:0}, {x:210, duration:4.127, ease:'none'}, 0);
-    const steps = 11;
-    for (let i = 0; i < steps; i++) {
-      tl.to('#rd-bob', {y:-14, rotation:-2, duration:0.18, ease:'sine.out'}, i*0.36);
-      tl.to('#rd-bob', {y:0, rotation:0, duration:0.18, ease:'sine.in'}, i*0.36 + 0.18);
-    }
-    mouth(tl, 'rd-c', 'smile', 'neutral', 1.735);
-    pop(tl, '#rd-gl', 2.398);
-    pop(tl, '#rd-19', 2.705);
-    pop(tl, '#rd-cane', 3.266, {from:{y:-40}, to:{y:0}});
-    mouth(tl, 'rd-c', 'neutral', 'frown', 3.623);
-    whipOut(tl, '#rd-stage', 4.364);
+    feedIn(tl, '#rd-stage');
+    idle(tl, '#rd-float', 4.984, 6, 0.4);
+    hide(tl, ['#rd-f-gl']);
+    const rt = [0.35, 1.019, 1.296, 1.509, 1.688, 1.846, 1.989, 2.12, 2.242, 2.357, 2.465, 2.569, 2.667, 2.762, 2.853, 2.941, 3.026, 3.108, 3.188, 3.266];
+    rt.forEach((t, k) => {
+      tl.set('#yr' + k, {opacity:0}, 0);
+      print(tl, '#yr' + k, t, 11, Math.min(0.02, k === 0 ? 0.02 : (t - rt[k-1]) / 14));
+      tl.set('#yr' + k, {opacity:1}, t);
+      if (k >= 7) tl.to('#rd-rows', {y:-(k - 6) * 64, duration:Math.min(0.12, k > 0 ? (t - rt[k-1]) * 0.8 : 0.12), ease:'power1.out'}, t);
+    });
+    mouth(tl, 'rd-f', 'smile', 'neutral', 1.735);
+    show(tl, '#rd-f-gl', 2.398);
+    bump(tl, '#rd-r', 2.398, 1.04);
+    slam(tl, '#rd-19', 2.695, -8, '#rd-r');
+    mouth(tl, 'rd-f', 'neutral', 'frown', 3.623);
+    tl.fromTo('#rd-stage', {scale:1}, {scale:1.06, duration:0.6, ease:'power3.out', immediateRender:false, transformOrigin:'504px 760px'}, 2.755);
+    feedOut(tl, '#rd-stage', 4.364);
 
     window.__timelines["road"] = tl;
   })();
