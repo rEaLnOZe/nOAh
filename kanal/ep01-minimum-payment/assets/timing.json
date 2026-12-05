@@ -1,0 +1,1063 @@
+{
+ "total": 61.693,
+ "sentences": [
+  {
+   "n": 1,
+   "text": "Why does your card want you to pay less?",
+   "start": 0.05,
+   "end": 1.964,
+   "words": [
+    {
+     "w": "Why",
+     "start": 0.05,
+     "end": 0.245
+    },
+    {
+     "w": "does",
+     "start": 0.245,
+     "end": 0.48
+    },
+    {
+     "w": "your",
+     "start": 0.48,
+     "end": 0.714
+    },
+    {
+     "w": "card",
+     "start": 0.714,
+     "end": 0.948
+    },
+    {
+     "w": "want",
+     "start": 0.948,
+     "end": 1.183
+    },
+    {
+     "w": "you",
+     "start": 1.183,
+     "end": 1.378
+    },
+    {
+     "w": "to",
+     "start": 1.378,
+     "end": 1.534
+    },
+    {
+     "w": "pay",
+     "start": 1.534,
+     "end": 1.729
+    },
+    {
+     "w": "less?",
+     "start": 1.729,
+     "end": 1.964
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "text": "Pay the minimum on five thousand dollars, and you lose over eight thousand to interest.",
+   "start": 2.364,
+   "end": 7.148,
+   "words": [
+    {
+     "w": "Pay",
+     "start": 2.364,
+     "end": 2.6
+    },
+    {
+     "w": "the",
+     "start": 2.6,
+     "end": 2.837
+    },
+    {
+     "w": "minimum",
+     "start": 2.837,
+     "end": 3.264
+    },
+    {
+     "w": "on",
+     "start": 3.264,
+     "end": 3.453
+    },
+    {
+     "w": "five",
+     "start": 3.453,
+     "end": 3.737
+    },
+    {
+     "w": "thousand",
+     "start": 3.737,
+     "end": 4.211
+    },
+    {
+     "w": "dollars,",
+     "start": 4.211,
+     "end": 4.638
+    },
+    {
+     "w": "and",
+     "start": 4.638,
+     "end": 4.874
+    },
+    {
+     "w": "you",
+     "start": 4.874,
+     "end": 5.111
+    },
+    {
+     "w": "lose",
+     "start": 5.111,
+     "end": 5.395
+    },
+    {
+     "w": "over",
+     "start": 5.395,
+     "end": 5.68
+    },
+    {
+     "w": "eight",
+     "start": 5.68,
+     "end": 6.011
+    },
+    {
+     "w": "thousand",
+     "start": 6.011,
+     "end": 6.485
+    },
+    {
+     "w": "to",
+     "start": 6.485,
+     "end": 6.675
+    },
+    {
+     "w": "interest.",
+     "start": 6.675,
+     "end": 7.148
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "text": "Here's how the trap works.",
+   "start": 7.548,
+   "end": 8.735,
+   "words": [
+    {
+     "w": "Here's",
+     "start": 7.548,
+     "end": 7.825
+    },
+    {
+     "w": "how",
+     "start": 7.825,
+     "end": 8.023
+    },
+    {
+     "w": "the",
+     "start": 8.023,
+     "end": 8.221
+    },
+    {
+     "w": "trap",
+     "start": 8.221,
+     "end": 8.458
+    },
+    {
+     "w": "works.",
+     "start": 8.458,
+     "end": 8.735
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "text": "Your statement shows two numbers: what you owe, and a tiny minimum due.",
+   "start": 8.975,
+   "end": 12.86,
+   "words": [
+    {
+     "w": "Your",
+     "start": 8.975,
+     "end": 9.259
+    },
+    {
+     "w": "statement",
+     "start": 9.259,
+     "end": 9.78
+    },
+    {
+     "w": "shows",
+     "start": 9.78,
+     "end": 10.112
+    },
+    {
+     "w": "two",
+     "start": 10.112,
+     "end": 10.349
+    },
+    {
+     "w": "numbers:",
+     "start": 10.349,
+     "end": 10.775
+    },
+    {
+     "w": "what",
+     "start": 10.775,
+     "end": 11.06
+    },
+    {
+     "w": "you",
+     "start": 11.06,
+     "end": 11.297
+    },
+    {
+     "w": "owe,",
+     "start": 11.297,
+     "end": 11.534
+    },
+    {
+     "w": "and",
+     "start": 11.534,
+     "end": 11.77
+    },
+    {
+     "w": "a",
+     "start": 11.77,
+     "end": 11.913
+    },
+    {
+     "w": "tiny",
+     "start": 11.913,
+     "end": 12.197
+    },
+    {
+     "w": "minimum",
+     "start": 12.197,
+     "end": 12.623
+    },
+    {
+     "w": "due.",
+     "start": 12.623,
+     "end": 12.86
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "text": "The minimum feels like the responsible choice.",
+   "start": 13.26,
+   "end": 15.824,
+   "words": [
+    {
+     "w": "The",
+     "start": 13.26,
+     "end": 13.502
+    },
+    {
+     "w": "minimum",
+     "start": 13.502,
+     "end": 13.938
+    },
+    {
+     "w": "feels",
+     "start": 13.938,
+     "end": 14.276
+    },
+    {
+     "w": "like",
+     "start": 14.276,
+     "end": 14.567
+    },
+    {
+     "w": "the",
+     "start": 14.567,
+     "end": 14.808
+    },
+    {
+     "w": "responsible",
+     "start": 14.808,
+     "end": 15.437
+    },
+    {
+     "w": "choice.",
+     "start": 15.437,
+     "end": 15.824
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "text": "But look where that payment actually goes.",
+   "start": 16.224,
+   "end": 18.237,
+   "words": [
+    {
+     "w": "But",
+     "start": 16.224,
+     "end": 16.43
+    },
+    {
+     "w": "look",
+     "start": 16.43,
+     "end": 16.676
+    },
+    {
+     "w": "where",
+     "start": 16.676,
+     "end": 16.964
+    },
+    {
+     "w": "that",
+     "start": 16.964,
+     "end": 17.21
+    },
+    {
+     "w": "payment",
+     "start": 17.21,
+     "end": 17.58
+    },
+    {
+     "w": "actually",
+     "start": 17.58,
+     "end": 17.99
+    },
+    {
+     "w": "goes.",
+     "start": 17.99,
+     "end": 18.237
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "text": "Ninety-three dollars is interest.",
+   "start": 18.637,
+   "end": 20.354,
+   "words": [
+    {
+     "w": "Ninety-three",
+     "start": 18.637,
+     "end": 19.257
+    },
+    {
+     "w": "dollars",
+     "start": 19.257,
+     "end": 19.686
+    },
+    {
+     "w": "is",
+     "start": 19.686,
+     "end": 19.877
+    },
+    {
+     "w": "interest.",
+     "start": 19.877,
+     "end": 20.354
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "text": "Only fifty dollars touches your debt.",
+   "start": 20.594,
+   "end": 22.527,
+   "words": [
+    {
+     "w": "Only",
+     "start": 20.594,
+     "end": 20.863
+    },
+    {
+     "w": "fifty",
+     "start": 20.863,
+     "end": 21.178
+    },
+    {
+     "w": "dollars",
+     "start": 21.178,
+     "end": 21.583
+    },
+    {
+     "w": "touches",
+     "start": 21.583,
+     "end": 21.988
+    },
+    {
+     "w": "your",
+     "start": 21.988,
+     "end": 22.258
+    },
+    {
+     "w": "debt.",
+     "start": 22.258,
+     "end": 22.527
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "text": "Next month, the minimum shrinks with your balance.",
+   "start": 22.927,
+   "end": 25.31,
+   "words": [
+    {
+     "w": "Next",
+     "start": 22.927,
+     "end": 23.178
+    },
+    {
+     "w": "month,",
+     "start": 23.178,
+     "end": 23.471
+    },
+    {
+     "w": "the",
+     "start": 23.471,
+     "end": 23.68
+    },
+    {
+     "w": "minimum",
+     "start": 23.68,
+     "end": 24.056
+    },
+    {
+     "w": "shrinks",
+     "start": 24.056,
+     "end": 24.432
+    },
+    {
+     "w": "with",
+     "start": 24.432,
+     "end": 24.683
+    },
+    {
+     "w": "your",
+     "start": 24.683,
+     "end": 24.934
+    },
+    {
+     "w": "balance.",
+     "start": 24.934,
+     "end": 25.31
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "text": "So the debt shrinks slower.",
+   "start": 25.71,
+   "end": 27.014,
+   "words": [
+    {
+     "w": "So",
+     "start": 25.71,
+     "end": 25.873
+    },
+    {
+     "w": "the",
+     "start": 25.873,
+     "end": 26.077
+    },
+    {
+     "w": "debt",
+     "start": 26.077,
+     "end": 26.321
+    },
+    {
+     "w": "shrinks",
+     "start": 26.321,
+     "end": 26.688
+    },
+    {
+     "w": "slower.",
+     "start": 26.688,
+     "end": 27.014
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "text": "And slower.",
+   "start": 27.254,
+   "end": 27.952,
+   "words": [
+    {
+     "w": "And",
+     "start": 27.254,
+     "end": 27.523
+    },
+    {
+     "w": "slower.",
+     "start": 27.523,
+     "end": 27.952
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "text": "That's the minimum payment trap.",
+   "start": 28.192,
+   "end": 29.578,
+   "words": [
+    {
+     "w": "That's",
+     "start": 28.192,
+     "end": 28.461
+    },
+    {
+     "w": "the",
+     "start": 28.461,
+     "end": 28.654
+    },
+    {
+     "w": "minimum",
+     "start": 28.654,
+     "end": 29.0
+    },
+    {
+     "w": "payment",
+     "start": 29.0,
+     "end": 29.347
+    },
+    {
+     "w": "trap.",
+     "start": 29.347,
+     "end": 29.578
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "text": "Paying only the minimum, that card takes about nineteen years to clear.",
+   "start": 29.818,
+   "end": 34.002,
+   "words": [
+    {
+     "w": "Paying",
+     "start": 29.818,
+     "end": 30.226
+    },
+    {
+     "w": "only",
+     "start": 30.226,
+     "end": 30.532
+    },
+    {
+     "w": "the",
+     "start": 30.532,
+     "end": 30.787
+    },
+    {
+     "w": "minimum,",
+     "start": 30.787,
+     "end": 31.247
+    },
+    {
+     "w": "that",
+     "start": 31.247,
+     "end": 31.553
+    },
+    {
+     "w": "card",
+     "start": 31.553,
+     "end": 31.859
+    },
+    {
+     "w": "takes",
+     "start": 31.859,
+     "end": 32.216
+    },
+    {
+     "w": "about",
+     "start": 32.216,
+     "end": 32.573
+    },
+    {
+     "w": "nineteen",
+     "start": 32.573,
+     "end": 33.084
+    },
+    {
+     "w": "years",
+     "start": 33.084,
+     "end": 33.441
+    },
+    {
+     "w": "to",
+     "start": 33.441,
+     "end": 33.645
+    },
+    {
+     "w": "clear.",
+     "start": 33.645,
+     "end": 34.002
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "text": "You'd pay back more than thirteen thousand dollars for five.",
+   "start": 34.402,
+   "end": 37.409,
+   "words": [
+    {
+     "w": "You'd",
+     "start": 34.402,
+     "end": 34.664
+    },
+    {
+     "w": "pay",
+     "start": 34.664,
+     "end": 34.881
+    },
+    {
+     "w": "back",
+     "start": 34.881,
+     "end": 35.143
+    },
+    {
+     "w": "more",
+     "start": 35.143,
+     "end": 35.404
+    },
+    {
+     "w": "than",
+     "start": 35.404,
+     "end": 35.666
+    },
+    {
+     "w": "thirteen",
+     "start": 35.666,
+     "end": 36.101
+    },
+    {
+     "w": "thousand",
+     "start": 36.101,
+     "end": 36.537
+    },
+    {
+     "w": "dollars",
+     "start": 36.537,
+     "end": 36.929
+    },
+    {
+     "w": "for",
+     "start": 36.929,
+     "end": 37.147
+    },
+    {
+     "w": "five.",
+     "start": 37.147,
+     "end": 37.409
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "text": "And Americans now carry one point two nine trillion dollars on their cards.",
+   "start": 37.809,
+   "end": 42.193,
+   "words": [
+    {
+     "w": "And",
+     "start": 37.809,
+     "end": 38.058
+    },
+    {
+     "w": "Americans",
+     "start": 38.058,
+     "end": 38.606
+    },
+    {
+     "w": "now",
+     "start": 38.606,
+     "end": 38.855
+    },
+    {
+     "w": "carry",
+     "start": 38.855,
+     "end": 39.204
+    },
+    {
+     "w": "one",
+     "start": 39.204,
+     "end": 39.453
+    },
+    {
+     "w": "point",
+     "start": 39.453,
+     "end": 39.802
+    },
+    {
+     "w": "two",
+     "start": 39.802,
+     "end": 40.051
+    },
+    {
+     "w": "nine",
+     "start": 40.051,
+     "end": 40.35
+    },
+    {
+     "w": "trillion",
+     "start": 40.35,
+     "end": 40.848
+    },
+    {
+     "w": "dollars",
+     "start": 40.848,
+     "end": 41.296
+    },
+    {
+     "w": "on",
+     "start": 41.296,
+     "end": 41.496
+    },
+    {
+     "w": "their",
+     "start": 41.496,
+     "end": 41.845
+    },
+    {
+     "w": "cards.",
+     "start": 41.845,
+     "end": 42.193
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "text": "But your statement also hides the way out.",
+   "start": 42.593,
+   "end": 44.904,
+   "words": [
+    {
+     "w": "But",
+     "start": 42.593,
+     "end": 42.824
+    },
+    {
+     "w": "your",
+     "start": 42.824,
+     "end": 43.102
+    },
+    {
+     "w": "statement",
+     "start": 43.102,
+     "end": 43.61
+    },
+    {
+     "w": "also",
+     "start": 43.61,
+     "end": 43.887
+    },
+    {
+     "w": "hides",
+     "start": 43.887,
+     "end": 44.211
+    },
+    {
+     "w": "the",
+     "start": 44.211,
+     "end": 44.442
+    },
+    {
+     "w": "way",
+     "start": 44.442,
+     "end": 44.673
+    },
+    {
+     "w": "out.",
+     "start": 44.673,
+     "end": 44.904
+    }
+   ]
+  },
+  {
+   "n": 17,
+   "text": "By law, it has to show what clears your balance in three years.",
+   "start": 45.304,
+   "end": 48.678,
+   "words": [
+    {
+     "w": "By",
+     "start": 45.304,
+     "end": 45.484
+    },
+    {
+     "w": "law,",
+     "start": 45.484,
+     "end": 45.709
+    },
+    {
+     "w": "it",
+     "start": 45.709,
+     "end": 45.889
+    },
+    {
+     "w": "has",
+     "start": 45.889,
+     "end": 46.114
+    },
+    {
+     "w": "to",
+     "start": 46.114,
+     "end": 46.294
+    },
+    {
+     "w": "show",
+     "start": 46.294,
+     "end": 46.564
+    },
+    {
+     "w": "what",
+     "start": 46.564,
+     "end": 46.834
+    },
+    {
+     "w": "clears",
+     "start": 46.834,
+     "end": 47.193
+    },
+    {
+     "w": "your",
+     "start": 47.193,
+     "end": 47.463
+    },
+    {
+     "w": "balance",
+     "start": 47.463,
+     "end": 47.868
+    },
+    {
+     "w": "in",
+     "start": 47.868,
+     "end": 48.048
+    },
+    {
+     "w": "three",
+     "start": 48.048,
+     "end": 48.363
+    },
+    {
+     "w": "years.",
+     "start": 48.363,
+     "end": 48.678
+    }
+   ]
+  },
+  {
+   "n": 18,
+   "text": "On this card, that's about forty-nine dollars more a month.",
+   "start": 49.078,
+   "end": 52.378,
+   "words": [
+    {
+     "w": "On",
+     "start": 49.078,
+     "end": 49.278
+    },
+    {
+     "w": "this",
+     "start": 49.278,
+     "end": 49.578
+    },
+    {
+     "w": "card,",
+     "start": 49.578,
+     "end": 49.878
+    },
+    {
+     "w": "that's",
+     "start": 49.878,
+     "end": 50.228
+    },
+    {
+     "w": "about",
+     "start": 50.228,
+     "end": 50.578
+    },
+    {
+     "w": "forty-nine",
+     "start": 50.578,
+     "end": 51.128
+    },
+    {
+     "w": "dollars",
+     "start": 51.128,
+     "end": 51.578
+    },
+    {
+     "w": "more",
+     "start": 51.578,
+     "end": 51.878
+    },
+    {
+     "w": "a",
+     "start": 51.878,
+     "end": 52.028
+    },
+    {
+     "w": "month.",
+     "start": 52.028,
+     "end": 52.378
+    }
+   ]
+  },
+  {
+   "n": 19,
+   "text": "Three years instead of nineteen, and around six thousand dollars less interest.",
+   "start": 52.778,
+   "end": 57.259,
+   "words": [
+    {
+     "w": "Three",
+     "start": 52.778,
+     "end": 53.127
+    },
+    {
+     "w": "years",
+     "start": 53.127,
+     "end": 53.475
+    },
+    {
+     "w": "instead",
+     "start": 53.475,
+     "end": 53.923
+    },
+    {
+     "w": "of",
+     "start": 53.923,
+     "end": 54.123
+    },
+    {
+     "w": "nineteen,",
+     "start": 54.123,
+     "end": 54.62
+    },
+    {
+     "w": "and",
+     "start": 54.62,
+     "end": 54.869
+    },
+    {
+     "w": "around",
+     "start": 54.869,
+     "end": 55.267
+    },
+    {
+     "w": "six",
+     "start": 55.267,
+     "end": 55.516
+    },
+    {
+     "w": "thousand",
+     "start": 55.516,
+     "end": 56.014
+    },
+    {
+     "w": "dollars",
+     "start": 56.014,
+     "end": 56.462
+    },
+    {
+     "w": "less",
+     "start": 56.462,
+     "end": 56.761
+    },
+    {
+     "w": "interest.",
+     "start": 56.761,
+     "end": 57.259
+    }
+   ]
+  },
+  {
+   "n": 20,
+   "text": "The minimum isn't there to finish your debt.",
+   "start": 57.659,
+   "end": 59.676,
+   "words": [
+    {
+     "w": "The",
+     "start": 57.659,
+     "end": 57.856
+    },
+    {
+     "w": "minimum",
+     "start": 57.856,
+     "end": 58.212
+    },
+    {
+     "w": "isn't",
+     "start": 58.212,
+     "end": 58.45
+    },
+    {
+     "w": "there",
+     "start": 58.45,
+     "end": 58.727
+    },
+    {
+     "w": "to",
+     "start": 58.727,
+     "end": 58.885
+    },
+    {
+     "w": "finish",
+     "start": 58.885,
+     "end": 59.201
+    },
+    {
+     "w": "your",
+     "start": 59.201,
+     "end": 59.439
+    },
+    {
+     "w": "debt.",
+     "start": 59.439,
+     "end": 59.676
+    }
+   ]
+  },
+  {
+   "n": 21,
+   "text": "It's there to make it last.",
+   "start": 60.076,
+   "end": 61.293,
+   "words": [
+    {
+     "w": "It's",
+     "start": 60.076,
+     "end": 60.266
+    },
+    {
+     "w": "there",
+     "start": 60.266,
+     "end": 60.532
+    },
+    {
+     "w": "to",
+     "start": 60.532,
+     "end": 60.684
+    },
+    {
+     "w": "make",
+     "start": 60.684,
+     "end": 60.912
+    },
+    {
+     "w": "it",
+     "start": 60.912,
+     "end": 61.064
+    },
+    {
+     "w": "last.",
+     "start": 61.064,
+     "end": 61.293
+    }
+   ]
+  }
+ ]
+}

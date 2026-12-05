@@ -1,5 +1,5 @@
-"""Erzeugt die Stimme Satz für Satz mit Piper, misst Zeiten, schreibt voice.wav + timing.json.
-Aufruf: python voice.py <skript.md> <ausgabe-ordner> <voice.onnx>"""
+"""Builds the narration sentence by sentence, measures timings, writes voice.wav + timing.json.
+Usage: python voice.py <script.md> <out-dir> <piper-model.onnx | kokoro:VOICE[:SPEED]>"""
 import sys, re, json, subprocess, wave, os
 skript, out, model = sys.argv[1:4]
 piper = os.path.join(os.path.dirname(sys.executable), "piper")
@@ -10,8 +10,13 @@ parts, t, timing = [], LEAD, []
 tmp = os.path.abspath(os.path.join(out, "_parts")); os.makedirs(tmp, exist_ok=True)
 for i, s in enumerate(sents, 1):
     f = os.path.join(tmp, f"{i:02d}.wav")
-    subprocess.run([piper, "-m", model, "-f", f, "--length-scale", "1.22", "--sentence-silence", "0"],
-                   input=s.encode(), check=True, capture_output=True)
+    if model.startswith("kokoro:"):
+        parts_ = model.split(":"); v = parts_[1]; sp = parts_[2] if len(parts_) > 2 else "1.0"
+        subprocess.run(["npx", "hyperframes", "tts", s, "--voice", v, "--speed", sp, "-o", f],
+                       check=True, capture_output=True, env=dict(os.environ, HYPERFRAMES_NO_TELEMETRY="1"))
+    else:
+        subprocess.run([piper, "-m", model, "-f", f, "--length-scale", "1.22", "--sentence-silence", "0"],
+                       input=s.encode(), check=True, capture_output=True)
     w = wave.open(f); sr = w.getframerate(); n = w.getnframes(); w.close()
     # führende/abschließende Stille abschneiden
     subprocess.run(["ffmpeg","-y","-loglevel","error","-i",f,"-af",

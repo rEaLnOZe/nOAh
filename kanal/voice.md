@@ -1,36 +1,27 @@
-# voice.md – Geldmechanik (Faceless-Finanz-Shorts, Deutsch)
+# voice.md – Money Mechanics (faceless English finance Shorts)
 
-Profil für die yt-*-Skills (youtube-agent-skill). Gilt zusammen mit `kanal/bibel.md`; bei Widerspruch gewinnt die Bibel. Kopie liegt in `~/.claude/youtube/voice.md` (Container-Session; bei neuer Session von hier kopieren).
+Profile for the youtube-agent-skill (yt-*). Works together with `kanal/bible.md`; if they disagree, the bible wins. Copy to `~/.claude/youtube/voice.md` at the start of a session.
 
 ## Who I am talking to
 
-Eine Person: 19–32, erstes oder zweites festes Gehalt, Girokonto mit Dispo, Handy-Banking, hat nie gelernt, wie Zinsen, Gebühren und Steuern im Alltag gegen sie arbeiten. Kein Finanz-Nerd, will nicht belehrt werden, will verstehen, „wo das Geld hingeht“.
+One person: 19–32, first or second full-time paycheck, a credit card and a checking account on their phone, never taught how interest, fees and minimum payments quietly work against them. Not a finance nerd, hates being lectured, wants to know "where the money actually goes". Mostly US, but every episode should still make sense to a UK/Canada/Australia viewer.
 
 ## How I actually talk
 
-Faceless, synthetische Erzählstimme (Piper „Thorsten“, deutsch), keine Person vor der Kamera. Ruhig, klar, leicht trocken. Kurze Hauptsätze, du-Form, alle 3–4 Sätze ein Kurzsatz als Pointe („Und dann noch früher.“). Systeme bekommen einen Namen („Dispo-Spirale“). Jede Zahl wird übersetzt: Gesamtbetrag → pro Monat/Tag → Alltagsding.
-
-Referenz-Skript: `kanal/folge01/skript.md`.
+Faceless, synthetic narrator, nobody on camera. Calm, clear, a little dry. Short main clauses, "you" everywhere, a 3–5-word punch line every 3–4 sentences ("And then it happens again."). Systems get a name ("the minimum payment trap"). Every number is translated: total → per month/day → an everyday thing.
 
 ## Words I never use
 
-„Finanzielle Freiheit“, „passives Einkommen“, „Game-Changer“, „krass“, „Hack“, „Geheimtipp“, „reich werden“, „das wissen nur 1 %“, „Bro“, Anglizismen ohne Not, Emojis, Kanal-Intro, „Abonnier“, „In diesem Video“.
+"Financial freedom", "passive income", "game-changer", "hack", "secret", "get rich", "only 1% know this", "unlock", "dive in", "let's get into it", "smash that like", emojis, channel intros, "in this video".
 
 ## Words I do use
 
-„Falle“, „Spirale“, „so funktioniert …“, „das kostet dich“, „im Schnitt“, „rund“, „Beispielrechnung“, „Aber“ als Wendung.
+"trap", "spiral", "here's how it works", "that costs you", "on average", "about", "example", "But" as the turn.
 
 ## What I will not claim
 
-Keine individuelle Anlage-, Kredit- oder Steuerberatung, keine Produkt- oder Bankempfehlung, keine Renditeversprechen, keine Zahl ohne geprüfte Quelle (Websuche, Stand nennen), keine Prognose als Tatsache. Rechenbeispiele immer als „Beispielrechnung“ markieren.
+No individual investment, credit or tax advice; no product or bank recommendations; no return promises; no number without a verified source (web search, with a date); no forecast stated as fact. Worked examples are always labelled "Example".
 
 ## My format
 
-YouTube Shorts 9:16, 55–75 s, 150–185 Wörter, ~165 Wörter/Minute, Motion Design (HyperFrames), heller Papier-Look, eingebrannte Untertitel, eigene Musik leise darunter, kein Intro, keine Abo-Bitte, Loop auf Frame 0. Titel ≤ 50 Zeichen, Frage oder Paradox mit „du/dein“, Zahl/Name wenn möglich.
-
-## Hinweise zu den yt-*-Tools auf Deutsch
-
-- `hookscore.py` ist auf englischen Hooks kalibriert. ADDRESS ist für „du/dein“ gepatcht, STAKES/CURIOSITY und die 21 Formeln erkennen deutsche Wörter nur teilweise. Deutsche Scores sind systematisch zu niedrig: nur relativ zwischen deutschen Varianten vergleichen, nie mit englischen.
-- `title.py` (Länge, Dopplung Titel/Thumbnail, Zahl im Titel) funktioniert sprachunabhängig.
-- Laufzeitschätzung der Skills (150 WPM) gilt; unsere Stimme läuft ~165 WPM.
-- Das Skill-Format „[ON SCREEN: …]“ entspricht unserer Spalte „Bild“ im Skript.
+YouTube Shorts 9:16, 55–75 s, 150–180 words, ~160 wpm, motion design (HyperFrames), light paper look, burned-in captions, own quiet music, no intro, no subscribe ask, loops back to frame 0. Title ≤ 50 characters, a question or paradox with "you/your", a number or name where possible. Script beats are written as `[ON SCREEN: …]`.
