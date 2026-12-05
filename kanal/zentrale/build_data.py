@@ -44,7 +44,7 @@ log = subprocess.run(['git', '-C', K, 'log', '--date=format:%d.%m. %H:%M', '--pr
 data = {
   'updated': subprocess.run(['date', '+%d.%m.%Y %H:%M'], capture_output=True, text=True, env={**os.environ, 'TZ': 'Europe/Berlin'}).stdout.strip(),
   'now': {'episode': 1, 'state': 'wartet auf deine Freigabe',
-          'detail': 'Episode 1 ist gebaut, zweimal streng geprüft und fertig zum Upload. Nichts wird hochgeladen, bevor du Ja sagst.'},
+          'detail': 'Episode 1 ist gebaut und geprüft. Offen sind von dir: Look und Kanalname wählen (unten), danach Freigabe. Nichts wird hochgeladen, bevor du Ja sagst.'},
   'pipeline': [
     ['Recherche', 'done', '/yt-viral: 403 Shorts, 14 Kanäle'],
     ['Bibel & Plan', 'done', 'bible.md, series-plan.md (10 Folgen)'],
@@ -64,6 +64,29 @@ data = {
                        ['Wörter', str(sum(len(s['words']) for s in sentences)), True, '150-180']]},
   'sentences': sentences, 'peaks': peaks, 'sources': sources,
   'upload': {'title': title, 'description': desc, 'tags': tags, 'settings': settings},
+  'looks': {
+    'intro': 'Vier Richtungen, alle mit demselben Hook-Frame von Episode 1, Kanalbild und Banner (Name als Platzhalter: Tiny Print). Ein Look gilt dann für alle Folgen. Die Motion-Bausteine stammen aus der HyperFrames-Registry (kostenlos); der youtube-agent-skill macht kein Design, nur Recherche, Skript, Packaging und SEO.',
+    'styles': [
+      {'name':'Papier','current':True,'frame':'look/paper-frame.png','avatar':'look/paper-avatar.png','banner':'look/paper-banner.jpg',
+       'idea':'Warm, freundlich, Figuren mit Gesicht. Nah an Kurzgesagt, deshalb am wenigsten eigen.',
+       'motion':'Einsprünge mit Überschwinger, Wischer zwischen Szenen, Punch-in auf Pointen.'},
+      {'name':'Blueprint','frame':'look/blueprint-frame.png','avatar':'look/blueprint-avatar.png','banner':'look/blueprint-banner.jpg',
+       'idea':'Jedes Geldsystem als technische Zeichnung mit Maßlinien und Abbildungsnummern. Wirkt analytisch und klar.',
+       'motion':'Linien zeichnen sich selbst (outline-draw, flowchart-vertical), Kurven wachsen (mk-line-graph), Zahlen rollen (number-wheel).'},
+      {'name':'Kontoauszug','rec':True,'frame':'look/receipt-frame.jpg','avatar':'look/receipt-avatar.png','banner':'look/receipt-banner.jpg',
+       'idea':'Alles ist Gedrucktes: Belege, Kontoauszüge, Stempel, rote Kringel. Der Look ist der Name: das Kleingedruckte.',
+       'motion':'Zeilen tippen wie ein Bondrucker (streaming-text), Stempel knallen (headline-slam), Kringel und Unterstreichungen ziehen sich (hw-underline, inline-highlight).'},
+      {'name':'Pop','frame':'look/pop-frame.png','avatar':'look/pop-avatar.png','banner':'look/pop-banner.jpg',
+       'idea':'Knallige Farbflächen, Halbtonraster, große Typo. Fällt im Feed am meisten auf, wirkt am wenigsten seriös.',
+       'motion':'Kinetische Typo (kinetic-center-build, caption-kinetic-slam), Halbton-Übergänge (halftone-dissolve).'},
+    ],
+    'names': [
+      ['Tiny Print','@tinyprint frei','Konzept-Name: jede Folge zeigt das Kleingedruckte','Empfehlung; Kanal „TheTinyPrint“ existiert, vor Anlage prüfen'],
+      ['How Money Bites','@howmoneybites frei','Bild-Name: Geld beißt zurück','frei'],
+      ['Paper Trap','@papertrapmoney frei','Fallen-Name, passt zum Kontoauszug-Look','@thepapertrap vergeben'],
+      ['Payday Traps','@paydaytraps frei','Zielgruppen-Name: erster Gehaltsscheck','frei, aber enger'],
+      ['Money Mechanics','vergeben','bisheriger Arbeitstitel','@moneymechanics existiert, nicht nehmen'],
+    ]},
   'episodes': episodes, 'log': [l.split('\t', 1) for l in log],
 }
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data.json')

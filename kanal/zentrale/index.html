@@ -81,6 +81,16 @@ pre{white-space:pre-wrap;background:#1D2130;color:#F3EDE2;border-radius:12px;pad
 .quick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 .note{font-size:14px;color:var(--mute)}
 .ok-msg{color:var(--green);font-weight:900;margin-left:8px}
+/* Looks */
+.looks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.look{display:flex;flex-direction:column;gap:10px}
+.look img{width:100%;border:3px solid var(--line);border-radius:14px;display:block;background:var(--card)}
+.look .fr{aspect-ratio:9/16;object-fit:cover}
+.look .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:8px;align-items:center}
+.look .av{border-radius:50%;aspect-ratio:1}
+.look.rec .fr{box-shadow:6px 6px 0 var(--gold)}
+.look p{margin:0;font-size:15px}.look button{margin-top:auto}.look .mo{color:var(--mute);font-size:14px}
+@media(max-width:900px){.looks{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* Upload, Plan, Quellen */
 .up{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
 .field{margin-bottom:16px}.field .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -142,6 +152,14 @@ td a{color:inherit;text-decoration-color:var(--blue);text-decoration-thickness:2
   <div class="ticks" id="ticks"></div>
   <div class="list" id="list"></div>
  </div>
+</div></section>
+
+<section class="band" id="look"><div class="wrap">
+ <h2>Look und Branding</h2>
+ <p class="sub" id="lookSub"></p>
+ <div class="looks" id="looks"></div>
+ <h3 style="margin:28px 0 10px">Kanalname</h3>
+ <div class="scroll"><table class="stack"><thead><tr><th>Name</th><th>Handle</th><th>Strategie</th><th>Status</th></tr></thead><tbody id="names"></tbody></table></div>
 </div></section>
 
 <section class="band" id="claude"><div class="wrap">
@@ -211,7 +229,7 @@ const SKILLS={
 let D,skill='yt-script',cur=0;
 const v=$('vid');
 
-fetch('data.json').then(r=>r.json()).then(d=>{D=d;render()}).catch(()=>{$('upd').textContent='Projektdaten konnten nicht geladen werden.'});
+const inl=document.getElementById('inline-data');(inl?Promise.resolve(JSON.parse(inl.textContent)):fetch('data.json').then(r=>r.json())).then(d=>{D=d;render()}).catch(()=>{$('upd').textContent='Projektdaten konnten nicht geladen werden. Lokal bitte index.html aus dem ZIP öffnen (Daten sind dort eingebettet).'});
 
 function render(){
  $('upd').textContent='Stand '+D.updated;
@@ -233,6 +251,7 @@ function render(){
  $('settings').innerHTML=U.settings.map(([k,val])=>`<tr><td><b>${esc(k)}</b></td><td>${md(val.replace(/`/g,''))}</td></tr>`).join('');
  $('eps').innerHTML=D.episodes.map(e=>`<tr><td><b>${e.n}</b></td><td><b>${esc(e.title)}</b></td><td>${esc(e.mechanism)}</td><td>${esc(e.turn)}</td><td><span class="pill ${e.n===1?'wait':'todo'}">${e.n===1?'fertig, wartet':'geplant'}</span></td></tr>`).join('');
  $('src').innerHTML=D.sources.map(s=>`<tr><td>${esc(s.number)}</td><td>${md(s.value)}</td><td>${md(s.source)}</td></tr>`).join('');
+ renderLooks();
  $('log').innerHTML=D.log.map(([d,m])=>`<li><b>${esc(d)}</b>${esc(m)}</li>`).join('');
  $('epSel').innerHTML=D.episodes.map(e=>`<option value="${e.n}">${e.n} · ${esc(e.title)}</option>`).join('');
  $('skills').innerHTML=Object.keys(SKILLS).map(k=>`<button class="chip" aria-pressed="${k===skill}" data-k="${esc(k)}">${k.startsWith('yt')?'/'+k:k}</button>`).join('');
@@ -247,6 +266,16 @@ function render(){
  build();
  const ro=new ResizeObserver(draw);ro.observe($('fig'));
  show(0);
+}
+function renderLooks(){
+ const L=D.looks;$('lookSub').textContent=L.intro;
+ $('looks').innerHTML=L.styles.map(x=>`<div class="look ${x.rec?'rec':''}"><img class="fr" src="${esc(x.frame)}" alt="Styleframe ${esc(x.name)}" loading="lazy">
+  <h3>${esc(x.name)} ${x.rec?'<span class="pill wait">Empfehlung</span>':x.current?'<span class="pill todo">aktuell</span>':''}</h3>
+  <p>${esc(x.idea)}</p><p class="mo"><b>Motion:</b> ${esc(x.motion)}</p>
+  <div class="row2"><img class="av" src="${esc(x.avatar)}" alt="Kanalbild ${esc(x.name)}" loading="lazy"><img src="${esc(x.banner)}" alt="Banner ${esc(x.name)}" loading="lazy"></div>
+  <button data-look="${esc(x.name)}">Diesen Look nehmen</button></div>`).join('');
+ $('looks').onclick=e=>{const b=e.target.closest('button[data-look]');if(b)setTask('Video bauen',1,`Stelle den Kanal auf den Look "${b.dataset.look}" um: Bibel anpassen, Episode 1 in diesem Look neu bauen, Kanalbild und Banner final rendern, Prüfung gegen die Bibel.`)};
+ $('names').innerHTML=L.names.map(n=>`<tr><td><b>${esc(n[0])}</b></td><td>${esc(n[1])}</td><td>${esc(n[2])}</td><td>${esc(n[3])}</td></tr>`).join('');
 }
 function setTask(s,ep,t){skill=s;for(const c of $('skills').children)c.setAttribute('aria-pressed',c.dataset.k===s);$('epSel').value=ep;$('note').value=t;build();$('claude').scrollIntoView({behavior:'smooth'})}
 function build(){
