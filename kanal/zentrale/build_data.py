@@ -33,10 +33,12 @@ episodes = [{'n': int(r[0]), 'title': r[1].strip('*'), 'mechanism': r[2], 'turn'
 # Lautstaerke-Huellkurve des fertigen Videos
 raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', os.path.join(EP, 'out/ep01.mp4'), '-ac', '1', '-ar', '4000',
                       '-f', 's16le', '-'], capture_output=True).stdout
+prev = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data.json'))) if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data.json')) else {}
 n = len(raw) // 2; samples = struct.unpack(f'<{n}h', raw[:n * 2]); bins = 480; step = n // bins
-peaks = [round(max(abs(x) for x in samples[i * step:(i + 1) * step]) / 32768, 3) for i in range(bins)]
-dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0',
-                            os.path.join(EP, 'out/ep01.mp4')], capture_output=True, text=True).stdout)
+peaks = [round(max(abs(x) for x in samples[i * step:(i + 1) * step]) / 32768, 3) for i in range(bins)] if step else prev.get('peaks', [])
+_d = (subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0',
+                            os.path.join(EP, 'out/ep01.mp4')], capture_output=True, text=True).stdout.strip())
+dur = float(_d) if _d else prev.get('video', {}).get('duration', 61.9)
 
 log = subprocess.run(['git', '-C', K, 'log', '--date=format:%d.%m. %H:%M', '--pretty=%ad\t%s', '-14', '--', '.'],
                      capture_output=True, text=True).stdout.strip().splitlines()
@@ -44,7 +46,7 @@ log = subprocess.run(['git', '-C', K, 'log', '--date=format:%d.%m. %H:%M', '--pr
 data = {
   'updated': subprocess.run(['date', '+%d.%m.%Y %H:%M'], capture_output=True, text=True, env={**os.environ, 'TZ': 'Europe/Berlin'}).stdout.strip(),
   'now': {'episode': 1, 'state': 'Neubau im Kontoauszug-Look',
-          'detail': 'Look entschieden: Kontoauszug. Episode 1 wird in diesem Look neu gebaut, danach Freigabe und Upload-Anleitung. Offen von dir: Kanalname (unten).'},
+          'detail': 'Look entschieden: Kontoauszug. Episode 1 wird in diesem Look neu gebaut, danach Freigabe und Upload-Anleitung. Kanalname: Tiny Print. Kanalbild und Banner sind final (Look-Bereich).'},
   'pipeline': [
     ['Recherche', 'done', '/yt-viral: 403 Shorts, 14 Kanäle'],
     ['Bibel & Plan', 'done', 'bible.md, series-plan.md (10 Folgen)'],
@@ -66,7 +68,7 @@ data = {
   'sentences': sentences, 'peaks': peaks, 'sources': sources,
   'upload': {'title': title, 'description': desc, 'tags': tags, 'settings': settings},
   'looks': {
-    'intro': 'Entschieden: Kontoauszug. Vier Richtungen, alle mit demselben Hook-Frame von Episode 1, Kanalbild und Banner (Name als Platzhalter: Tiny Print). Ein Look gilt dann für alle Folgen. Die Motion-Bausteine stammen aus der HyperFrames-Registry (kostenlos); der youtube-agent-skill macht kein Design, nur Recherche, Skript, Packaging und SEO.',
+    'intro': 'Entschieden: Kontoauszug und Tiny Print. Kanalbild und Banner im Kontoauszug-Look sind final. Vier Richtungen, alle mit demselben Hook-Frame von Episode 1, Kanalbild und Banner (Name als Platzhalter: Tiny Print). Ein Look gilt dann für alle Folgen. Die Motion-Bausteine stammen aus der HyperFrames-Registry (kostenlos); der youtube-agent-skill macht kein Design, nur Recherche, Skript, Packaging und SEO.',
     'styles': [
       {'name':'Papier','current':True,'frame':'look/paper-frame.png','avatar':'look/paper-avatar.png','banner':'look/paper-banner.jpg',
        'idea':'Warm, freundlich, Figuren mit Gesicht. Nah an Kurzgesagt, deshalb am wenigsten eigen.',
@@ -82,7 +84,7 @@ data = {
        'motion':'Kinetische Typo (kinetic-center-build, caption-kinetic-slam), Halbton-Übergänge (halftone-dissolve).'},
     ],
     'names': [
-      ['Tiny Print','@tinyprint frei','Konzept: jede Folge zeigt das Kleingedruckte','Empfehlung; „TheTinyPrint“ (@thetinyprint) existiert'],
+      ['Tiny Print','@tinyprint frei','Konzept: jede Folge zeigt das Kleingedruckte','gewählt am 05.12.2026; „TheTinyPrint“ (@thetinyprint) existiert'],
       ['Past Due','@pastdue frei','Warnung: der Stempel, den keiner will','frei'],
       ['Paper Cut','@papercut frei','Bild: kleine Kosten, die bluten','„Papercut Money“ existiert, Verwechslungsgefahr'],
       ['Statement Day','@statementday frei','Ritual: jede Folge ist ein Kontoauszug','frei, länger'],

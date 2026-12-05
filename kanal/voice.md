@@ -1,4 +1,4 @@
-# voice.md – Money Mechanics (faceless English finance Shorts)
+# voice.md – Tiny Print (faceless English finance Shorts)
 
 Profile for the youtube-agent-skill (yt-*). Works together with `kanal/bible.md`; if they disagree, the bible wins. Copy to `~/.claude/youtube/voice.md` at the start of a session.
 
