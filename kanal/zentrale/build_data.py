@@ -99,7 +99,7 @@ NOW = {
   1: {'episode': 1, 'state': 'freigegeben, Upload am Mo 07.12.',
           'detail': 'Episode 1 im Kontoauszug-Look ist fertig und hat die unabhängige Prüfung nach Korrekturen bestanden. Freigegeben am 05.12. Upload am Mo 07.12., in YouTube Studio für 19:00 ET planen. Kanal: Tiny Print, Kanalbild und Banner final.'},
   2: {'episode': 2, 'state': 'gebaut, wartet auf Freigabe (Upload Mi 09.12.)',
-      'detail': 'Episode 2 (Overdraft-Gebühr) im Kontoauszug-Look ist gebaut: Skript mit /yt-script (Hook 73 STRONG), alle Zahlen per Websuche geprüft (Stand 05.12.2026), Stimme Kokoro am_michael, HyperFrames-Prüfung bestanden, -14 LUFS. Die unabhängige Prüfung (FAIL) ist eingearbeitet: Beispiel klar als "EXAMPLE · NO-CUSHION BANK" markiert, "at many banks" statt Allgemeinaussage, Untertitel-Kollision behoben; neu gerendert, Nachprüfung steht aus. Upload Mi 09.12., in YouTube Studio für 19:00 ET planen.'},
+      'detail': 'Episode 2 (Overdraft-Gebühr) im Kontoauszug-Look ist gebaut: Skript mit /yt-script (Hook 73 STRONG), alle Zahlen per Websuche geprüft (Stand 05.12.2026), Stimme Kokoro am_michael, HyperFrames-Prüfung bestanden, -14 LUFS. Die unabhängige Prüfung (FAIL) ist eingearbeitet: Beispiel klar markiert (EXAMPLE-Stempel, Zeile NO-CUSHION BANK auf jedem Beleg), "at many banks" statt Allgemeinaussage, Untertitel-Kollision behoben; neu gerendert, Nachprüfung 1 (Safe-Zone, Loop, True Peak) ebenfalls eingearbeitet; erneute Prüfung steht aus. Upload Mi 09.12., in YouTube Studio für 19:00 ET planen.'},
 }
 PIPELINE = {
   1: [
@@ -124,7 +124,7 @@ PIPELINE = {
     ['Bau', 'done', 'HyperFrames, 1080x1920, %.1f s' % dur],
     ['Prüfung', 'done', 'hyperframes check: 0 Fehler; Frames alle 1,5 s angesehen'],
     ['Packaging', 'done', '/yt-package 100/100, Thumbnail $4 SHORT?, /yt-seo'],
-    ['Unabh. Prüfung', 'wait', 'FAIL: 4 Blocker + Polish behoben, neu gerendert; Nachprüfung offen'],
+    ['Unabh. Prüfung', 'wait', 'FAIL + Nachprüfung: alle Punkte behoben, neu gerendert; Abnahme offen'],
     ['Freigabe', 'wait', 'Noah'],
     ['Upload', 'wait', 'Mi 09.12., 19:00 ET planen'],
   ],
