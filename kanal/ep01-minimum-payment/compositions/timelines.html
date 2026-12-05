@@ -1,0 +1,80 @@
+<template>
+  <style>
+
+#root { position:absolute; inset:0; overflow:hidden; }
+.abs { position:absolute; }
+.hl { font-family:'Archivo Black', sans-serif; color:#1D2130; line-height:1.04; }
+.lbl { font-family:'Nunito', sans-serif; font-weight:900; color:#1D2130; font-size:52px; line-height:1.15; }
+.ctr { left:120px; width:768px; text-align:center; }
+.sh { filter: drop-shadow(8px 8px 0 #1D2130); }
+.pill { display:inline-block; padding:4px 28px 8px; border:6px solid #1D2130; border-radius:999px; background:#F2B33D; box-shadow:8px 8px 0 #1D2130; }
+.tab { font-variant-numeric: tabular-nums; }
+.full { left:0; top:0; width:1080px; height:1920px; }
+.disc { position:absolute; width:180px; height:44px; border:6px solid #1D2130; border-radius:22px; background:#F2B33D; box-shadow:6px 6px 0 #1D2130; overflow:hidden; }
+.disc i { position:absolute; inset:0; }
+
+
+.tll { left:120px; width:768px; font-size:52px; }
+.tbar { left:120px; height:90px; border:6px solid #1D2130; border-radius:20px; box-shadow:8px 8px 0 #1D2130; transform-origin:0 50%; }
+#tl-red { top:396px; width:768px; background:#E5533C; }
+#tl-grn { top:640px; width:121px; background:#1E9E6A; }
+#tl-3y { left:267px; top:648px; font-size:52px; }
+#tl-strike { left:110px; top:354px; width:788px; height:10px; background:#1D2130; border-radius:5px; transform-origin:0 50%; }
+#tl-save { top:790px; }
+#tl-save .pill { background:#1E9E6A; font-family:'Archivo Black', sans-serif; font-size:110px; line-height:1.05; padding:4px 34px 14px; }
+#tl-int { top:960px; font-size:56px; }
+
+  </style>
+  <div id="root" data-composition-id="timelines" data-width="1080" data-height="1920">
+
+<div id="tl-stage" class="abs full">
+  <div class="abs lbl tll" style="top:320px">Minimum only<span class="abs" style="right:0; top:0">19 years</span></div>
+  <div id="tl-strike" class="abs"></div>
+  <div id="tl-red" class="abs tbar"></div>
+  <div class="abs lbl tll" style="top:564px">Pay $192/mo</div>
+  <div id="tl-grn" class="abs tbar"></div>
+  <div id="tl-3y" class="abs lbl">3 years</div>
+  <div id="tl-save" class="abs lbl ctr tab"><span class="pill" id="tl-num">−$6,300</span></div>
+  <div id="tl-int" class="abs lbl ctr">interest</div>
+</div>
+
+  </div>
+  <script>
+  (function() {
+
+const pop = (tl, sel, t, extra) => tl.fromTo(sel, Object.assign({scale:0.4, opacity:0}, (extra||{}).from||{}), Object.assign({scale:1, opacity:1, duration:0.35, ease:'back.out(1.6)', immediateRender:false}, (extra||{}).to||{}), t);
+const hide = (tl, sel) => tl.set(sel, {opacity:0}, 0);
+const mouth = (tl, p, from, to, t) => { tl.set('#'+p+'-'+from, {opacity:0}, t); tl.set('#'+p+'-'+to, {opacity:1}, t); };
+const usd = v => '$' + Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+const $ = s => document.querySelector(s);
+const count = (tl, sel, a, b, t, d, fmt, ease) => { const o = {v:a}; tl.fromTo(o, {v:a}, {v:b, duration:d, ease:ease||'power1.inOut', immediateRender:false, onUpdate:() => { $(sel).textContent = fmt(o.v); }}, t); };
+const bump = (tl, sel, t, s) => { tl.fromTo(sel, {scale:1}, {scale:s||1.08, duration:0.1, ease:'power2.out', immediateRender:false}, t); tl.to(sel, {scale:1, duration:0.2, ease:'back.out(2.5)'}, t + 0.1); };
+const hop = (tl, sel, t, h) => { tl.fromTo(sel, {y:0}, {y:-(h||40), duration:0.15, ease:'power2.out', immediateRender:false}, t); tl.to(sel, {y:0, duration:0.3, ease:'bounce.out'}, t + 0.15); };
+const shake = (tl, sel, t, a) => { a = a||14; tl.fromTo(sel, {x:0}, {keyframes:[{x:-a,duration:0.05},{x:a*0.8,duration:0.05},{x:-a*0.4,duration:0.05},{x:0,duration:0.06}], immediateRender:false}, t); };
+const float = (tl, sel, dur) => { const n = Math.max(1, Math.floor(dur / 0.8)); tl.fromTo(sel, {y:0}, {y:-10, duration:0.8, ease:'sine.inOut', repeat:n - 1, yoyo:true, immediateRender:false}, 0); };
+const whipIn = (tl, sel, t) => tl.fromTo(sel, {x:1100, filter:'blur(10px)'}, {x:0, filter:'blur(0px)', duration:0.42, ease:'power3.out'}, t);
+const whipOut = (tl, sel, t) => { tl.fromTo(sel, {x:0, filter:'blur(0px)'}, {x:-1100, filter:'blur(10px)', duration:0.3, ease:'power3.in', immediateRender:false}, t); tl.set(sel, {autoAlpha:0}, t + 0.31); };
+
+    const tl = gsap.timeline({ paused: true });
+
+    hide(tl, ['#tl-save', '#tl-int', '#tl-strike']);
+    whipIn(tl, '#tl-stage', 0);
+    tl.fromTo('#tl-red', {scaleX:0}, {scaleX:1, duration:0.55, ease:'power2.out', immediateRender:false}, 0.12);
+    tl.fromTo('#tl-grn', {scaleX:0}, {scaleX:1, duration:0.3, ease:'power2.out', immediateRender:false}, 0.349);
+    pop(tl, '#tl-3y', 0.449, {from:{x:-30}, to:{x:0}});
+    bump(tl, '#tl-grn', 0.697, 1.06);
+    // the long red one collapses
+    shake(tl, '#tl-red', 1.245, 12);
+    tl.to('#tl-red', {scaleX:0.02, duration:0.45, ease:'power3.in'}, 1.465);
+    tl.set('#tl-red', {opacity:0}, 1.925);
+    tl.fromTo('#tl-strike', {opacity:1, scaleX:0}, {scaleX:1, duration:0.3, ease:'power2.out', immediateRender:false}, 1.645);
+    pop(tl, '#tl-save', 2.389, {to:{ease:'back.out(2)'}});
+    count(tl, '#tl-num', 0, 6300, 2.389, 0.947, v => '\u2212' + usd(Math.round(v/100)*100), 'power2.out');
+    pop(tl, '#tl-int', 3.933);
+    bump(tl, '#tl-save', 3.684, 1.1);
+    whipOut(tl, '#tl-stage', 4.661);
+
+    window.__timelines["timelines"] = tl;
+  })();
+  </script>
+</template>

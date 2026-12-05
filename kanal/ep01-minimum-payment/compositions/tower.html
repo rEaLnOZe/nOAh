@@ -1,0 +1,75 @@
+<template>
+  <style>
+
+#root { position:absolute; inset:0; overflow:hidden; }
+.abs { position:absolute; }
+.hl { font-family:'Archivo Black', sans-serif; color:#1D2130; line-height:1.04; }
+.lbl { font-family:'Nunito', sans-serif; font-weight:900; color:#1D2130; font-size:52px; line-height:1.15; }
+.ctr { left:120px; width:768px; text-align:center; }
+.sh { filter: drop-shadow(8px 8px 0 #1D2130); }
+.pill { display:inline-block; padding:4px 28px 8px; border:6px solid #1D2130; border-radius:999px; background:#F2B33D; box-shadow:8px 8px 0 #1D2130; }
+.tab { font-variant-numeric: tabular-nums; }
+.full { left:0; top:0; width:1080px; height:1920px; }
+.disc { position:absolute; width:180px; height:44px; border:6px solid #1D2130; border-radius:22px; background:#F2B33D; box-shadow:6px 6px 0 #1D2130; overflow:hidden; }
+.disc i { position:absolute; inset:0; }
+
+
+#tw-ex { top:306px; font-size:44px; }
+#tw-ex .pill { background:#FBF8F1; padding:2px 26px 6px; }
+#tw-stack { left:150px; top:898px; width:240px; height:189px; }
+#tw-tower { left:520px; top:587px; width:240px; height:500px; }
+.bills { position:absolute; left:0; bottom:0; width:100%; border:6px solid #1D2130; border-radius:14px; box-shadow:8px 8px 0 #1D2130;
+  background:repeating-linear-gradient(180deg, #1E9E6A 0 34px, #1D2130 34px 39px); }
+#tw-tf { height:189px; background:repeating-linear-gradient(180deg, #E5533C 0 34px, #1D2130 34px 39px); }
+#tw-sl { left:70px; top:730px; width:400px; text-align:center; }
+#tw-tl { left:440px; top:730px; width:400px; text-align:center; }
+.lab1 { font-size:44px; }
+.val { font-size:64px; margin-top:6px; }
+
+  </style>
+  <div id="root" data-composition-id="tower" data-width="1080" data-height="1920">
+
+<div id="tw-stage" class="abs full">
+  <div id="tw-ex" class="abs lbl ctr"><span class="pill">Example</span></div>
+  <div id="tw-stack" class="abs"><div class="bills" style="height:100%"></div></div>
+  <div id="tw-tower" class="abs"><div id="tw-tf" class="bills"></div></div>
+  <div id="tw-sl" class="abs"><div class="lbl lab1">borrowed</div><div class="hl val tab">$5,000</div></div>
+  <div id="tw-tl" class="abs"><div class="lbl lab1">paid back</div><div id="tw-tv" class="hl val tab">$5,000</div></div>
+</div>
+
+  </div>
+  <script>
+  (function() {
+
+const pop = (tl, sel, t, extra) => tl.fromTo(sel, Object.assign({scale:0.4, opacity:0}, (extra||{}).from||{}), Object.assign({scale:1, opacity:1, duration:0.35, ease:'back.out(1.6)', immediateRender:false}, (extra||{}).to||{}), t);
+const hide = (tl, sel) => tl.set(sel, {opacity:0}, 0);
+const mouth = (tl, p, from, to, t) => { tl.set('#'+p+'-'+from, {opacity:0}, t); tl.set('#'+p+'-'+to, {opacity:1}, t); };
+const usd = v => '$' + Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+const $ = s => document.querySelector(s);
+const count = (tl, sel, a, b, t, d, fmt, ease) => { const o = {v:a}; tl.fromTo(o, {v:a}, {v:b, duration:d, ease:ease||'power1.inOut', immediateRender:false, onUpdate:() => { $(sel).textContent = fmt(o.v); }}, t); };
+const bump = (tl, sel, t, s) => { tl.fromTo(sel, {scale:1}, {scale:s||1.08, duration:0.1, ease:'power2.out', immediateRender:false}, t); tl.to(sel, {scale:1, duration:0.2, ease:'back.out(2.5)'}, t + 0.1); };
+const hop = (tl, sel, t, h) => { tl.fromTo(sel, {y:0}, {y:-(h||40), duration:0.15, ease:'power2.out', immediateRender:false}, t); tl.to(sel, {y:0, duration:0.3, ease:'bounce.out'}, t + 0.15); };
+const shake = (tl, sel, t, a) => { a = a||14; tl.fromTo(sel, {x:0}, {keyframes:[{x:-a,duration:0.05},{x:a*0.8,duration:0.05},{x:-a*0.4,duration:0.05},{x:0,duration:0.06}], immediateRender:false}, t); };
+const float = (tl, sel, dur) => { const n = Math.max(1, Math.floor(dur / 0.8)); tl.fromTo(sel, {y:0}, {y:-10, duration:0.8, ease:'sine.inOut', repeat:n - 1, yoyo:true, immediateRender:false}, 0); };
+const whipIn = (tl, sel, t) => tl.fromTo(sel, {x:1100, filter:'blur(10px)'}, {x:0, filter:'blur(0px)', duration:0.42, ease:'power3.out'}, t);
+const whipOut = (tl, sel, t) => { tl.fromTo(sel, {x:0, filter:'blur(0px)'}, {x:-1100, filter:'blur(10px)', duration:0.3, ease:'power3.in', immediateRender:false}, t); tl.set(sel, {autoAlpha:0}, t + 0.31); };
+
+    const tl = gsap.timeline({ paused: true });
+
+    whipIn(tl, '#tw-stage', 0);
+    const g0 = 1.164, g1 = 2.235;
+    hop(tl, '#tw-tower', 0.5, 20);
+    tl.to('#tw-tf', {height:229, duration:g0 - 0.6, ease:'sine.inOut'}, 0.6);
+    tl.to('#tw-tl', {y:-40, duration:g0 - 0.6, ease:'sine.inOut'}, 0.6);
+    count(tl, '#tw-tv', 5000, 5000 + 40 / 0.037879, 0.6, g0 - 0.6, v => usd(Math.round(v/100)*100), 'sine.inOut');
+    tl.to('#tw-tf', {height:500, duration:g1 - g0, ease:'power2.out'}, g0);
+    tl.to('#tw-tl', {y:-311, duration:g1 - g0, ease:'power2.out'}, g0);
+    count(tl, '#tw-tv', 5000 + 40 / 0.037879, 13200, g0, g1 - g0, v => usd(Math.round(v/100)*100), 'power2.out');
+    bump(tl, '#tw-tl', g1 + 0.05, 1.12);
+    bump(tl, ['#tw-stack', '#tw-sl'], 2.745, 1.1);
+    whipOut(tl, '#tw-stage', 3.187);
+
+    window.__timelines["tower"] = tl;
+  })();
+  </script>
+</template>

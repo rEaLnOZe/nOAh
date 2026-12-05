@@ -1,0 +1,109 @@
+<template>
+  <style>
+
+#root { position:absolute; inset:0; overflow:hidden; }
+.abs { position:absolute; }
+.hl { font-family:'Archivo Black', sans-serif; color:#1D2130; line-height:1.04; }
+.lbl { font-family:'Nunito', sans-serif; font-weight:900; color:#1D2130; font-size:52px; line-height:1.15; }
+.ctr { left:120px; width:768px; text-align:center; }
+.sh { filter: drop-shadow(8px 8px 0 #1D2130); }
+.pill { display:inline-block; padding:4px 28px 8px; border:6px solid #1D2130; border-radius:999px; background:#F2B33D; box-shadow:8px 8px 0 #1D2130; }
+.tab { font-variant-numeric: tabular-nums; }
+.full { left:0; top:0; width:1080px; height:1920px; }
+.disc { position:absolute; width:180px; height:44px; border:6px solid #1D2130; border-radius:22px; background:#F2B33D; box-shadow:6px 6px 0 #1D2130; overflow:hidden; }
+.disc i { position:absolute; inset:0; }
+
+
+#e-t0 { top:304px; font-size:84px; }
+#e-t0 .r { color:#E5533C; }
+#e-t1 { top:320px; font-size:100px; }
+#e-t2 { top:330px; font-size:104px; }
+#e-t2 .r { color:#E5533C; }
+#e-strike { left:334px; top:476px; width:340px; height:14px; background:#E5533C; border:4px solid #1D2130; border-radius:7px; transform-origin:0 50%; }
+#e-cam { transform-origin:504px 700px; }
+#e-card { left:234px; top:733px; transform-origin:50% 100%; }
+#e-sign-red { opacity:0; color:#1D2130; }
+.sgn { position:absolute; inset:0; border:6px solid #1D2130; border-radius:22px; background:#F2B33D; box-shadow:8px 8px 0 #1D2130;
+  font-family:'Nunito', sans-serif; font-weight:900; font-size:52px; color:#1D2130; display:flex; align-items:center; justify-content:center; letter-spacing:1px; }
+
+  </style>
+  <div id="root" data-composition-id="close" data-width="1080" data-height="1920">
+
+<div id="e-cam" class="abs full">
+  <div id="e-t1" class="abs hl ctr">Finish your<br>debt?</div>
+  <div id="e-strike" class="abs"></div>
+  <div id="e-t2" class="abs hl ctr">Make it <span class="r">last.</span></div>
+  <div id="e-t0" class="abs hl ctr">Why does your<br>card want you<br>to pay <span class="r">less?</span></div>
+  <div id="e-arms" class="abs full"><svg class="abs" style="left:0;top:0" width="1080" height="1920" viewBox="0 0 1080 1920" overflow="visible">
+<path d="M352 800 L338 704 M656 800 L670 704" stroke="#1D2130" stroke-width="10" stroke-linecap="round"/>
+<circle cx="338" cy="702" r="15" fill="#FBF8F1" stroke="#1D2130" stroke-width="6"/><circle cx="670" cy="702" r="15" fill="#FBF8F1" stroke="#1D2130" stroke-width="6"/>
+</svg></div>
+  <div id="e-card" class="abs"><svg class="sh" viewBox="-8 -8 436 286" width="540" height="354" style="overflow:visible">
+<rect x="0" y="0" width="420" height="270" rx="34" fill="#5A9BD8" stroke="#1D2130" stroke-width="4.67"/>
+<rect x="40" y="70" width="84" height="64" rx="12" fill="#F2B33D" stroke="#1D2130" stroke-width="4.67"/>
+<path d="M40 102 H124 M82 70 V134" stroke="#1D2130" stroke-width="3.27"/>
+<path d="M40 214 H170" stroke="#1D2130" stroke-width="8.0" stroke-linecap="round" opacity=".35"/>
+<circle cx="258" cy="118" r="13" fill="#1D2130"/><circle cx="336" cy="118" r="13" fill="#1D2130"/><path id="e-c-neutral" d="M266.0 176 L328.0 176" fill="none" stroke="#1D2130" stroke-width="4.666666666666667" stroke-linecap="round" opacity="0"/><path id="e-c-frown" d="M266.0 184 Q297 162 328.0 184" fill="none" stroke="#1D2130" stroke-width="4.666666666666667" stroke-linecap="round" opacity="0"/><path id="e-c-smile" d="M266.0 170 Q297 198 328.0 170" fill="none" stroke="#1D2130" stroke-width="4.666666666666667" stroke-linecap="round" opacity="1"/><path id="e-c-shock" d="M266.0 180 q15.5 -14 31.0 0 q15.5 14 31.0 0" fill="none" stroke="#1D2130" stroke-width="4.666666666666667" stroke-linecap="round" opacity="0"/>
+</svg></div>
+  <div id="e-sign" class="abs" style="left:284px; top:592px; width:440px; height:116px; transform-origin:50% 120%;">
+  <div id="e-sign-flip" class="abs" style="inset:0">
+    <div id="e-sign-gold" class="sgn">MINIMUM DUE</div><div id="e-sign-red" class="sgn" style="background:#E5533C">FOREVER</div>
+  </div>
+</div>
+</div>
+
+  </div>
+  <script>
+  (function() {
+
+const pop = (tl, sel, t, extra) => tl.fromTo(sel, Object.assign({scale:0.4, opacity:0}, (extra||{}).from||{}), Object.assign({scale:1, opacity:1, duration:0.35, ease:'back.out(1.6)', immediateRender:false}, (extra||{}).to||{}), t);
+const hide = (tl, sel) => tl.set(sel, {opacity:0}, 0);
+const mouth = (tl, p, from, to, t) => { tl.set('#'+p+'-'+from, {opacity:0}, t); tl.set('#'+p+'-'+to, {opacity:1}, t); };
+const usd = v => '$' + Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+const $ = s => document.querySelector(s);
+const count = (tl, sel, a, b, t, d, fmt, ease) => { const o = {v:a}; tl.fromTo(o, {v:a}, {v:b, duration:d, ease:ease||'power1.inOut', immediateRender:false, onUpdate:() => { $(sel).textContent = fmt(o.v); }}, t); };
+const bump = (tl, sel, t, s) => { tl.fromTo(sel, {scale:1}, {scale:s||1.08, duration:0.1, ease:'power2.out', immediateRender:false}, t); tl.to(sel, {scale:1, duration:0.2, ease:'back.out(2.5)'}, t + 0.1); };
+const hop = (tl, sel, t, h) => { tl.fromTo(sel, {y:0}, {y:-(h||40), duration:0.15, ease:'power2.out', immediateRender:false}, t); tl.to(sel, {y:0, duration:0.3, ease:'bounce.out'}, t + 0.15); };
+const shake = (tl, sel, t, a) => { a = a||14; tl.fromTo(sel, {x:0}, {keyframes:[{x:-a,duration:0.05},{x:a*0.8,duration:0.05},{x:-a*0.4,duration:0.05},{x:0,duration:0.06}], immediateRender:false}, t); };
+const float = (tl, sel, dur) => { const n = Math.max(1, Math.floor(dur / 0.8)); tl.fromTo(sel, {y:0}, {y:-10, duration:0.8, ease:'sine.inOut', repeat:n - 1, yoyo:true, immediateRender:false}, 0); };
+const whipIn = (tl, sel, t) => tl.fromTo(sel, {x:1100, filter:'blur(10px)'}, {x:0, filter:'blur(0px)', duration:0.42, ease:'power3.out'}, t);
+const whipOut = (tl, sel, t) => { tl.fromTo(sel, {x:0, filter:'blur(0px)'}, {x:-1100, filter:'blur(10px)', duration:0.3, ease:'power3.in', immediateRender:false}, t); tl.set(sel, {autoAlpha:0}, t + 0.31); };
+
+    const tl = gsap.timeline({ paused: true });
+
+    hide(tl, ['#e-t0', '#e-t2', '#e-strike', '#e-t1']);
+    // card + sign return (scale-in at the frame-0 position)
+    tl.fromTo(['#e-card', '#e-arms'], {scale:0.2, opacity:0, transformOrigin:'504px 1087px'}, {scale:1, opacity:1, duration:0.4, ease:'back.out(1.6)', immediateRender:false}, 0.02);
+    tl.fromTo('#e-sign', {opacity:0, y:-120}, {opacity:1, y:0, duration:0.35, ease:'back.out(1.8)', immediateRender:false}, 0.22);
+    tl.fromTo('#e-sign', {rotation:0}, {keyframes:[{rotation:-6, duration:0.2}, {rotation:4, duration:0.25}, {rotation:0, duration:0.2}], immediateRender:false}, 0.57);
+    pop(tl, '#e-t1', 0.150);
+    bump(tl, '#e-sign', 0.197, 1.08);
+    hop(tl, '#e-card', 1.226, 24);
+    tl.fromTo('#e-strike', {opacity:1, scaleX:0}, {scaleX:1, duration:0.25, ease:'power2.out', immediateRender:false}, 1.730);
+    mouth(tl, 'e-c', 'smile', 'neutral', 1.780);
+    // S21: title swap, sign flips to red FOREVER
+    const ia = 2.337;
+    tl.to(['#e-t1', '#e-strike'], {opacity:0, scale:0.85, duration:0.15, ease:'power2.in'}, ia - 0.1);
+    pop(tl, '#e-t2', ia + 0.05);
+    const f = 2.975;
+    tl.to('#e-sign-flip', {scaleX:0, duration:0.12, ease:'power2.in'}, f);
+    tl.set('#e-sign-gold', {opacity:0}, f + 0.12);
+    tl.set('#e-sign-red', {opacity:1}, f + 0.12);
+    tl.to('#e-sign-flip', {scaleX:1, duration:0.16, ease:'back.out(2)'}, f + 0.12);
+    mouth(tl, 'e-c', 'neutral', 'smile', f + 0.12);
+    tl.fromTo('#e-cam', {scale:1}, {scale:1.06, duration:0.4, ease:'power3.out', immediateRender:false}, f + 0.1);
+    bump(tl, '#e-t2 .r', 3.405, 1.15);
+    // loop morph back into frame 0
+    const m0 = 3.705;
+    tl.to('#e-cam', {scale:1, duration:0.35, ease:'power2.inOut'}, m0);
+    tl.to('#e-t2', {opacity:0, filter:'blur(8px)', duration:0.15, ease:'power2.in'}, m0);
+    tl.fromTo('#e-t0', {opacity:0, filter:'blur(8px)'}, {opacity:1, filter:'blur(0px)', duration:0.18, ease:'power2.out', immediateRender:false}, m0 + 0.14);
+    tl.to('#e-sign-flip', {scaleX:0, duration:0.1, ease:'power2.in'}, m0 + 0.05);
+    tl.set('#e-sign-red', {opacity:0}, m0 + 0.15);
+    tl.set('#e-sign-gold', {opacity:1}, m0 + 0.15);
+    tl.to('#e-sign-flip', {scaleX:1, duration:0.14, ease:'power2.out'}, m0 + 0.15);
+
+    window.__timelines["close"] = tl;
+  })();
+  </script>
+</template>

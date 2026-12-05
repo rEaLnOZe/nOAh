@@ -1,0 +1,110 @@
+<template>
+  <style>
+
+#root { position:absolute; inset:0; overflow:hidden; }
+.abs { position:absolute; }
+.hl { font-family:'Archivo Black', sans-serif; color:#1D2130; line-height:1.04; }
+.lbl { font-family:'Nunito', sans-serif; font-weight:900; color:#1D2130; font-size:52px; line-height:1.15; }
+.ctr { left:120px; width:768px; text-align:center; }
+.sh { filter: drop-shadow(8px 8px 0 #1D2130); }
+.pill { display:inline-block; padding:4px 28px 8px; border:6px solid #1D2130; border-radius:999px; background:#F2B33D; box-shadow:8px 8px 0 #1D2130; }
+.tab { font-variant-numeric: tabular-nums; }
+.full { left:0; top:0; width:1080px; height:1920px; }
+.disc { position:absolute; width:180px; height:44px; border:6px solid #1D2130; border-radius:22px; background:#F2B33D; box-shadow:6px 6px 0 #1D2130; overflow:hidden; }
+.disc i { position:absolute; inset:0; }
+
+
+#h-title { top:304px; font-size:84px; }
+#h-title .r { color:#E5533C; }
+#h-cam { transform-origin:504px 700px; }
+#h-card { left:234px; top:733px; transform-origin:50% 100%; }
+#h-cnt { top:318px; font-size:150px; color:#E5533C; -webkit-text-stroke:6px #1D2130; paint-order:stroke fill; }
+#h-lab { top:490px; }
+#h-lab .pill { background:#E5533C; }
+#h-stamp { left:225px; top:942px; width:350px; height:116px; border:7px solid #E5533C; border-radius:16px; background:#FBF8F1;
+  font-size:84px; color:#E5533C; display:flex; align-items:center; justify-content:center; transform:rotate(-6deg); box-shadow:6px 6px 0 #1D2130; }
+.sgn { position:absolute; inset:0; border:6px solid #1D2130; border-radius:22px; background:#F2B33D; box-shadow:8px 8px 0 #1D2130;
+  font-family:'Nunito', sans-serif; font-weight:900; font-size:52px; color:#1D2130; display:flex; align-items:center; justify-content:center; letter-spacing:1px; }
+
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+
+<div id="h-stage" class="abs full">
+  <div id="h-cam" class="abs full">
+    <div id="h-title" class="abs hl ctr">Why does your<br>card want you<br>to pay <span class="r">less?</span></div>
+    <div id="h-cntw" class="abs full"><div id="h-cnt" class="abs hl ctr tab">$0</div></div>
+    <div id="h-lab" class="abs lbl ctr"><span class="pill">interest</span></div>
+    <svg class="abs" style="left:0;top:0" width="1080" height="1920" viewBox="0 0 1080 1920" overflow="visible">
+<path d="M352 800 L338 704 M656 800 L670 704" stroke="#1D2130" stroke-width="10" stroke-linecap="round"/>
+<circle cx="338" cy="702" r="15" fill="#FBF8F1" stroke="#1D2130" stroke-width="6"/><circle cx="670" cy="702" r="15" fill="#FBF8F1" stroke="#1D2130" stroke-width="6"/>
+</svg>
+    <div id="h-card" class="abs"><svg class="sh" viewBox="-8 -8 436 286" width="540" height="354" style="overflow:visible">
+<rect x="0" y="0" width="420" height="270" rx="34" fill="#5A9BD8" stroke="#1D2130" stroke-width="4.67"/>
+<rect x="40" y="70" width="84" height="64" rx="12" fill="#F2B33D" stroke="#1D2130" stroke-width="4.67"/>
+<path d="M40 102 H124 M82 70 V134" stroke="#1D2130" stroke-width="3.27"/>
+<path d="M40 214 H170" stroke="#1D2130" stroke-width="8.0" stroke-linecap="round" opacity=".35"/>
+<circle cx="258" cy="118" r="13" fill="#1D2130"/><circle cx="336" cy="118" r="13" fill="#1D2130"/><path id="h-c-neutral" d="M266.0 176 L328.0 176" fill="none" stroke="#1D2130" stroke-width="4.666666666666667" stroke-linecap="round" opacity="0"/><path id="h-c-frown" d="M266.0 184 Q297 162 328.0 184" fill="none" stroke="#1D2130" stroke-width="4.666666666666667" stroke-linecap="round" opacity="0"/><path id="h-c-smile" d="M266.0 170 Q297 198 328.0 170" fill="none" stroke="#1D2130" stroke-width="4.666666666666667" stroke-linecap="round" opacity="1"/><path id="h-c-shock" d="M266.0 180 q15.5 -14 31.0 0 q15.5 14 31.0 0" fill="none" stroke="#1D2130" stroke-width="4.666666666666667" stroke-linecap="round" opacity="0"/>
+</svg></div>
+    <div id="h-stamp" class="abs hl tab">$5,000</div>
+    <div id="h-sign" class="abs" style="left:284px; top:592px; width:440px; height:116px; transform-origin:50% 120%;">
+  <div id="h-sign-flip" class="abs" style="inset:0">
+    <div id="h-sign-gold" class="sgn">MINIMUM DUE</div>
+  </div>
+</div>
+  </div>
+</div>
+
+  </div>
+  <script>
+  (function() {
+
+const pop = (tl, sel, t, extra) => tl.fromTo(sel, Object.assign({scale:0.4, opacity:0}, (extra||{}).from||{}), Object.assign({scale:1, opacity:1, duration:0.35, ease:'back.out(1.6)', immediateRender:false}, (extra||{}).to||{}), t);
+const hide = (tl, sel) => tl.set(sel, {opacity:0}, 0);
+const mouth = (tl, p, from, to, t) => { tl.set('#'+p+'-'+from, {opacity:0}, t); tl.set('#'+p+'-'+to, {opacity:1}, t); };
+const usd = v => '$' + Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+const $ = s => document.querySelector(s);
+const count = (tl, sel, a, b, t, d, fmt, ease) => { const o = {v:a}; tl.fromTo(o, {v:a}, {v:b, duration:d, ease:ease||'power1.inOut', immediateRender:false, onUpdate:() => { $(sel).textContent = fmt(o.v); }}, t); };
+const bump = (tl, sel, t, s) => { tl.fromTo(sel, {scale:1}, {scale:s||1.08, duration:0.1, ease:'power2.out', immediateRender:false}, t); tl.to(sel, {scale:1, duration:0.2, ease:'back.out(2.5)'}, t + 0.1); };
+const hop = (tl, sel, t, h) => { tl.fromTo(sel, {y:0}, {y:-(h||40), duration:0.15, ease:'power2.out', immediateRender:false}, t); tl.to(sel, {y:0, duration:0.3, ease:'bounce.out'}, t + 0.15); };
+const shake = (tl, sel, t, a) => { a = a||14; tl.fromTo(sel, {x:0}, {keyframes:[{x:-a,duration:0.05},{x:a*0.8,duration:0.05},{x:-a*0.4,duration:0.05},{x:0,duration:0.06}], immediateRender:false}, t); };
+const float = (tl, sel, dur) => { const n = Math.max(1, Math.floor(dur / 0.8)); tl.fromTo(sel, {y:0}, {y:-10, duration:0.8, ease:'sine.inOut', repeat:n - 1, yoyo:true, immediateRender:false}, 0); };
+const whipIn = (tl, sel, t) => tl.fromTo(sel, {x:1100, filter:'blur(10px)'}, {x:0, filter:'blur(0px)', duration:0.42, ease:'power3.out'}, t);
+const whipOut = (tl, sel, t) => { tl.fromTo(sel, {x:0, filter:'blur(0px)'}, {x:-1100, filter:'blur(10px)', duration:0.3, ease:'power3.in', immediateRender:false}, t); tl.set(sel, {autoAlpha:0}, t + 0.31); };
+
+    const tl = gsap.timeline({ paused: true });
+
+    hide(tl, ['#h-cntw', '#h-lab', '#h-stamp']);
+    // frame-0 motion: slow push + sign swing from t=0
+    tl.fromTo('#h-cam', {scale:1}, {scale:1.03, duration:2.2, ease:'sine.out'}, 1/30);
+    tl.fromTo('#h-sign', {rotation:0}, {rotation:4, duration:0.25, ease:'sine.out'}, 0);
+    for (let i = 0; i < 2; i++) {
+      tl.to('#h-sign', {rotation:-4, duration:0.5, ease:'sine.inOut'}, 0.25 + i);
+      tl.to('#h-sign', {rotation:4, duration:0.5, ease:'sine.inOut'}, 0.75 + i);
+    }
+    tl.to('#h-sign', {rotation:0, duration:0.3, ease:'sine.out'}, 2.25);
+    hop(tl, '#h-card', 0.714, 26);
+    bump(tl, '#h-title .r', 1.729, 1.15);
+    // S2: title clears, $5,000 stamps, red counter rises
+    tl.to('#h-title', {opacity:0, y:-30, scale:0.9, duration:0.22, ease:'power2.in'}, 2.264);
+    tl.to('#h-cam', {scale:1, duration:0.4, ease:'power2.inOut'}, 2.364);
+    hop(tl, '#h-sign', 2.837, 24);
+    tl.fromTo('#h-stamp', {opacity:0, scale:2.4}, {opacity:1, scale:1, duration:0.2, ease:'power4.in', immediateRender:false}, 3.333);
+    shake(tl, '#h-card', 3.533, 10);
+    tl.fromTo('#h-cntw', {opacity:0, y:520, scale:0.3}, {opacity:1, y:0, scale:1, duration:0.7, ease:'power3.out', immediateRender:false}, 5.111);
+    count(tl, '#h-cnt', 0, 8000, 5.111, 1.000, v => usd(Math.round(v/100)*100), 'power2.out');
+    tl.set('#h-cnt', {textContent:'$8,000+'}, 6.261);
+    bump(tl, '#h-cnt', 6.261, 1.1);
+    mouth(tl, 'h-c', 'smile', 'neutral', 5.680);
+    shake(tl, '#h-cam', 5.730, 8);
+    pop(tl, '#h-lab', 6.625);
+    mouth(tl, 'h-c', 'neutral', 'frown', 6.975);
+    // S3: punch-in, sign swings
+    tl.fromTo('#h-cam', {scale:1}, {scale:1.08, duration:0.6, ease:'power3.out', immediateRender:false}, 7.548);
+    tl.fromTo('#h-sign', {rotation:0}, {keyframes:[{rotation:-10, duration:0.12}, {rotation:8, duration:0.16}, {rotation:-5, duration:0.14}, {rotation:2, duration:0.12}, {rotation:0, duration:0.1}], immediateRender:false}, 8.171);
+    float(tl, '#h-stage', 8.725);
+    whipOut(tl, '#h-stage', 8.755);
+
+    window.__timelines["hook"] = tl;
+  })();
+  </script>
+</template>

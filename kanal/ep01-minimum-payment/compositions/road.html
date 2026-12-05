@@ -1,0 +1,94 @@
+<template>
+  <style>
+
+#root { position:absolute; inset:0; overflow:hidden; }
+.abs { position:absolute; }
+.hl { font-family:'Archivo Black', sans-serif; color:#1D2130; line-height:1.04; }
+.lbl { font-family:'Nunito', sans-serif; font-weight:900; color:#1D2130; font-size:52px; line-height:1.15; }
+.ctr { left:120px; width:768px; text-align:center; }
+.sh { filter: drop-shadow(8px 8px 0 #1D2130); }
+.pill { display:inline-block; padding:4px 28px 8px; border:6px solid #1D2130; border-radius:999px; background:#F2B33D; box-shadow:8px 8px 0 #1D2130; }
+.tab { font-variant-numeric: tabular-nums; }
+.full { left:0; top:0; width:1080px; height:1920px; }
+.disc { position:absolute; width:180px; height:44px; border:6px solid #1D2130; border-radius:22px; background:#F2B33D; box-shadow:6px 6px 0 #1D2130; overflow:hidden; }
+.disc i { position:absolute; inset:0; }
+
+
+#rd-ex { top:306px; font-size:44px; }
+#rd-ex .pill { background:#FBF8F1; padding:2px 26px 6px; }
+#rd-year { top:392px; font-size:150px; }
+#rd-track { left:150px; top:640px; width:708px; height:30px; background:#E6DCCB; border:6px solid #1D2130; border-radius:15px; overflow:hidden; }
+#rd-fill { position:absolute; left:0; top:0; height:100%; width:100%; background:#E5533C; transform-origin:0 50%; }
+#rd-dot { left:126px; top:631px; width:48px; height:48px; border-radius:24px; background:#F2B33D; border:6px solid #1D2130; box-shadow:4px 4px 0 #1D2130; }
+.yl { top:690px; font-size:44px; }
+#rd-19 { top:768px; }
+#rd-card { left:130px; top:851px; width:360px; height:236px; }
+#rd-bob { position:absolute; inset:0; }
+
+  </style>
+  <div id="root" data-composition-id="road" data-width="1080" data-height="1920">
+
+<div id="rd-stage" class="abs full">
+  <div id="rd-ex" class="abs lbl ctr"><span class="pill">Example</span></div>
+  <div id="rd-year" class="abs hl ctr tab">2026</div>
+  <div id="rd-track" class="abs"><div id="rd-fill"></div></div>
+  <div id="rd-dot" class="abs"></div>
+  <div class="abs lbl yl" style="left:150px">2026</div>
+  <div class="abs lbl yl" style="right:222px">2045</div>
+  <div id="rd-19" class="abs lbl ctr"><span class="pill tab">19 years</span></div>
+  <div id="rd-card" class="abs"><div id="rd-bob"><svg class="sh" viewBox="-8 -8 436 286" width="360" height="236" style="overflow:visible">
+<rect x="0" y="0" width="420" height="270" rx="34" fill="#5A9BD8" stroke="#1D2130" stroke-width="7.00"/>
+<rect x="40" y="70" width="84" height="64" rx="12" fill="#F2B33D" stroke="#1D2130" stroke-width="7.00"/>
+<path d="M40 102 H124 M82 70 V134" stroke="#1D2130" stroke-width="4.90"/>
+<path d="M40 214 H170" stroke="#1D2130" stroke-width="8.0" stroke-linecap="round" opacity=".35"/>
+<circle cx="258" cy="118" r="13" fill="#1D2130"/><circle cx="336" cy="118" r="13" fill="#1D2130"/><path id="rd-c-neutral" d="M266.0 176 L328.0 176" fill="none" stroke="#1D2130" stroke-width="7.0" stroke-linecap="round" opacity="0"/><path id="rd-c-frown" d="M266.0 184 Q297 162 328.0 184" fill="none" stroke="#1D2130" stroke-width="7.0" stroke-linecap="round" opacity="0"/><path id="rd-c-smile" d="M266.0 170 Q297 198 328.0 170" fill="none" stroke="#1D2130" stroke-width="7.0" stroke-linecap="round" opacity="1"/><path id="rd-c-shock" d="M266.0 180 q15.5 -14 31.0 0 q15.5 14 31.0 0" fill="none" stroke="#1D2130" stroke-width="7.0" stroke-linecap="round" opacity="0"/>
+</svg><svg id="rd-gl" class="abs" style="left:0; top:0" width="360" height="240" viewBox="0 0 360 240" overflow="visible"><circle cx="220" cy="104" r="25" fill="none" stroke="#1D2130" stroke-width="6"/><circle cx="284" cy="104" r="25" fill="none" stroke="#1D2130" stroke-width="6"/><path d="M245 104 H259" stroke="#1D2130" stroke-width="6"/></svg><svg id="rd-cane" class="abs" style="left:354px; top:-10px" width="80" height="220" viewBox="0 0 80 220" overflow="visible"><path d="M14 60 Q14 20 40 20 Q64 20 64 50 V246" fill="none" stroke="#1D2130" stroke-width="18" stroke-linecap="round"/><path d="M14 60 Q14 20 40 20 Q64 20 64 50 V246" fill="none" stroke="#9B6A3C" stroke-width="8" stroke-linecap="round"/></svg></div></div>
+</div>
+
+  </div>
+  <script>
+  (function() {
+
+const pop = (tl, sel, t, extra) => tl.fromTo(sel, Object.assign({scale:0.4, opacity:0}, (extra||{}).from||{}), Object.assign({scale:1, opacity:1, duration:0.35, ease:'back.out(1.6)', immediateRender:false}, (extra||{}).to||{}), t);
+const hide = (tl, sel) => tl.set(sel, {opacity:0}, 0);
+const mouth = (tl, p, from, to, t) => { tl.set('#'+p+'-'+from, {opacity:0}, t); tl.set('#'+p+'-'+to, {opacity:1}, t); };
+const usd = v => '$' + Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+const $ = s => document.querySelector(s);
+const count = (tl, sel, a, b, t, d, fmt, ease) => { const o = {v:a}; tl.fromTo(o, {v:a}, {v:b, duration:d, ease:ease||'power1.inOut', immediateRender:false, onUpdate:() => { $(sel).textContent = fmt(o.v); }}, t); };
+const bump = (tl, sel, t, s) => { tl.fromTo(sel, {scale:1}, {scale:s||1.08, duration:0.1, ease:'power2.out', immediateRender:false}, t); tl.to(sel, {scale:1, duration:0.2, ease:'back.out(2.5)'}, t + 0.1); };
+const hop = (tl, sel, t, h) => { tl.fromTo(sel, {y:0}, {y:-(h||40), duration:0.15, ease:'power2.out', immediateRender:false}, t); tl.to(sel, {y:0, duration:0.3, ease:'bounce.out'}, t + 0.15); };
+const shake = (tl, sel, t, a) => { a = a||14; tl.fromTo(sel, {x:0}, {keyframes:[{x:-a,duration:0.05},{x:a*0.8,duration:0.05},{x:-a*0.4,duration:0.05},{x:0,duration:0.06}], immediateRender:false}, t); };
+const float = (tl, sel, dur) => { const n = Math.max(1, Math.floor(dur / 0.8)); tl.fromTo(sel, {y:0}, {y:-10, duration:0.8, ease:'sine.inOut', repeat:n - 1, yoyo:true, immediateRender:false}, 0); };
+const whipIn = (tl, sel, t) => tl.fromTo(sel, {x:1100, filter:'blur(10px)'}, {x:0, filter:'blur(0px)', duration:0.42, ease:'power3.out'}, t);
+const whipOut = (tl, sel, t) => { tl.fromTo(sel, {x:0, filter:'blur(0px)'}, {x:-1100, filter:'blur(10px)', duration:0.3, ease:'power3.in', immediateRender:false}, t); tl.set(sel, {autoAlpha:0}, t + 0.31); };
+
+    const tl = gsap.timeline({ paused: true });
+
+    hide(tl, ['#rd-19', '#rd-gl', '#rd-cane']);
+    whipIn(tl, '#rd-stage', 0);
+    const TW = 708;
+    const t0 = 2.041, t1 = 3.266;
+    tl.fromTo('#rd-fill', {scaleX:0}, {scaleX:0.06, duration:t0, ease:'none'}, 0);
+    tl.fromTo('#rd-dot', {x:0}, {x:TW*0.06, duration:t0, ease:'none'}, 0);
+    tl.to('#rd-fill', {scaleX:1, duration:t1 - t0, ease:'power2.in'}, t0);
+    tl.to('#rd-dot', {x:TW, duration:t1 - t0, ease:'power2.in'}, t0);
+    count(tl, '#rd-year', 2026, 2045, t0, t1 - t0, v => String(Math.round(v)), 'power2.in');
+    bump(tl, '#rd-year', t1, 1.1);
+    // card walks along the floor, ages
+    tl.fromTo('#rd-card', {x:0}, {x:210, duration:4.127, ease:'none'}, 0);
+    const steps = 11;
+    for (let i = 0; i < steps; i++) {
+      tl.to('#rd-bob', {y:-14, rotation:-2, duration:0.18, ease:'sine.out'}, i*0.36);
+      tl.to('#rd-bob', {y:0, rotation:0, duration:0.18, ease:'sine.in'}, i*0.36 + 0.18);
+    }
+    mouth(tl, 'rd-c', 'smile', 'neutral', 1.735);
+    pop(tl, '#rd-gl', 2.398);
+    pop(tl, '#rd-19', 2.705);
+    pop(tl, '#rd-cane', 3.266, {from:{y:-40}, to:{y:0}});
+    mouth(tl, 'rd-c', 'neutral', 'frown', 3.623);
+    whipOut(tl, '#rd-stage', 4.364);
+
+    window.__timelines["road"] = tl;
+  })();
+  </script>
+</template>

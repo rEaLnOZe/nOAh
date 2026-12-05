@@ -1,0 +1,114 @@
+<template>
+  <style>
+
+#root { position:absolute; inset:0; overflow:hidden; }
+.abs { position:absolute; }
+.hl { font-family:'Archivo Black', sans-serif; color:#1D2130; line-height:1.04; }
+.lbl { font-family:'Nunito', sans-serif; font-weight:900; color:#1D2130; font-size:52px; line-height:1.15; }
+.ctr { left:120px; width:768px; text-align:center; }
+.sh { filter: drop-shadow(8px 8px 0 #1D2130); }
+.pill { display:inline-block; padding:4px 28px 8px; border:6px solid #1D2130; border-radius:999px; background:#F2B33D; box-shadow:8px 8px 0 #1D2130; }
+.tab { font-variant-numeric: tabular-nums; }
+.full { left:0; top:0; width:1080px; height:1920px; }
+.disc { position:absolute; width:180px; height:44px; border:6px solid #1D2130; border-radius:22px; background:#F2B33D; box-shadow:6px 6px 0 #1D2130; overflow:hidden; }
+.disc i { position:absolute; inset:0; }
+
+
+.sheet { background:#FBF8F1; border:6px solid #1D2130; border-radius:26px; box-shadow:8px 8px 0 #1D2130; overflow:visible; }
+.hdr { position:absolute; left:0; top:0; width:100%; height:84px; background:#5A9BD8; border-bottom:6px solid #1D2130; border-radius:20px 20px 0 0;
+  font-size:40px; letter-spacing:4px; display:flex; align-items:center; justify-content:center; }
+.btn { left:110px; top:476px; width:340px; height:88px; border:6px solid #1D2130; border-radius:999px; background:#1E9E6A; box-shadow:6px 6px 0 #1D2130;
+  font-size:44px; display:flex; align-items:center; justify-content:center; }
+.fl { position:absolute; left:0; height:16px; border-radius:8px; background:#E6DCCB; border:3px solid #CFC3AE; }
+.box { left:35px; top:588px; width:478px; height:150px; border:6px solid #1D2130; border-radius:20px; background:#F2B33D; box-shadow:8px 8px 0 #1D2130;
+  font-size:48px; line-height:1.12; text-align:center; padding-top:14px; }
+.ln { white-space:nowrap; }
+
+#st-check { left:654px; top:540px; }
+#st-hand { left:498px; top:850px; }
+
+  </style>
+  <div id="root" data-composition-id="statement" data-width="1080" data-height="1920">
+
+<div id="st-stage" class="abs full">
+  <div id="st-s" class="abs sheet" style="left:224px; top:330px; width:560px; height:757px;">
+  <div class="hdr lbl">STATEMENT</div>
+  <svg class="abs" style="left:0; top:0" width="560" height="200" viewBox="0 0 560 200" overflow="visible"><circle cx="236" cy="124" r="12" fill="#1D2130"/><circle cx="324" cy="124" r="12" fill="#1D2130"/><path id="st-s-f-neutral" d="M252.0 160 L308.0 160" fill="none" stroke="#1D2130" stroke-width="6" stroke-linecap="round" opacity="1"/><path id="st-s-f-frown" d="M252.0 168 Q280 146 308.0 168" fill="none" stroke="#1D2130" stroke-width="6" stroke-linecap="round" opacity="0"/><path id="st-s-f-smile" d="M252.0 154 Q280 182 308.0 154" fill="none" stroke="#1D2130" stroke-width="6" stroke-linecap="round" opacity="0"/><path id="st-s-f-shock" d="M252.0 164 q14.0 -14 28.0 0 q14.0 14 28.0 0" fill="none" stroke="#1D2130" stroke-width="6" stroke-linecap="round" opacity="0"/></svg>
+  <div class="abs lbl" style="left:44px; top:190px; font-size:44px;" id="st-s-bl">Balance</div>
+  <div class="abs hl tab" style="left:40px; top:240px; font-size:100px;" id="st-s-bv">$5,000</div>
+  <div class="abs" style="left:40px; top:370px; width:480px; border-top:5px dashed #1D2130; opacity:.35"></div>
+  <div id="st-s-min" class="abs lbl" style="left:44px; top:388px; width:472px; font-size:44px;">Minimum due<span id="st-s-mv" class="abs tab" style="right:0; top:0">$143</span></div>
+  <div id="st-s-btn" class="abs lbl btn">Pay minimum</div>
+  <div id="st-s-fine" class="abs" style="left:44px; top:600px; width:472px; height:120px;">
+      <div class="fl" style="top:10px; width:100%"></div><div class="fl" style="top:50px; width:86%"></div><div class="fl" style="top:90px; width:62%"></div></div>
+</div>
+  <div id="st-k0" class="abs" style="left:294px; top:936px;"><svg viewBox="-4 -4 108 108" width="96" height="96" style="overflow:visible"><circle cx="50" cy="50" r="46" fill="#F2B33D" stroke="#1D2130" stroke-width="6.25"/><circle cx="50" cy="50" r="34" fill="none" stroke="#1D2130" stroke-width="3" opacity=".4"/><text x="50" y="71" text-anchor="middle" font-family="Archivo Black" font-size="56" fill="#1D2130">$</text></svg></div><div id="st-k1" class="abs" style="left:384px; top:936px;"><svg viewBox="-4 -4 108 108" width="96" height="96" style="overflow:visible"><circle cx="50" cy="50" r="46" fill="#F2B33D" stroke="#1D2130" stroke-width="6.25"/><circle cx="50" cy="50" r="34" fill="none" stroke="#1D2130" stroke-width="3" opacity=".4"/><text x="50" y="71" text-anchor="middle" font-family="Archivo Black" font-size="56" fill="#1D2130">$</text></svg></div><div id="st-k2" class="abs" style="left:474px; top:936px;"><svg viewBox="-4 -4 108 108" width="96" height="96" style="overflow:visible"><circle cx="50" cy="50" r="46" fill="#F2B33D" stroke="#1D2130" stroke-width="6.25"/><circle cx="50" cy="50" r="34" fill="none" stroke="#1D2130" stroke-width="3" opacity=".4"/><text x="50" y="71" text-anchor="middle" font-family="Archivo Black" font-size="56" fill="#1D2130">$</text></svg></div><div id="st-k3" class="abs" style="left:564px; top:936px;"><svg viewBox="-4 -4 108 108" width="96" height="96" style="overflow:visible"><circle cx="50" cy="50" r="46" fill="#F2B33D" stroke="#1D2130" stroke-width="6.25"/><circle cx="50" cy="50" r="34" fill="none" stroke="#1D2130" stroke-width="3" opacity=".4"/><text x="50" y="71" text-anchor="middle" font-family="Archivo Black" font-size="56" fill="#1D2130">$</text></svg></div><div id="st-k4" class="abs" style="left:654px; top:936px;"><svg viewBox="-4 -4 108 108" width="96" height="96" style="overflow:visible"><circle cx="50" cy="50" r="46" fill="#F2B33D" stroke="#1D2130" stroke-width="6.25"/><circle cx="50" cy="50" r="34" fill="none" stroke="#1D2130" stroke-width="3" opacity=".4"/><text x="50" y="71" text-anchor="middle" font-family="Archivo Black" font-size="56" fill="#1D2130">$</text></svg></div>
+  <svg id="st-check" class="abs sh" width="150" height="150" viewBox="0 0 150 150" overflow="visible">
+    <circle id="st-checkc" cx="75" cy="75" r="68" fill="#1E9E6A" stroke="#1D2130" stroke-width="6"/>
+    <path d="M42 78 L66 102 L110 52" fill="none" stroke="#1D2130" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <div id="st-hand" class="abs"><svg viewBox="0 0 120 160" width="120" height="160" style="overflow:visible">
+<rect x="26" y="4" width="32" height="92" rx="16" fill="#FBF8F1" stroke="#1D2130" stroke-width="6"/>
+<rect x="16" y="66" width="96" height="88" rx="28" fill="#FBF8F1" stroke="#1D2130" stroke-width="6"/>
+<path d="M58 70 V96 M80 72 V96" stroke="#1D2130" stroke-width="5" stroke-linecap="round"/>
+<rect x="26" y="60" width="26" height="20" fill="#FBF8F1"/>
+</svg></div>
+</div>
+
+  </div>
+  <script>
+  (function() {
+
+const pop = (tl, sel, t, extra) => tl.fromTo(sel, Object.assign({scale:0.4, opacity:0}, (extra||{}).from||{}), Object.assign({scale:1, opacity:1, duration:0.35, ease:'back.out(1.6)', immediateRender:false}, (extra||{}).to||{}), t);
+const hide = (tl, sel) => tl.set(sel, {opacity:0}, 0);
+const mouth = (tl, p, from, to, t) => { tl.set('#'+p+'-'+from, {opacity:0}, t); tl.set('#'+p+'-'+to, {opacity:1}, t); };
+const usd = v => '$' + Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+const $ = s => document.querySelector(s);
+const count = (tl, sel, a, b, t, d, fmt, ease) => { const o = {v:a}; tl.fromTo(o, {v:a}, {v:b, duration:d, ease:ease||'power1.inOut', immediateRender:false, onUpdate:() => { $(sel).textContent = fmt(o.v); }}, t); };
+const bump = (tl, sel, t, s) => { tl.fromTo(sel, {scale:1}, {scale:s||1.08, duration:0.1, ease:'power2.out', immediateRender:false}, t); tl.to(sel, {scale:1, duration:0.2, ease:'back.out(2.5)'}, t + 0.1); };
+const hop = (tl, sel, t, h) => { tl.fromTo(sel, {y:0}, {y:-(h||40), duration:0.15, ease:'power2.out', immediateRender:false}, t); tl.to(sel, {y:0, duration:0.3, ease:'bounce.out'}, t + 0.15); };
+const shake = (tl, sel, t, a) => { a = a||14; tl.fromTo(sel, {x:0}, {keyframes:[{x:-a,duration:0.05},{x:a*0.8,duration:0.05},{x:-a*0.4,duration:0.05},{x:0,duration:0.06}], immediateRender:false}, t); };
+const float = (tl, sel, dur) => { const n = Math.max(1, Math.floor(dur / 0.8)); tl.fromTo(sel, {y:0}, {y:-10, duration:0.8, ease:'sine.inOut', repeat:n - 1, yoyo:true, immediateRender:false}, 0); };
+const whipIn = (tl, sel, t) => tl.fromTo(sel, {x:1100, filter:'blur(10px)'}, {x:0, filter:'blur(0px)', duration:0.42, ease:'power3.out'}, t);
+const whipOut = (tl, sel, t) => { tl.fromTo(sel, {x:0, filter:'blur(0px)'}, {x:-1100, filter:'blur(10px)', duration:0.3, ease:'power3.in', immediateRender:false}, t); tl.set(sel, {autoAlpha:0}, t + 0.31); };
+
+    const tl = gsap.timeline({ paused: true });
+
+    hide(tl, ['#st-s-bl', '#st-s-bv', '#st-s-min', '#st-s-btn', '#st-check', '#st-hand', '#st-k0', '#st-k1', '#st-k2', '#st-k3', '#st-k4']);
+    whipIn(tl, '#st-stage', 0);
+    mouth(tl, 'st-s-f', 'neutral', 'smile', 0.35);
+    hop(tl, '#st-s', 0.284, 30);
+    pop(tl, ['#st-s-bl', '#st-s-bv'], 0.805, {from:{x:-40}, to:{x:0}});
+    pop(tl, '#st-s-min', 1.374, {from:{x:-40}, to:{x:0}});
+    bump(tl, '#st-s-bv', 2.322, 1.12);
+    tl.fromTo('#st-s-mv', {scale:1}, {scale:0.7, duration:0.2, ease:'power2.out', immediateRender:false}, 2.938);
+    tl.to('#st-s-mv', {scale:1, duration:0.3, ease:'back.out(2)'}, 3.222);
+    // S5: button, hand taps, check
+    pop(tl, '#st-s-btn', 4.185);
+    tl.fromTo('#st-hand', {opacity:0, x:330, y:300}, {opacity:1, x:0, y:0, duration:0.5, ease:'power3.out', immediateRender:false}, 4.527);
+    tl.to('#st-hand', {scale:0.86, duration:0.08, ease:'power2.in'}, 5.301);
+    tl.to('#st-hand', {scale:1, duration:0.18, ease:'back.out(2)'}, 5.381);
+    tl.to('#st-s-btn', {scale:0.92, duration:0.08}, 5.301);
+    tl.to('#st-s-btn', {scale:1, duration:0.2, ease:'back.out(2)'}, 5.381);
+    pop(tl, '#st-check', 5.733, {to:{ease:'back.out(2.4)'}});
+    tl.to('#st-hand', {x:260, y:320, opacity:0, duration:0.35, ease:'power2.in'}, 6.462);
+    // S6: check greys out, $143 splits into coins
+    tl.to('#st-checkc', {attr:{fill:'#A39E95'}, duration:0.2}, 7.249);
+    tl.to('#st-s-btn', {backgroundColor:'#E6DCCB', duration:0.2}, 7.249);
+    mouth(tl, 'st-s-f', 'smile', 'neutral', 7.249);
+    shake(tl, '#st-check', 7.299, 10);
+    bump(tl, '#st-s-mv', 8.135, 1.25);
+    for (let i = 0; i < 5; i++) {
+      tl.fromTo('#st-k' + i, {opacity:0, scale:0.2, x:694 - (294 + i*90 + 48), y:-210},
+        {opacity:1, scale:1, x:0, y:0, duration:0.4, ease:'back.out(1.5)', immediateRender:false}, 8.915);
+    }
+    tl.to('#st-s-mv', {opacity:0, duration:0.15}, 8.335);
+    for (let i = 0; i < 5; i++) hop(tl, '#st-k' + i, 9.175 + i*0.05, 26);
+    mouth(tl, 'st-s-f', 'neutral', 'shock', 9.015);
+    float(tl, '#st-stage', 9.412);
+    whipOut(tl, '#st-stage', 9.442);
+
+    window.__timelines["statement"] = tl;
+  })();
+  </script>
+</template>

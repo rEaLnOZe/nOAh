@@ -1,0 +1,80 @@
+<template>
+  <style>
+
+#root { position:absolute; inset:0; overflow:hidden; }
+.abs { position:absolute; }
+.hl { font-family:'Archivo Black', sans-serif; color:#1D2130; line-height:1.04; }
+.lbl { font-family:'Nunito', sans-serif; font-weight:900; color:#1D2130; font-size:52px; line-height:1.15; }
+.ctr { left:120px; width:768px; text-align:center; }
+.sh { filter: drop-shadow(8px 8px 0 #1D2130); }
+.pill { display:inline-block; padding:4px 28px 8px; border:6px solid #1D2130; border-radius:999px; background:#F2B33D; box-shadow:8px 8px 0 #1D2130; }
+.tab { font-variant-numeric: tabular-nums; }
+.full { left:0; top:0; width:1080px; height:1920px; }
+.disc { position:absolute; width:180px; height:44px; border:6px solid #1D2130; border-radius:22px; background:#F2B33D; box-shadow:6px 6px 0 #1D2130; overflow:hidden; }
+.disc i { position:absolute; inset:0; }
+
+
+.cl { left:120px; font-size:52px; }
+.bar { left:120px; height:136px; border:6px solid #1D2130; border-radius:20px; box-shadow:8px 8px 0 #1D2130; overflow:hidden; }
+#cp-b1 { top:390px; width:372px; background:#E5533C; }
+#cp-b2 { top:672px; width:499px; background:#1E9E6A; }
+#cp-gap { position:absolute; left:366px; top:0; width:127px; height:100%; background:#F2B33D; border-left:6px dashed #1D2130; }
+.cv { font-size:80px; }
+#cp-v1 { left:518px; top:408px; }
+#cp-v2 { left:645px; top:690px; }
+#cp-guide { left:489px; top:526px; height:146px; border-left:6px dashed #1D2130; opacity:.5; }
+#cp-plus { left:405px; top:842px; width:300px; text-align:center; font-size:64px; }
+#cp-plus .pill { font-family:'Archivo Black', sans-serif; }
+
+  </style>
+  <div id="root" data-composition-id="compare" data-width="1080" data-height="1920">
+
+<div id="cp-stage" class="abs full">
+  <div class="abs lbl cl" style="top:314px">minimum</div>
+  <div id="cp-b1" class="abs bar"></div>
+  <div id="cp-v1" class="abs hl cv tab">$143</div>
+  <div class="abs lbl cl" style="top:596px">3 years</div>
+  <div id="cp-b2" class="abs bar"><div id="cp-gap"></div></div>
+  <div id="cp-v2" class="abs hl cv tab">$192</div>
+  <div id="cp-guide" class="abs"></div>
+  <div id="cp-plus" class="abs lbl tab"><span class="pill">+$49</span></div>
+</div>
+
+  </div>
+  <script>
+  (function() {
+
+const pop = (tl, sel, t, extra) => tl.fromTo(sel, Object.assign({scale:0.4, opacity:0}, (extra||{}).from||{}), Object.assign({scale:1, opacity:1, duration:0.35, ease:'back.out(1.6)', immediateRender:false}, (extra||{}).to||{}), t);
+const hide = (tl, sel) => tl.set(sel, {opacity:0}, 0);
+const mouth = (tl, p, from, to, t) => { tl.set('#'+p+'-'+from, {opacity:0}, t); tl.set('#'+p+'-'+to, {opacity:1}, t); };
+const usd = v => '$' + Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+const $ = s => document.querySelector(s);
+const count = (tl, sel, a, b, t, d, fmt, ease) => { const o = {v:a}; tl.fromTo(o, {v:a}, {v:b, duration:d, ease:ease||'power1.inOut', immediateRender:false, onUpdate:() => { $(sel).textContent = fmt(o.v); }}, t); };
+const bump = (tl, sel, t, s) => { tl.fromTo(sel, {scale:1}, {scale:s||1.08, duration:0.1, ease:'power2.out', immediateRender:false}, t); tl.to(sel, {scale:1, duration:0.2, ease:'back.out(2.5)'}, t + 0.1); };
+const hop = (tl, sel, t, h) => { tl.fromTo(sel, {y:0}, {y:-(h||40), duration:0.15, ease:'power2.out', immediateRender:false}, t); tl.to(sel, {y:0, duration:0.3, ease:'bounce.out'}, t + 0.15); };
+const shake = (tl, sel, t, a) => { a = a||14; tl.fromTo(sel, {x:0}, {keyframes:[{x:-a,duration:0.05},{x:a*0.8,duration:0.05},{x:-a*0.4,duration:0.05},{x:0,duration:0.06}], immediateRender:false}, t); };
+const float = (tl, sel, dur) => { const n = Math.max(1, Math.floor(dur / 0.8)); tl.fromTo(sel, {y:0}, {y:-10, duration:0.8, ease:'sine.inOut', repeat:n - 1, yoyo:true, immediateRender:false}, 0); };
+const whipIn = (tl, sel, t) => tl.fromTo(sel, {x:1100, filter:'blur(10px)'}, {x:0, filter:'blur(0px)', duration:0.42, ease:'power3.out'}, t);
+const whipOut = (tl, sel, t) => { tl.fromTo(sel, {x:0, filter:'blur(0px)'}, {x:-1100, filter:'blur(10px)', duration:0.3, ease:'power3.in', immediateRender:false}, t); tl.set(sel, {autoAlpha:0}, t + 0.31); };
+
+    const tl = gsap.timeline({ paused: true });
+
+    hide(tl, ['#cp-plus', '#cp-gap', '#cp-guide']);
+    whipIn(tl, '#cp-stage', 0);
+    tl.fromTo('#cp-b1', {width:0}, {width:372, duration:0.5, ease:'power3.out', immediateRender:false}, 0.15);
+    tl.fromTo('#cp-v1', {x:-372}, {x:0, duration:0.5, ease:'power3.out', immediateRender:false}, 0.15);
+    tl.fromTo('#cp-b2', {width:0}, {width:499, duration:0.6, ease:'power3.out', immediateRender:false}, 0.3);
+    tl.fromTo('#cp-v2', {x:-499}, {x:0, duration:0.6, ease:'power3.out', immediateRender:false}, 0.3);
+    bump(tl, '#cp-v1', 0.500, 1.12);
+    pop(tl, '#cp-guide', 1.200, {from:{scaleY:0, scale:1}, to:{scaleY:1}});
+    pop(tl, '#cp-gap', 1.350, {from:{scale:1, scaleX:0}, to:{scaleX:1}});
+    pop(tl, '#cp-plus', 1.450, {to:{ease:'back.out(2.2)'}});
+    bump(tl, '#cp-v2', 2.500, 1.12);
+    bump(tl, '#cp-plus', 2.950, 1.15);
+    float(tl, '#cp-stage', 3.450);
+    whipOut(tl, '#cp-stage', 3.480);
+
+    window.__timelines["compare"] = tl;
+  })();
+  </script>
+</template>

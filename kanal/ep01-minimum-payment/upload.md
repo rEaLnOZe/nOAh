@@ -8,7 +8,7 @@ Why Paying the Minimum Costs You $8,000
 Runners-up: "How Credit Cards Turn $5,000 Into $13,000" (94; mobile feed cuts after "Into…"), "$5,000 on a Card Takes 19 Years to Pay Off" (94).
 
 ## Thumbnail (pairing linted: different words, same promise)
-Text: **19 YEARS?** (2 words). Brief: aged card character (glasses, grey eyebrows, worried mouth) holding a tag "MIN. DUE $143"; paper ground, text upper third in Archivo Black, "19" in warning red. File: `out/thumbnail.png`.
+Text: **19 YEARS?** (2 words). Brief: aged card character (glasses, grey eyebrows, worried mouth) holding a gold tag "$143/mo" (3 words total: 19 · YEARS? · $143/mo); paper ground, text upper third in Archivo Black, "19" in warning red. File: `out/thumbnail.png`.
 
 ## Description
 ```
