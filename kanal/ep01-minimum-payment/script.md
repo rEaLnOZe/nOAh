@@ -23,17 +23,17 @@ The first five drafts all scored WEAK (29–46) on STAKES; adding the cost in do
 | 6 | But look where that payment actually goes. | Check turns grey; the $143 splits into coins. |
 | 7 | Ninety-three dollars is interest. | 93 coins-worth (red stack) flies to the bank character. Label "Interest $93". |
 | 8 | Only fifty dollars touches your debt. | Small green stack hits the balance bar; bar shrinks a sliver. |
-| 9 | Next month, the minimum shrinks with your balance. | Calendar flips; tag shrinks to "$142". |
+| 9 | Next month, the minimum shrinks with your balance. | Calendar flips FEB → MAR → JUL; tag shrinks $142 → $140 → $135. |
 | 10 | So the debt shrinks slower. | Balance bar barely moves. |
 | 11 | And slower. | Calendar flips faster; bar almost frozen. |
 | 12 | That's the minimum payment trap. | Spiral draws from the bar; name on a gold pill. |
 | 13 | Paying only the minimum, that card takes about nineteen years to clear. | Timeline 2026 → 2045 races across; card ages (glasses, cane). Label "Example". |
 | 14 | You'd pay back more than thirteen thousand dollars for five. | Stack "$5,000" next to tower "$13,200"; tower grows. |
-| 15 | And Americans now carry one point two nine trillion dollars on their cards. | Map of the US fills with card icons; counter "$1.29 trillion". |
+| 15 | And Americans now carry one point two nine trillion dollars on their cards. | Counter lands on "$1.29 trillion" (unit visible from the first frame) while rows of small card icons fill the frame. |
 | 16 | But your statement also hides the way out. | Wipe back to the statement; magnifier glides down. |
 | 17 | By law, it has to show what clears your balance in three years. | Highlighted box "Pay $192/mo → paid off in 3 years". |
 | 18 | On this card, that's about forty-nine dollars more a month. | "$143" vs "$192", gap labelled "+$49". |
-| 19 | Three years instead of nineteen, and around six thousand dollars less interest. | Two timelines: long red one collapses, short green one stays; "−$6,300 interest". |
+| 19 | Three years instead of nineteen, and around six thousand dollars less interest. | Two full-width timelines: red "19 years" vs green "3 years"; "≈ −$6,300 interest" (caption: "around $6,000"). |
 | 20 | The minimum isn't there to finish your debt. | Card from frame 0 reappears, tag in hand. |
 | 21 | It's there to make it last. | Tag flips to red "FOREVER" and morphs back into frame 0 (loop). |
 
