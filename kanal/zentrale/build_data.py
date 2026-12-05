@@ -91,6 +91,19 @@ data = {
       ['Statement Day','@statementday frei','Ritual: jede Folge ist ein Kontoauszug','frei, länger'],
       ['Paper Jam','@paperjam frei','Humor: wenn das System hakt','frei, am wenigsten finanzklar'],
     ]},
+  'skills': {'episode': 1, 'rows': [
+    ['/yt-plan', 'done', 'Mo/Mi/Fr, Folge 1 von 10'],
+    ['/yt-viral', 'part', 'Kanal-Recherche (403 Shorts) ja; themenspezifischer Lauf offen'],
+    ['/yt-script', 'done', 'Hook 63 WORKABLE, 7 Quellen'],
+    ['/yt-edit', 'done', 'nur geplante Atempausen, nichts zu schneiden'],
+    ['/yt-package', 'done', 'Titel 100/100, Thumbnail 19 YEARS?'],
+    ['/yt-seo', 'done', 'Beschreibung, Tags, Query-Test'],
+    ['/yt-chapters', 'na', 'Shorts zeigen keine Kapitel'],
+    ['/yt-shorts', 'na', 'erst bei Langvideos'],
+    ['/yt-comment', 'later', '48 h nach Upload'],
+    ['/yt-retention', 'later', '7 Tage nach Upload, Studio-Export'],
+    ['/yt-audit', 'later', 'nach 10 Uploads'],
+  ]},
   'episodes': episodes, 'log': [l.split('\t', 1) for l in log],
 }
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data.json')

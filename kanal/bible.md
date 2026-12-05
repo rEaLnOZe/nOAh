@@ -1,7 +1,7 @@
 # Series bible – animated English finance Shorts
 
 Channel name: **Tiny Print** (handle `@tinyprint`, checked free on 2026-12-05). Everything on the channel is English.
-Workflow: research, scripts, packaging, SEO, planning and comments go through the **youtube-agent-skill** (`/yt-viral`, `/yt-script`, `/yt-package`, `/yt-seo`, `/yt-plan`, `/yt-comment`, `/yt-retention`, `/yt-audit`). Video is built with HyperFrames. Voice profile: `kanal/voice.md`.
+Workflow: every episode runs through all youtube-agent-skill steps in `kanal/skill-pipeline.md`; research, scripts, packaging, SEO, planning and comments go through the **youtube-agent-skill** (`/yt-viral`, `/yt-script`, `/yt-package`, `/yt-seo`, `/yt-plan`, `/yt-comment`, `/yt-retention`, `/yt-audit`). Video is built with HyperFrames. Voice profile: `kanal/voice.md`.
 Evidence: `research-viral.md` (English finance Shorts, ranked by own-channel multiple) and `archive-de/analyse.md` (Kurzgesagt Shorts pattern analysis).
 
 ## 1. Format

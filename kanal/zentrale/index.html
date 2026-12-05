@@ -91,6 +91,13 @@ pre{white-space:pre-wrap;background:#1D2130;color:#F3EDE2;border-radius:12px;pad
 .look.rec .fr{box-shadow:6px 6px 0 var(--gold)}
 .look p{margin:0;font-size:15px}.look button{margin-top:auto}.look .mo{color:var(--mute);font-size:14px}
 @media(max-width:900px){.looks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Skills */
+.skl .part i{background:linear-gradient(90deg,var(--gold) 50%,transparent 50%)}.skl .na{opacity:.6}.skl .later i{border-style:dashed}
+/* Lokale Antwort */
+.answer{margin-top:16px;border:3px solid var(--line);border-radius:14px;background:var(--card);padding:12px 14px}
+.answer .row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+#ansLog{max-height:420px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:8px}
+#ansLog .tool{color:var(--mute);font-size:14px}#ansLog .err{color:var(--red);font-size:14px}#ansLog .you{font-weight:900;margin-top:10px}
 /* Upload, Plan, Quellen */
 .up{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
 .field{margin-bottom:16px}.field .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -123,6 +130,12 @@ td a{color:inherit;text-decoration-color:var(--blue);text-decoration-thickness:2
   <ol class="steps" id="steps" aria-label="Pipeline"></ol>
  </div>
 </div></header>
+
+<section class="band" id="pipeline"><div class="wrap">
+ <h2 id="skTitle">Skills</h2>
+ <p class="sub">Jede Folge läuft durch alle Schritte des youtube-agent-skill (kanal/skill-pipeline.md), dort wo der Skill etwas zu tun hat.</p>
+ <ul class="steps skl" id="skList"></ul>
+</div></section>
 
 <section class="band alt" id="studio"><div class="wrap">
  <h2>Studio</h2>
@@ -164,7 +177,7 @@ td a{color:inherit;text-decoration-color:var(--blue);text-decoration-thickness:2
 
 <section class="band" id="claude"><div class="wrap">
  <h2>Mit Claude arbeiten</h2>
- <p class="sub">Hier stellst du Aufträge für den youtube-agent-skill zusammen. „An Claude senden“ schickt den Auftrag direkt in meine Sitzung. Er erscheint hier als Kommentar-Thread, meine Antwort kommt in denselben Thread, und danach aktualisiere ich diese Seite. Ohne Verbindung (lokale Datei, Sitzung beendet): kopieren und im Chat einfügen.</p>
+ <p class="sub">Hier stellst du Aufträge für den youtube-agent-skill zusammen. „An Claude senden“ geht lokal (über die Brücke auf deinem Rechner) direkt an Claude Code, die Antwort erscheint live darunter. Online auf claude.ai geht er als Kommentar an die Cloud-Sitzung. Ohne Verbindung: kopieren und im Chat einfügen.</p>
  <div class="work">
   <div class="box">
    <div class="quick" id="quick"></div>
@@ -179,6 +192,7 @@ td a{color:inherit;text-decoration-color:var(--blue);text-decoration-thickness:2
    <h3>Auftrag</h3>
    <pre id="out"></pre>
    <button class="pri" id="send" disabled>An Claude senden</button> <button id="copy">Kopieren</button><span class="ok-msg" id="copied" aria-live="polite"></span>
+   <div class="answer" id="answer" hidden><div class="row"><h3>Antwort von Claude</h3><span><button id="stop" hidden>Stopp</button> <button id="newSess" title="Neue Claude-Sitzung beginnen">Neue Sitzung</button></span></div><div id="ansLog" aria-live="polite"></div></div>
    <p class="note" id="sendInfo">Verbindung zur Sitzung wird geprüft …</p><p class="note" id="skillInfo"></p>
   </div>
  </div>
@@ -224,7 +238,9 @@ const SKILLS={
  'yt-retention':'Retention-Export aus Studio auswerten',
  'yt-comment':'Kommentare beantworten',
  'yt-audit':'Kanal-Audit',
- 'yt-chapters':'Kapitel aus dem Transkript',
+ 'yt-chapters':'Kapitel aus dem Transkript (bei Shorts: nur Check)',
+ 'yt-edit':'Pausen, Füllwörter, Wiederholungen in der Stimme finden',
+ 'yt-shorts':'Shorts aus Langvideos schneiden (aktuell nur Check)',
  'Video bauen':'HyperFrames-Bau mit Prüfung gegen die Bibel'};
 let D,skill='yt-script',cur=0;
 const v=$('vid');
@@ -252,6 +268,8 @@ function render(){
  $('eps').innerHTML=D.episodes.map(e=>`<tr><td><b>${e.n}</b></td><td><b>${esc(e.title)}</b></td><td>${esc(e.mechanism)}</td><td>${esc(e.turn)}</td><td><span class="pill ${e.n===1?'wait':'todo'}">${e.n===1?'fertig, wartet':'geplant'}</span></td></tr>`).join('');
  $('src').innerHTML=D.sources.map(s=>`<tr><td>${esc(s.number)}</td><td>${md(s.value)}</td><td>${md(s.source)}</td></tr>`).join('');
  renderLooks();
+ $('skTitle').textContent='Skills für Folge '+D.skills.episode;
+ $('skList').innerHTML=D.skills.rows.map(([n,st,t])=>`<li class="${esc(st)}"><b><i></i>${esc(n)}</b><span>${esc(t)}</span></li>`).join('');
  $('log').innerHTML=D.log.map(([d,m])=>`<li><b>${esc(d)}</b>${esc(m)}</li>`).join('');
  $('epSel').innerHTML=D.episodes.map(e=>`<option value="${e.n}">${e.n} · ${esc(e.title)}</option>`).join('');
  $('skills').innerHTML=Object.keys(SKILLS).map(k=>`<button class="chip" aria-pressed="${k===skill}" data-k="${esc(k)}">${k.startsWith('yt')?'/'+k:k}</button>`).join('');
@@ -281,7 +299,7 @@ function setTask(s,ep,t){skill=s;for(const c of $('skills').children)c.setAttrib
 function build(){
  const ep=D.episodes.find(e=>e.n==$('epSel').value)||D.episodes[0];
  const head=skill.startsWith('yt')?'/'+skill:skill==='Upload'?'Upload':'Video bauen (HyperFrames)';
- $('out').textContent=`${head} · Folge ${ep.n}: ${ep.title}\n\n${$('note').value.trim()||'(Was soll ich tun? Feld links ausfüllen.)'}\n\nKontext: kanal/bible.md, kanal/voice.md, kanal/series-plan.md. Alles auf Englisch. Nichts hochladen ohne mein Ja.`;
+ $('out').textContent=`${head} · Folge ${ep.n}: ${ep.title}\n\n${$('note').value.trim()||'(Was soll ich tun? Feld links ausfüllen.)'}\n\nKontext: kanal/bible.md, kanal/voice.md, kanal/series-plan.md, kanal/skill-pipeline.md. Alles auf Englisch. Nichts hochladen ohne mein Ja.`;
  $('skillInfo').textContent=SKILLS[skill]||'Upload-Anleitung für YouTube Studio';
 }
 function copy(text,btn){
@@ -290,14 +308,35 @@ function copy(text,btn){
 }
 $('copy').onclick=()=>navigator.clipboard.writeText($('out').textContent).then(()=>$('copied').textContent='Kopiert',()=>$('copied').textContent='Kopieren blockiert: Text markieren und kopieren');
 let CM=null;
+let LOCAL=false,busy=false;
+fetch('/bridge',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.ok){LOCAL=true;$('answer').hidden=false;updSend()}}).catch(()=>{});
+function line(cls,txt){const d=document.createElement('div');d.className=cls;d.textContent=txt;$('ansLog').appendChild(d);$('ansLog').scrollTop=1e9}
+async function askLocal(text){
+ busy=true;$('send').disabled=true;$('stop').hidden=false;line('you','Du: '+text.split('\n')[0]);$('copied').textContent='Claude arbeitet …';
+ try{
+  const r=await fetch('/ask',{method:'POST',headers:{'Content-Type':'application/json','X-Zentrale':'1'},body:JSON.stringify({text})});
+  if(!r.ok){const j=await r.json().catch(()=>({}));line('err',j.error||('Fehler '+r.status));return}
+  const rd=r.body.getReader(),dec=new TextDecoder();let buf='';
+  for(;;){const {value,done}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});let i;
+   while((i=buf.indexOf('\n\n'))>=0){const ev=buf.slice(0,i);buf=buf.slice(i+2);if(!ev.startsWith('data: '))continue;
+    let m;try{m=JSON.parse(ev.slice(6))}catch(e){continue}
+    if(m.t==='text')line('txt',m.v);else if(m.t==='tool')line('tool','› '+m.v);else if(m.t==='err')line('err',m.v);else if(m.t==='start')line('tool',m.v);else if(m.t==='result')line('tool',m.v)}}
+ }catch(e){line('err','Verbindung zur Brücke verloren: läuft node kanal/zentrale/bridge.mjs noch?')}
+ finally{busy=false;$('stop').hidden=true;$('copied').textContent='';updSend();
+  fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{D=d;render()}).catch(()=>{})}
+}
+$('stop').onclick=()=>fetch('/stop',{method:'POST',headers:{'X-Zentrale':'1'}});
+$('newSess').onclick=()=>fetch('/new',{method:'POST',headers:{'X-Zentrale':'1'}}).then(()=>line('tool','Neue Sitzung: der nächste Auftrag startet ohne Vorgeschichte.'));
 async function updSend(){
  const info=$('sendInfo'),b=$('send');
- if(!CM){b.disabled=true;info.textContent='Direkt senden geht nur in der Online-Zentrale auf claude.ai. Hier: kopieren und im Chat einfügen.';return}
+ if(LOCAL){b.disabled=busy;info.textContent='Verbunden mit Claude Code auf deinem Rechner. Antworten erscheinen hier live.';return}
+ if(!CM){b.disabled=true;info.textContent='Nicht verbunden. Lokal: im Repo-Ordner node kanal/zentrale/bridge.mjs starten und http://localhost:4747 öffnen. Sonst kopieren und im Chat einfügen.';return}
  const st=await CM.canSendToClaude().catch(()=>'off');b.disabled=st!=='available';
  info.textContent={available:'Verbunden: geht direkt an die Claude-Sitzung, Antwort als Kommentar an diesem Auftrag.',no_session:'Gerade keine Claude-Sitzung erreichbar. Kopieren und im Chat einfügen.',writers_only:'Nur Bearbeiter der Seite können senden.'}[st]||'Senden hier nicht verfügbar, bitte kopieren.';
 }
 (async()=>{try{CM=window.claude&&window.claude.use?await window.claude.use('comments'):null}catch(e){CM=null}updSend()})();
 $('send').onclick=async()=>{
+ if(LOCAL){if(!busy)askLocal($('out').textContent);return}
  if(!CM)return;let t=$('out').textContent;const enc=new TextEncoder();while(enc.encode(t).length>4000)t=t.slice(0,-50);
  $('send').disabled=true;$('copied').textContent='Sende …';
  try{const anchor=await CM.anchorFor($('out'));await CM.sendToClaude({anchor,text:t});$('copied').textContent='Gesendet. Meine Antwort kommt als Kommentar an diesem Auftrag.'}
